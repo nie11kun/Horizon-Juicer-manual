@@ -4,7 +4,7 @@ body {
     font-size: 13pt;
     line-height: 1.75;
     color: #333;
-    text-align: justify;
+    text-align: left;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -42,19 +42,19 @@ h3 {
 
 p {
     margin-bottom: 1.1em;
-    text-align: justify;
+    text-align: left;
 }
 
 code {
     font-family: Consolas, Monaco, "Courier New", monospace;
-    background-color: #f6f8fa;
+    background-color: #f1f5f9;
     padding: 1px 4px;
     border-radius: 3px;
     font-size: 0.9em;
-    color: #24292e;
+    color: #0f3d6e;
     white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 pre {
@@ -95,25 +95,32 @@ tr {
 
 th, td {
     border: 1px solid #e1e4e8;
-    padding: 4px 6px;
+    padding: 5px 7px;
     text-align: left;
     vertical-align: top;
     box-sizing: border-box;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 th {
-    background-color: #f6f8fa;
+    background-color: #eef3f9;
     font-weight: bold;
-    color: #24292e;
+    color: #1e293b;
+    border-bottom: 1.5px solid #cbd5e1;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+tbody tr:nth-child(2n) {
+    background-color: #fafbfc;
 }
 
 th code, td code {
     font-size: 8.2pt;
     white-space: normal;
-    word-break: break-all;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: break-word;
     padding: 1px 3px;
 }
 

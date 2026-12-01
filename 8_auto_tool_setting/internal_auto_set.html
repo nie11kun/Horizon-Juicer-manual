@@ -843,35 +843,49 @@
 </table>
 <p><img src="../images/diagrams/diag_probe_and_slot.png" alt="内螺纹测头水平距标定与腰型反向孔角度示意图"></img></p>
 <h3 id="21-扩展接触式测头子模式标定要点（mask25--mask26--mask27）">2.1 扩展接触式测头子模式标定要点（<code>Mask25</code> / <code>Mask26</code> / <code>Mask27</code>）</h3>
-<p>除默认模式 <code>0</code>（反向孔，<code>Mask24</code>）外，当选用其他三种接触式测头子模式时，需按下列各 Mask 专属字段补充标定：</p>
+<p>除默认模式 <code>0</code>（反向孔，<code>Mask24</code>）外，当选用其他三种接触式测头子模式时，适用场景与前提如下：</p>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">测量模式 / 子画面</th>
 <th style="text-align:left">适用工件场景</th>
-<th style="text-align:left">核心专有参数（NC 0-based）与标定逻辑</th>
+<th style="text-align:left">启用前提</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>模式 <code>1</code>：测量右端小台阶（<code>Mask25</code>）</strong><br></br><em>需配置 <code>TECHNOLOGY[128]=1</code></em></td>
+<td style="text-align:left"><strong>模式 <code>1</code>：测量右端小台阶（<code>Mask25</code>）</strong></td>
 <td style="text-align:left">工件外圆右端加工有同心定位小台阶（无反向孔或不便伸孔）</td>
-<td style="text-align:left">使用 <strong><code>测头中心位.X</code>（<code>PROCESS[53]</code>）</strong>、<strong><code>测量起始位.Z</code>（<code>INI[48]</code>）</strong>、<strong><code>测头半径</code>（<code>TOOL_SET[9]</code>）</strong>、<strong><code>外圆直径</code>（<code>INI[34]</code>）</strong> 与 <strong><code>右端测量设置/角度/阈值</code>（<code>INI[136]</code> / <code>INI[131]</code> / <code>INI[137]</code>）</strong>，通过右端面与基准小台阶协同锁定轴向 Z 及起始角</td>
+<td style="text-align:left">需配置 <code>TECHNOLOGY[128] = 1</code>（HMI：<code>TECHNOLOGY[129]</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>模式 <code>2</code>：测量右端定位孔（<code>Mask26</code>）</strong></td>
 <td style="text-align:left">端面带有专用的角度定位销孔（常见于法兰/套筒类滚珠螺母）</td>
-<td style="text-align:left">除右侧基准及测头位置参数外，填好 <strong><code>反向孔测量角.C</code>（<code>INI[49]</code>）</strong>、<strong><code>反向孔距右端.Z</code>（<code>INI[35]</code>）</strong> 及 <strong><code>孔缺口深</code>（<code>PROCESS[54]</code>）</strong>；自动伸入端面定位孔探测孔壁对称点以确立 C 轴基准相位</td>
+<td style="text-align:left">—</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>模式 <code>3</code>：测量外圆直线及右端面内壁（<code>Mask27</code>）</strong></td>
 <td style="text-align:left">外圆侧面加工有平面基准线、且可借助右端内壁共同定心</td>
-<td style="text-align:left">需填写两套关联测点：<br></br>① 外圆基准直面：<strong><code>外圆找平.C</code></strong>（<code>INI[131]</code>）、<strong><code>外圆找平.Z</code></strong>（<code>TOOL_SET[71]</code>）、<strong><code>外圆找平.X</code></strong>（<code>TOOL_SET[72]</code>）；<br></br>② 端面内壁特征：<strong><code>端反旋转角.C</code></strong>（<code>TOOL_SET[76]</code>，垂直面到端反测点的 C 轴旋转角差）、<strong><code>端反测量.Z</code></strong>（<code>TOOL_SET[74]</code>）、<strong><code>端反测量.X</code></strong>（<code>TOOL_SET[75]</code>）与 <strong><code>滚道端反距</code></strong>（<code>TOOL_SET[73]</code>，滚道基准到端反内壁距离）；<br></br>③ <strong><code>跳过外圆测量</code></strong>（<code>TECHNOLOGY[432]</code>，0 关 / 1 开）：开启后不测外圆找平面，外圆找平三项隐藏，头架从 <code>外圆找平.C</code> 直接再转 <code>端反旋转角.C</code> 测端反，起始角以 0° 为基准，适用于无找平面或夹具定角的工件</td>
+<td style="text-align:left">仅外圆基准面缺失或夹具已定角时开启 <code>跳过外圆测量</code></td>
 </tr>
 </tbody>
 </table>
+<h4 id="模式-1：测量右端小台阶（mask25）">模式 <code>1</code>：测量右端小台阶（<code>Mask25</code>）</h4>
+<ul>
+<li>除基础 <strong><code>测头中心位.X</code>（<code>PROCESS[53]</code>）</strong>、<strong><code>测量起始位.Z</code>（<code>INI[48]</code>）</strong>、<strong><code>测头半径</code>（<code>TOOL_SET[9]</code>）</strong> 与 <strong><code>外圆直径</code>（<code>INI[34]</code>）</strong> 外，需设好 <strong><code>右端测量设置 / 角度 / 阈值</code>（<code>INI[136]</code> / <code>INI[131]</code> / <code>INI[137]</code>）</strong>，通过右端面与基准小台阶协同锁定轴向 Z 及起始角。</li>
+</ul>
 <p><img src="../images/sinutrain/hmi_auto_internal_step.png" alt="SinuTrain 内螺纹测头「测量右端台阶」界面实拍（Mask25）"></img></p>
+<h4 id="模式-2：测量右端定位孔（mask26）">模式 <code>2</code>：测量右端定位孔（<code>Mask26</code>）</h4>
+<ul>
+<li>除右侧基准及测头位置参数外，填好 <strong><code>反向孔测量角.C</code>（<code>INI[49]</code>）</strong>、<strong><code>反向孔距右端.Z</code>（<code>INI[35]</code>）</strong> 及 <strong><code>孔缺口深</code>（<code>PROCESS[54]</code>）</strong>；测头自动伸入端面定位孔探测孔壁对称点以确立 C 轴基准相位。</li>
+</ul>
 <p><img src="../images/sinutrain/hmi_auto_internal_pinhole.png" alt="SinuTrain 内螺纹测头「测量右端孔」界面实拍（Mask26）"></img></p>
+<h4 id="模式-3：测量外圆直线及右端面内壁（mask27）">模式 <code>3</code>：测量外圆直线及右端面内壁（<code>Mask27</code>）</h4>
+<ul>
+<li><strong>外圆基准直面测点</strong>：<strong><code>外圆找平.C</code></strong>（<code>INI[131]</code>）、<strong><code>外圆找平.Z</code></strong>（<code>TOOL_SET[71]</code>）、<strong><code>外圆找平.X</code></strong>（<code>TOOL_SET[72]</code>）；</li>
+<li><strong>端面内壁特征测点</strong>：<strong><code>端反旋转角.C</code></strong>（<code>TOOL_SET[76]</code>，垂直面到端反测点的 C 轴旋转角差）、<strong><code>端反测量.Z</code></strong>（<code>TOOL_SET[74]</code>）、<strong><code>端反测量.X</code></strong>（<code>TOOL_SET[75]</code>）与 <strong><code>滚道端反距</code></strong>（<code>TOOL_SET[73]</code>，滚道基准到端反内壁距离）；</li>
+<li><strong><code>跳过外圆测量</code></strong>（<code>TECHNOLOGY[432]</code>，<code>0</code> 关 / <code>1</code> 开）：开启后不测外圆找平面，外圆找平三项隐藏，头架从 <code>外圆找平.C</code> 直接再转 <code>端反旋转角.C</code> 测端反，起始角以 <code>0°</code> 为基准，适用于无找平面或夹具定角的工件。</li>
+</ul>
 <p><img src="../images/sinutrain/hmi_auto_internal_linewall.png" alt="SinuTrain 内螺纹测头「外圆面右端反」界面实拍（Mask27）"></img></p>
 <h2 id="3-接近开关测内滚道特有参数（technology158--0）">3. 接近开关测内滚道特有参数（<code>TECHNOLOGY[158] = 0</code>）</h2>
 <p>当选用接近开关扫描内部螺旋滚道时，在右侧额外设定：</p>
@@ -881,8 +895,8 @@
 <li><strong><code>测量位 .X</code>（<code>INI[51]</code>）</strong>：感应到信号后再向槽壁靠近约 <code>0.2 mm</code> 处的精确扫描径向坐标。</li>
 </ul>
 <p><img src="../images/sinutrain/hmi_auto_internal_switch.png" alt="SinuTrain 内螺纹接近开关测量内滚道自动对刀界面实拍（Mask23）"></img></p>
-<h2 id="4-磨削中心专属：跳动、外圆长与左右端面安全检测">4. 磨削中心专属：跳动、外圆长与左右端面安全检测</h2>
-<p>在 <strong>磨削中心（<code>;ifIsCenter</code>）</strong> 界面中，画面左侧展示复检设定与实测结果，<strong>右侧垂直软键栏</strong>用于选择本次自动对刀要包含的复检项目（点亮即包含；随当前对刀画面动态分布：<strong><code>Mask23</code> 接近开关测量</strong>含 <code>VS1 右端测量</code> / <code>VS2 外圆跳动</code> / <code>VS3 左端测量</code>，<strong><code>Mask24</code> 接触式测头反向孔</strong>含 <code>VS1 外圆跳动</code> / <code>VS2 左端测量</code>）：</p>
+<h2 id="4-右端基准与磨削中心专属复检区（跳动--左端--长度）">4. 右端基准与磨削中心专属复检区（跳动 / 左端 / 长度）</h2>
+<p>对照上方 <code>hmi_internal_auto.png</code> 实拍图左侧已标注的 <strong>⑤（通用右端基准区）</strong> 与 <strong>⑥（磨削中心复检区）</strong>，左侧白色输入框为设定值与阈值，右侧蓝字为只读实测值与误差（<code>实测 - 设置</code>）。在 <strong>磨削中心（<code>;ifIsCenter</code>）</strong> 中，<strong>右侧垂直软键栏</strong>用于勾选启用复检项（点亮即包含，并会在左侧展开对应参数）：<strong><code>Mask23</code> 接近开关测量</strong>含 <code>VS1 右端测量</code> / <code>VS2 外圆跳动</code> / <code>VS3 左端测量</code>，<strong><code>Mask24</code> 接触式测头反向孔</strong>含 <code>VS1 外圆跳动</code> / <code>VS2 左端测量</code>。</p>
 <ol>
 <li><strong>右端测量</strong>：<ul>
 <li>输入手动对好标准件右端面时的 <strong><code>右端测量设置</code>（<code>INI[136]</code>）</strong>、<strong><code>右端测量角度</code>（<code>INI[131]</code>）</strong> 及 <strong><code>右端测量阈值</code>（<code>INI[137]</code>，如 <code>0.05 mm</code>）</strong>；</li>
@@ -947,7 +961,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"8.2 内螺纹与磨削中心自动对刀标定","level":"4.3.2","depth":2,"next":{"title":"第 9 章 磨削中心复合功能","level":"4.4","depth":1,"path":"9_grinding_center/README.md","ref":"9_grinding_center/README.md","articles":[{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"path":"9_grinding_center/center_overview.md","ref":"9_grinding_center/center_overview.md","articles":[]},{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"path":"9_grinding_center/cylindrical_and_step.md","ref":"9_grinding_center/cylindrical_and_step.md","articles":[]},{"title":"9.3 左右端面磨削、修整及交叉补偿","level":"4.4.3","depth":2,"path":"9_grinding_center/endface_grinding.md","ref":"9_grinding_center/endface_grinding.md","articles":[]}]},"previous":{"title":"8.1 外螺纹自动对刀标定与测量","level":"4.3.1","depth":2,"path":"8_auto_tool_setting/external_auto_set.md","ref":"8_auto_tool_setting/external_auto_set.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"8_auto_tool_setting/internal_auto_set.md","mtime":"2026-11-24T00:25:38.524Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-11-24T00:25:41.306Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"8.2 内螺纹与磨削中心自动对刀标定","level":"4.3.2","depth":2,"next":{"title":"第 9 章 磨削中心复合功能","level":"4.4","depth":1,"path":"9_grinding_center/README.md","ref":"9_grinding_center/README.md","articles":[{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"path":"9_grinding_center/center_overview.md","ref":"9_grinding_center/center_overview.md","articles":[]},{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"path":"9_grinding_center/cylindrical_and_step.md","ref":"9_grinding_center/cylindrical_and_step.md","articles":[]},{"title":"9.3 左右端面磨削、修整及交叉补偿","level":"4.4.3","depth":2,"path":"9_grinding_center/endface_grinding.md","ref":"9_grinding_center/endface_grinding.md","articles":[]}]},"previous":{"title":"8.1 外螺纹自动对刀标定与测量","level":"4.3.1","depth":2,"path":"8_auto_tool_setting/external_auto_set.md","ref":"8_auto_tool_setting/external_auto_set.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"8_auto_tool_setting/internal_auto_set.md","mtime":"2026-12-01T01:05:18.155Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

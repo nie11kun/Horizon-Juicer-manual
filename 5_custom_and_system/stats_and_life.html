@@ -770,7 +770,11 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="53-加工统计、砂轮记录与配件寿命管理">5.3 加工统计、砂轮记录与配件寿命管理</h1>
-<p>在 <strong>CUSTOM 主页</strong> 上，<strong><code>VS5 加工统计</code></strong>（需 <strong><code>ac4</code> 钥匙开关 3 档</strong> 及 <code>TECHNOLOGY[57] = 1</code> 开启，进入 <code>a_stats.com</code> <strong><code>Mask1</code></strong>）与 <strong><code>VS3 配件寿命</code></strong>（<strong><code>ac7</code> 钥匙开关 0 档</strong> 即可进入，需 <code>TECHNOLOGY[368] = 1</code> 开启，进入 <code>a_stats.com</code> <strong><code>Mask3</code></strong>）为两个独立的垂直软键入口，共同隶属于 <code>a_stats.com</code> 模块，将“工艺质量追溯”与“耗材预警防错”集中管理。</p>
+<p>在 <strong>CUSTOM 主页</strong> 上，统计与耗材模块共同隶属于 <code>a_stats.com</code>，提供两个独立的垂直软键入口：</p>
+<ul>
+<li><strong><code>VS5 加工统计</code></strong>（<code>Mask1</code>）：需 <strong><code>ac4</code> 钥匙开关 3 档</strong> 及 <code>TECHNOLOGY[57] = 1</code> 开启，用于追溯换砂轮台账与修整轮寿命；</li>
+<li><strong><code>VS3 配件寿命</code></strong>（<code>Mask3</code>）：<strong><code>ac7</code> 钥匙开关 0 档</strong> 即可进入，需 <code>TECHNOLOGY[368] = 1</code> 开启，用于监控核心耗材预警与防错停机。</li>
+</ul>
 <h2 id="1-加工统计主视图与修整轮生命周期（mask1）">1. 加工统计主视图与修整轮生命周期（<code>Mask1</code>）</h2>
 <p><img src="../images/sinutrain/hmi_stats_wheel.png" alt="加工统计与砂轮更换历史台账实拍"></img></p>
 <h3 id="11-左侧：99-组换砂轮历史加工台账">1.1 左侧：99 组换砂轮历史加工台账</h3>
@@ -795,58 +799,48 @@
 <table>
 <thead>
 <tr>
-<th style="text-align:center">序号</th>
-<th style="text-align:left">监控配件项目</th>
-<th style="text-align:left">设定寿命（NC 变量）</th>
+<th style="text-align:left">监控配件项目与适用机型</th>
+<th style="text-align:left">设定寿命（NC）</th>
 <th style="text-align:left">当前已用计数</th>
 <th style="text-align:left">报警阈值</th>
 <th style="text-align:left">重置时间记录</th>
-<th style="text-align:left">适用机型</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center"><strong>1</strong></td>
-<td style="text-align:left"><strong>滚轮</strong></td>
+<td style="text-align:left"><strong>1. 滚轮</strong>（全机型）</td>
 <td style="text-align:left"><code>SERVICE_LIFE[0]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[10]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[5]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE_TXT[0]</code></td>
-<td style="text-align:left">全机型</td>
 </tr>
 <tr>
-<td style="text-align:center"><strong>2</strong></td>
-<td style="text-align:left"><strong>夹具</strong></td>
+<td style="text-align:left"><strong>2. 夹具</strong>（全机型）</td>
 <td style="text-align:left"><code>SERVICE_LIFE[1]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[11]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[6]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE_TXT[1]</code></td>
-<td style="text-align:left">全机型</td>
 </tr>
 <tr>
-<td style="text-align:center"><strong>3</strong></td>
-<td style="text-align:left"><strong>金刚笔一（外圆）</strong></td>
+<td style="text-align:left"><strong>3. 金刚笔一（外圆）</strong><br></br><em>仅磨削中心（<code>;ifIsCenter</code>）</em></td>
 <td style="text-align:left"><code>SERVICE_LIFE[2]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[12]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[7]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE_TXT[2]</code></td>
-<td style="text-align:left">仅磨削中心（<code>;ifIsCenter</code>）</td>
 </tr>
 <tr>
-<td style="text-align:center"><strong>4</strong></td>
-<td style="text-align:left"><strong>金刚笔二（端面）</strong></td>
+<td style="text-align:left"><strong>4. 金刚笔二（端面）</strong><br></br><em>仅磨削中心（<code>;ifIsCenter</code>）</em></td>
 <td style="text-align:left"><code>SERVICE_LIFE[3]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[13]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE[8]</code></td>
 <td style="text-align:left"><code>SERVICE_LIFE_TXT[3]</code></td>
-<td style="text-align:left">仅磨削中心（<code>;ifIsCenter</code>）</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>机型差异说明</strong>：对于<strong>普通外/内螺纹机型（<code>;ifIsNotCenter</code>）</strong>，<code>Mask3</code> 表格仅显示前 2 行（<strong>滚轮</strong>与<strong>夹具</strong>），且底层 <code>B_SET_SERVICE_LIFE.SPF</code> 会自动裁剪跳过金刚笔一/二的寿命初始化、计数与报警检查。</p>
-<p><strong>配件编码登记与单行重置</strong>：<code>Mask3</code> 表格下方提供 <strong><code>滚轮编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[5]</code> / HMI：<code>SERVICE_LIFE_TXT[6]</code>）与 <strong><code>夹具编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[6]</code> / HMI：<code>SERVICE_LIFE_TXT[7]</code>）登记框，并设有 <strong><code>报警提示信息</code></strong>（<code>SERVICE_LIFE[19]</code> = <code>1</code> 开启）开关；更换任一耗材后勾选该行右侧 <strong><code>重置</code></strong> 按钮，系统会立即将对应 <code>目前寿命</code> 清零并刷新 <code>重置时间</code>（<code>SERVICE_LIFE_TXT[0..3]</code>）。</p>
-</blockquote>
+<ul>
+<li><strong>机型差异</strong>：对于<strong>普通外/内螺纹机型（<code>;ifIsNotCenter</code>）</strong>，<code>Mask3</code> 表格仅显示前 2 行（<strong>滚轮</strong>与<strong>夹具</strong>），底层 <code>B_SET_SERVICE_LIFE.SPF</code> 也会自动跳过金刚笔一/二的初始化、计数与报警检查。</li>
+<li><strong>配件编码登记与单行重置</strong>：表格下方提供 <strong><code>滚轮编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[5]</code> / HMI：<code>SERVICE_LIFE_TXT[6]</code>）、<strong><code>夹具编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[6]</code> / HMI：<code>SERVICE_LIFE_TXT[7]</code>）与 <strong><code>报警提示信息</code></strong>（<code>SERVICE_LIFE[19]</code> = <code>1</code> 开启）开关；更换耗材后勾选该行右侧 <strong><code>重置</code></strong> 按钮，即可立即清零对应 <code>目前寿命</code> 并刷新 <code>重置时间</code>（<code>SERVICE_LIFE_TXT[0..3]</code>）。</li>
+</ul>
 <h3 id="自动累加与超限停机保护逻辑（bsetservicelifespf）">自动累加与超限停机保护逻辑（<code>B_SET_SERVICE_LIFE.SPF</code>）</h3>
 <ul>
 <li>每次执行对应修整或加工循环时，子程序调用 <code>B_SET_SERVICE_LIFE(2, NUM)</code> 为对应配件计数 <code>+1</code>；</li>
@@ -902,7 +896,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"next":{"title":"5.4 NC 全局参数备份与恢复","level":"3.2.4","depth":2,"path":"5_custom_and_system/backup_and_restore.md","ref":"5_custom_and_system/backup_and_restore.md","articles":[]},"previous":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/stats_and_life.md","mtime":"2026-11-24T00:25:38.523Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-11-24T00:25:41.306Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"next":{"title":"5.4 NC 全局参数备份与恢复","level":"3.2.4","depth":2,"path":"5_custom_and_system/backup_and_restore.md","ref":"5_custom_and_system/backup_and_restore.md","articles":[]},"previous":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/stats_and_life.md","mtime":"2026-12-01T01:05:18.154Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
