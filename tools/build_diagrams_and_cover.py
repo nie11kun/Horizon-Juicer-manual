@@ -197,9 +197,10 @@ def build_arch_diagram():
             "• CMA/*.SPF：定制后工艺子程序",
             "• MPF/<型号>.MPF：重命名主程序",
             "• DEF/MGUD.DEF：全局数组定义",
-            "• 注：导入后须激活 DEF 并重启 NC",
+            "• 注：先调大 MD18120>=70 重启 NC，",
+            "  再激活 MGUD.DEF",
         ],
-        border="#059669", header_fill="#047857", title_size=18, body_size=16,
+        border="#059669", header_fill="#047857", title_size=18, body_size=15,
     )
 
     draw_box(
@@ -224,9 +225,8 @@ def build_arch_diagram():
         [
             "[真实机床部署]",
             "1) 拷入 NC-Data & CF卡",
-            "2) 激活 MGUD.DEF",
-            "3) 载入 NC_PLC-variates.xml",
-            "4) CUSTOM->机床配置->重置",
+            "2) 激活 DEF & 载入变量表",
+            "3) 首跑<型号>.MPF后重置配置",
             "",
             "[SinuTrain 仿真验证]",
             "1) System-CF-Card 拷入",
@@ -357,12 +357,12 @@ def build_hmi_nav_map():
             "  - 外螺纹->磨削(1) / 纯内->磨削(18)",
             "  - 磨削中心 -> 加工选择 (Mask23)",
             "• VS1 出厂信息 (ac7, 改号VS3:ac3)",
-            "• VS2 备份恢复 (ac3, TECH[56]=1)",
-            "• VS3 配件寿命 (ac7, TECH[368]=1)",
-            "• VS5 加工统计 (ac4, TECH[57]=1)",
+            "• VS2 备份恢复 (ac3, TECHNOLOGY[56]=1)",
+            "• VS3 配件寿命 (ac7, TECHNOLOGY[368]=1)",
+            "• VS5 加工统计 (ac4, TECHNOLOGY[57]=1)",
             "• VS8 扩展(ac3) -> VS1 机床配置(ac3)",
         ],
-        border="#1e3a8a", header_fill="#1e3a8a", title_size=18, body_size=15,
+        border="#1e3a8a", header_fill="#1e3a8a", title_size=18, body_size=14,
     )
 
     draw_box(
@@ -405,8 +405,9 @@ def build_hmi_nav_map():
         [
             "• Mask3 修整主界面：",
             "  - 新砂轮 / 旧砂轮 / 外部程序",
-            "• 右侧 VS1~VS6 按选配动态显隐：",
-            "  - 齿形：三角/梯形/双圆弧/行星齿/平面(选配)",
+            "• 右侧软键与齿形下拉联动：",
+            "  - 齿形：三角/梯形/双圆弧(VS1~3)、",
+            "    行星齿(VS8->VS1)、平面(齿形下拉)",
             "  - 滚轮：单/方/双滚轮、VS7 滚压轮",
             "  - 滚轮子页 VS8 摆缸(仅液压)",
         ],
@@ -450,13 +451,13 @@ def build_hmi_nav_map():
         "系统管理与运维界面",
         [
             "• 机床配置 (a_setting Mask0 -> Mask1)：",
-            "  - VS3 显示动态挑战码(ac3) -> 解锁改 80+ 后台开关",
+            "  - VS3 显示动态挑战码(ac3) -> 解锁改 90+ 后台开关",
             "  - VS3 重置数据(ac3，按出厂预设恢复所有配置)",
-            "• 加工统计 (a_stats Mask1)：99组砂轮累计件数 & 滚轮寿命",
+            "• 加工统计 (a_stats Mask1)：99组砂轮件数 & 修整轮生命周期",
             "• 配件寿命 (a_stats Mask3/4)：滚轮/夹具/金刚笔预警",
-            "• 备份恢复 (a_backup_restore)：内部SPF / 前后USB / CF卡",
+            "• 备份恢复 (a_backup_restore)：内部SPF/前USB/后USB(仅恢复)/CF卡",
         ],
-        border="#dc2626", header_fill="#b91c1c", title_size=18, body_size=15,
+        border="#dc2626", header_fill="#b91c1c", title_size=18, body_size=14,
     )
 
     draw_arrow(draw, 385, 250, 445, 250, color="#2563eb", label="HS7")

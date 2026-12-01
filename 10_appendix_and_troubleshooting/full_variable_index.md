@@ -1901,7 +1901,7 @@
 | `TRI[0]～TRI[19]` | `TRI[1]～TRI[20]` | `REAL[20]` | 三角齿形历史兼容参数数组（已逐步迁移至 `SHAPE_MODEL`，保留于整机备份表） |
 | `TRAP[0]～TRAP[19]` | `TRAP[1]～TRAP[20]` | `REAL[20]` | 梯形齿形历史兼容参数数组（已逐步迁移至 `SHAPE_MODEL`，保留于整机备份表） |
 | `DARC[0]～DARC[29]` | `DARC[1]～DARC[30]` | `REAL[30]` | 双圆弧齿形历史兼容参数数组（已逐步迁移至 `SHAPE_MODEL`，保留于整机备份表） |
-| `PARA_LOCK_SWITCH[0]～PARA_LOCK_SWITCH[29]` | `PARA_LOCK_SWITCH[1]～PARA_LOCK_SWITCH[30]` | `INT[30]` | HMI 界面参数读写锁定开关预留数组（纳入 `D_BACKUP_ALL_PARA.SPF` 备份） |
+| `PARA_LOCK_SWITCH[0]`～`PARA_LOCK_SWITCH[29]` | `PARA_LOCK_SWITCH[1]`～`PARA_LOCK_SWITCH[30]` | `INT[30]` | HMI 界面参数读写锁定开关预留数组（纳入 `D_BACKUP_ALL_PARA.SPF` 备份） |
 | `CHOICE` | `CHOICE` | `REAL` | `a_backup_restore.com` 运行模式选择（`0` 正常加工 / `1` 备份数据 / `2` 恢复数据） |
 | `BACKUP_TYPE` | `BACKUP_TYPE` | `REAL` | 备份范围模式（`0` 全量备份 MGUD / `1` 按自定义清单文件备份） |
 | `BACKUP_POS` | `BACKUP_POS` | `REAL` | 备份目标介质位置（`0` 内置 / `1` 后 USB（不可写）/ `2` 前 USB / `3` CF 卡） |
@@ -1915,5 +1915,5 @@
 | `RESTORE_DIR` | `RESTORE_DIR` | `STRING[30]` | 待恢复的数据源文件夹名 |
 | `BR_MSG` | `BR_MSG` | `STRING[150]` | `a_backup_restore.com` 备份/恢复执行状态与多语言提示消息 |
 | `CUR_WHEEL` | `CUR_WHEEL` | `INT` | 当前砂轮更换记录序号（换轮后在 `B_DRESS.SPF` 中自增，范围 `1～99`） |
-| `WHEEL_GRIND_CUMU[0]～WHEEL_GRIND_CUMU[99]` | `WHEEL_GRIND_CUMU[1]～WHEEL_GRIND_CUMU[100]` | `INT[100]` | 各期砂轮累计磨削工件计数台账（新轮切换时 `WHEEL_GRIND_CUMU[CUR_WHEEL]=0`） |
-| `WHEEL_CHANGED_DATA[0]～WHEEL_CHANGED_DATA[99]` | `WHEEL_CHANGED_DATA[1]～WHEEL_CHANGED_DATA[100]` | `STRING[30][100]` | 各期砂轮更换日期时间戳台账（格式 `YYYY-MM-DD HH:MM`） |
+| `WHEEL_GRIND_CUMU[0]`～<br>`WHEEL_GRIND_CUMU[99]` | `WHEEL_GRIND_CUMU[1]`～<br>`WHEEL_GRIND_CUMU[100]` | `INT[100]` | 各期砂轮累计磨削工件计数台账（新轮切换时对应元素置 `0`） |
+| `WHEEL_CHANGED_DATA[0]`～<br>`WHEEL_CHANGED_DATA[99]` | `WHEEL_CHANGED_DATA[1]`～<br>`WHEEL_CHANGED_DATA[100]` | `STRING[30][100]` | 各期砂轮更换日期时间戳台账（格式 `YYYY-MM-DD HH:MM`） |
