@@ -19,6 +19,7 @@
   - 总览界面（磨削、工艺、修整、齿形等）一律用**出厂默认状态**截图：最小配置程序包（`ext_min` / `int_min`）+“重置数据”+ GUD 预设“默认”，不开任何隐藏界面，齿形保持普通模式。
   - 隐藏功能界面单独截图，且**只打开该功能自己的开关**（`gud_helper.py` 里每个功能一个预设）。
   - 红框只在需要时加，且必须在 `hlp_src/chs/img_caps.yaml` 写说明，构建时自动输出在图下方；`audit_hlp.py` 会检查。
+- **按机型变化的名称要分条写**：同一个文本编号在不同机型上文字不同时（如 `V-W`/`U-W`、`修整中心.Z`/`.W`、`安全位置.X`/`.U`），帮助按配置拆成多条（`marks` 加 `ifIsUW`/`ifIsNotUW` 等，后一条 `dup: true`），名称照抄各自的界面文字；`check_variants.py` 会检查。
 - **隐藏功能要交代**：由机床配置开关控制显示的参数或界面，正文必须写“需在机床配置中开启 **xxx** 后显示”（`check_config.py` 会检查）。
 - **Creator 不处理的标记**：`ifIsHasA`、`ifIsHasLoadingArm`、`ifIsHasWorm` 在帮助页面里不会被删除；`ifIsHasReOperate` 只在外螺纹机型里处理。这些内容要写成条件句（“带 A 轴的机床…”），二次对刀相关内容要再套一层 `ifIsExternal`。
 - **"机床配置"界面**：在功能介绍章节里只说明它是配置管理界面、要访问需联系制造商，不展开细节。
@@ -29,7 +30,7 @@
 - 参数名称、选项、软键一律照抄该语言界面上显示的文字（取自 `HMI/lng/almc_<lng>.txt`，同一编号按配置有不同版本时取对应配置的版本），可在括号里补充含义。界面文字有错译或缺译时照实写，并在括号里说明。
 - 程序报警写屏幕上实际显示的文字；只有中文的提示（程序里没有英俄分支）按中文原样写并注明含义。
 - 所有脚本都接受 `--lng chs|eng|rus`（或环境变量 `HLP_LNG`），默认 chs：
-  - `build_hlp.py --lng eng`、`audit_hlp.py --lng eng`、`check_mapping.py --lng eng`、`check_config.py --lng eng`
+  - `build_hlp.py --lng eng`、`audit_hlp.py --lng eng`、`check_mapping.py --lng eng`、`check_config.py --lng eng`、`check_variants.py --lng eng`
   - `gen_package.py --lng eng all`：英文/俄文时 Creator 用英文模式生成，包里同时带 chs/eng/rus 三套帮助
   - `verify_package.py --lng eng`
   - `capture_lang.py --lng eng [组…]`：按该语言界面采全部截图（存到 `raw/<lng>/`），结束后自动导回基线包并切回中文界面
@@ -63,6 +64,7 @@
    - **最后用 `tinifier.bat <文件或目录>` 压缩新增或更新的图片**（用户自带的 TinyPNG 压缩脚本，在 PATH 中，直接命令行调用；目录会递归处理）。只传本次改动的文件，避免重复消耗额度。手册 `images/` 下新增或更新的截图同样处理。
 6. **自查**：运行 `audit_hlp.py`，必须输出 `ALL HLP AUDITS PASSED`。加 `--delete-orphans` 会删除没人引用的图片。
    - `check_config.py` 必须 `TOTAL 0`：配置标记与机床配置开关的说明是否齐全。
+   - `check_variants.py` 必须 `TOTAL 0`：按机型变化的界面名称（每个版本）都在对应机型的帮助条目里写到。
    - 再运行 `check_mapping.py`，必须输出 `TOTAL 0`。它逐个控件核对：帮助名称与界面标签、下拉选项是否都写进范围、修改权限、没有控件引用的参数条目，并严格扫描正文里的变量名。
 7. **实机核对**：
    - `gen_package.py all` 生成全部配置的程序包，再运行 `verify_package.py`：确认没有该机型不具备的功能内容残留（ERROR 必须为 0）。
@@ -83,6 +85,7 @@
 | `check_config.py` | 配置标记与“机床配置开关”说明检查 |
 | `verify_package.py` | 检查各配置 Creator 生成包里的帮助是否残留不具备的功能 |
 | `check_mapping.py` | 帮助与界面逐项对应检查（标签、选项、权限、未引用条目、内部名称） |
+| `check_variants.py` | 按机型变化的界面名称检查（同一文本编号的各配置版本是否都写进对应机型的帮助条目） |
 | `html2yaml.py` | 把旧帮助页一次性导入为 YAML |
 | `gen_package.py` | 调用 HorizonJuicerCreator 生成采图包（窗口在屏幕外后台运行，自动备份并还原 `~/HorizonJuicerCreator.json`） |
 | `hmi.py` | SinuTrain 操作封装：导入并刷新、软键与面板按键、截图 |
