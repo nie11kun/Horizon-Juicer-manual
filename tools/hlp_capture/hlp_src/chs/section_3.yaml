@@ -30,6 +30,22 @@ blocks:
   - params:
     - id: S3D1
       marks:
+      - ifIsNotUW
+      - ifIsDressWare1
+      name: 修整器类型
+      range: V-W/成型V
+      var: DRESSER[1]
+      ac: 4
+      text: '**V-W**（插补修整）：使用碟形修整轮，V、W 两轴联动沿齿形轮廓逐点修整，可修整任意设定齿形
+
+        **成型V**（成型修整）：使用与齿形一致的成型滚压轮，V 轴直线进给把滚轮齿形复制到砂轮上
+
+        按机床实际安装的修整轮选择，切换后到右侧对应的齿形或滚轮页面设置参数
+
+        '
+    - id: S3D1
+      marks:
+      - ifIsUW
       - ifIsDressWare1
       name: 修整器类型
       range: U-W/成型U
@@ -42,14 +58,15 @@ blocks:
         按机床实际安装的修整轮选择，切换后到右侧对应的齿形或滚轮页面设置参数
 
         '
+      dup: true
     - id: S3D1
       marks:
       - ifIsDressWare2
       name: 修整器类型
-      range: 成型U（固定）
+      range: 成型V（固定）
       var: DRESSER[1]
       readonly: true
-      text: '本机修整器只有 U 轴，只能使用成型滚压轮修整，类型固定显示 **成型U**，不可切换
+      text: '本机修整器只有 V 轴，只能使用成型滚压轮修整，类型固定显示 **成型V**，不可切换
 
         滚压轮参数在右侧 **滚压轮** 页面设置
 
@@ -57,6 +74,22 @@ blocks:
       dup: true
     - id: S3D2
       marks:
+      - ifIsNotXW
+      - ifIsDressWare3
+      name: 修整器类型
+      range: X-Z/成型X
+      var: DRESSER[1]
+      ac: 4
+      text: '**X-Z**（插补修整）：使用碟形修整轮，修整器两轴联动沿齿形轮廓逐点修整
+
+        **成型X**（成型修整）：使用成型滚压轮，X 轴直线进给把滚轮齿形复制到砂轮上
+
+        按机床实际安装的修整轮选择，切换后到右侧对应的齿形或滚轮页面设置参数
+
+        '
+    - id: S3D2
+      marks:
+      - ifIsXW
       - ifIsDressWare3
       name: 修整器类型
       range: X-W/成型X
@@ -69,6 +102,7 @@ blocks:
         按机床实际安装的修整轮选择，切换后到右侧对应的齿形或滚轮页面设置参数
 
         '
+      dup: true
     - id: S3D2
       marks:
       - ifIsDressWare4
@@ -153,7 +187,7 @@ blocks:
       ac: 4
       text: '齿形选择 **平面** 时可用，用于把砂轮修成平面（如内孔磨砂轮）
 
-        输入值为砂轮宽度范围内两侧的直径差，正值修整后砂轮左大右小，0 为圆柱面
+        输入值为砂轮宽度范围内左右两端的半径差（单边落差，不是直径差），正值修整后砂轮左大右小，0 为圆柱面
 
         '
     - id: S3D16
@@ -375,7 +409,7 @@ blocks:
 
         ?ifIsExternal: 根据砂轮法兰尺寸留出安全余量
 
-        ?ifIsInternal: 按 (工件小径 + 牙高 × 2) 再适当放大设置
+        ?ifIsInternal: 内螺纹砂轮装在磨杆上，按 磨杆直径 + 砂轮齿高 × 2 + 安全余量 设置，保证砂轮用到最小直径时齿根仍不碰到磨杆
 
         '
     - id: S3D6

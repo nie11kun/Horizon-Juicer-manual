@@ -30,6 +30,22 @@ blocks:
   - params:
     - id: S3D1
       marks:
+      - ifIsNotUW
+      - ifIsDressWare1
+      name: Ware type (dresser type)
+      range: V-W / Roll-V
+      var: DRESSER[1]
+      ac: 4
+      text: '**V-W** (interpolation dressing): a disc dressing wheel; the V and W axes move together along the tooth profile point by point and can dress any set profile
+
+        **Roll-V** (form dressing): a form roller with the same profile as the thread; the V axis feeds straight in and copies the roller profile onto the wheel
+
+        Select according to the dressing wheel actually mounted, then set the parameters on the corresponding profile or roller page on the right
+
+        '
+    - id: S3D1
+      marks:
+      - ifIsUW
       - ifIsDressWare1
       name: Ware type (dresser type)
       range: U-W / Roll-U
@@ -42,14 +58,15 @@ blocks:
         Select according to the dressing wheel actually mounted, then set the parameters on the corresponding profile or roller page on the right
 
         '
+      dup: true
     - id: S3D1
       marks:
       - ifIsDressWare2
       name: Ware type (dresser type)
-      range: Roll-U (fixed)
+      range: Roll-V (fixed)
       var: DRESSER[1]
       readonly: true
-      text: 'The dresser of this machine has only a U axis and can dress only with a form roller; the type is fixed to **Roll-U** and cannot be changed
+      text: 'The dresser of this machine has only a V axis and can dress only with a form roller; the type is fixed to **Roll-V** and cannot be changed
 
         The roller parameters are set on the **Roll W.** page on the right
 
@@ -57,6 +74,22 @@ blocks:
       dup: true
     - id: S3D2
       marks:
+      - ifIsNotXW
+      - ifIsDressWare3
+      name: Ware type (dresser type)
+      range: X-Z / Roll-X
+      var: DRESSER[1]
+      ac: 4
+      text: '**X-Z** (interpolation dressing): a disc dressing wheel; the two dresser axes move together along the tooth profile point by point
+
+        **Roll-X** (form dressing): a form roller; the X axis feeds straight in and copies the roller profile onto the wheel
+
+        Select according to the dressing wheel actually mounted, then set the parameters on the corresponding profile or roller page on the right
+
+        '
+    - id: S3D2
+      marks:
+      - ifIsXW
       - ifIsDressWare3
       name: Ware type (dresser type)
       range: X-W / Roll-X
@@ -69,6 +102,7 @@ blocks:
         Select according to the dressing wheel actually mounted, then set the parameters on the corresponding profile or roller page on the right
 
         '
+      dup: true
     - id: S3D2
       marks:
       - ifIsDressWare4
@@ -153,7 +187,7 @@ blocks:
       ac: 4
       text: 'Available when the profile **plane** is selected; used to dress the wheel to a plain surface (e.g. wheels for bore grinding)
 
-        The value is the diameter difference between the two sides over the wheel width; a positive value makes the left side larger than the right, 0 gives a cylinder
+        The value is the radius difference (one-sided drop, not the diameter difference) between the left and right ends over the wheel width; a positive value makes the left side larger than the right, 0 gives a cylinder
 
         '
     - id: S3D16
@@ -375,7 +409,7 @@ blocks:
 
         ?ifIsExternal: Leave a safety margin according to the wheel flange size
 
-        ?ifIsInternal: Set to (workpiece minor diameter + 2 × thread depth), enlarged appropriately
+        ?ifIsInternal: The internal thread wheel is mounted on a quill; set quill diameter + 2 × wheel tooth height + safety margin, so that the tooth root does not reach the quill when the wheel is worn down to the minimum diameter
 
         '
     - id: S3D6

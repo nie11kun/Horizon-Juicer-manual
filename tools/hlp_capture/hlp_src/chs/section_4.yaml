@@ -27,7 +27,7 @@ blocks:
       unit: mm
       var: DRESSER[3]
       ac: 4
-      text: '砂轮中心与修整轮中心重合方向上的距离，影响修整的前后起始位置
+      text: '砂轮中心与修整轮中心在修整进给方向上的距离。在修整轮页面输入后，程序用它和新砂轮直径、修整轮直径自动算出 **初始接触**；其余机型只作记录，不参与计算
 
         计算方法：
 
@@ -35,13 +35,19 @@ blocks:
 
         2. 按滚轮图纸输入 **修整轮直径** D2
 
-        3. 移动机床使砂轮外圆刚好接触修整轮外沿，记录当前 X 坐标 X1，输入到 **当前接触.X**
+        3. 移动修整进给轴使砂轮外圆刚好接触修整轮外沿，记录此时该轴坐标 X1
 
-        ?ifIsFrontDress: 4. 修整中心距 = |X1 + D1/2 + D2/2|
+        ?ifIsUW: 4. 修整中心距 = -(X1 - D1/2 - D2/2)，X1 为 U 坐标
 
-        ?ifIsBackDress: 4. 修整中心距 = |X1 - D1/2 - D2/2|
+        ?ifIsXW: 4. 修整中心距 = -(X1 - D1/2 - D2/2)
 
-        设置后查看 **初始接触.X** 是否等于刚才输入的当前接触.X，相等即说明设置正确
+        ?ifIsBackDress: 4. 修整中心距 = -(X1 - D1/2 - D2/2)
+
+        ?ifIsDressWare3,ifIsNotXW: 4. 修整中心距 = -(X1 + D1/2 + D2/2)（修整器在砂轮前方）
+
+        ?ifIsDressWare1,ifIsNotUW: 4. 本机修整中心距不参与计算，初始接触按实际接触位置直接输入即可
+
+        能自动计算的机型，设置后查看 **初始接触** 是否等于刚才记录的 X1，相等即说明设置正确
 
         '
     - id: S4D6
@@ -220,6 +226,22 @@ blocks:
         '
     - id: S4D2
       marks:
+      - ifIsNotUW
+      - ifIsDressWare1
+      name: 初始接触.V（初始左端/右端接触）
+      rec: 手动测量
+      range: -500~500
+      unit: mm
+      var: WHEEL[13] / WHEEL[14] / WHEEL[15]
+      ac: 4
+      text: '安装新砂轮后，移动 V 轴使修整轮刚好接触砂轮外圆最高点，记录此时 V 坐标
+
+        新砂轮修整从此位置开始；双滚轮分别显示左、右轮的接触位置
+
+        '
+    - id: S4D2
+      marks:
+      - ifIsUW
       - ifIsDressWare1
       name: 初始接触.U（初始左端/右端接触）
       rec: 手动测量
@@ -232,16 +254,17 @@ blocks:
         新砂轮修整从此位置开始；双滚轮分别显示左、右轮的接触位置
 
         '
+      dup: true
     - id: S4D2
       marks:
       - ifIsDressWare2
-      name: 初始接触.U（初始左端/右端接触）
+      name: 初始接触.V（初始左端/右端接触）
       rec: 手动测量
       range: -500~500
       unit: mm
       var: WHEEL[13] / WHEEL[14] / WHEEL[15]
       ac: 4
-      text: '安装新砂轮后，移动 U 轴使修整轮刚好接触砂轮外圆最高点，记录此时 U 坐标
+      text: '安装新砂轮后，移动 V 轴使修整轮刚好接触砂轮外圆最高点，记录此时 V 坐标
 
         新砂轮修整从此位置开始；双滚轮分别显示左、右轮的接触位置
 
@@ -276,6 +299,21 @@ blocks:
       dup: true
     - id: S4D3
       marks:
+      - ifIsNotUW
+      - ifIsDressWare1
+      name: 当前接触.V（当前左端/右端接触）
+      range: 自动更新
+      unit: mm
+      var: WHEEL[11] / WHEEL[12]
+      ac: 4
+      text: '当前砂轮与修整轮接触时的 V 坐标，每次修整后自动更新
+
+        修整界面砂轮状态为旧砂轮时，修整从此位置开始
+
+        '
+    - id: S4D3
+      marks:
+      - ifIsUW
       - ifIsDressWare1
       name: 当前接触.U（当前左端/右端接触）
       range: 自动更新
@@ -287,15 +325,16 @@ blocks:
         修整界面砂轮状态为旧砂轮时，修整从此位置开始
 
         '
+      dup: true
     - id: S4D3
       marks:
       - ifIsDressWare2
-      name: 当前接触.U（当前左端/右端接触）
+      name: 当前接触.V（当前左端/右端接触）
       range: 自动更新
       unit: mm
       var: WHEEL[11] / WHEEL[12]
       ac: 4
-      text: '当前砂轮与修整轮接触时的 U 坐标，每次修整后自动更新
+      text: '当前砂轮与修整轮接触时的 V 坐标，每次修整后自动更新
 
         修整界面砂轮状态为旧砂轮时，修整从此位置开始
 

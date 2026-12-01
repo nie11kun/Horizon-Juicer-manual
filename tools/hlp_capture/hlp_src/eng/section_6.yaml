@@ -105,9 +105,9 @@ blocks:
 
       **Nomal**: trapezoid with one flank section per side
 
-      **Extended**: trapezoid with two flank sections of different angle per side, with flat or tapered top
+      **Extended**: trapezoid defined by width and height at the pitch diameter and other drawing dimensions, with flat or tapered top
 
-      **Hat**: trapezoid defined by width and height at the pitch diameter (with a cap-shaped transition at the top)
+      **Hat**: trapezoid with two flank sections of different angle per side (cap-shaped transition at the top)
 
       '
   - params:
@@ -130,7 +130,7 @@ blocks:
 
         '
     - id: S6D9
-      name: 'left slash Ang / right slash Ang (Extended - Clear-Left angle / Clear-Right angle / Flank-Left angle / Flank-Right angle)'
+      name: 'left slash Ang / right slash Ang (Hat - Clear-Left angle / Clear-Right angle / Flank-Left angle / Flank-Right angle)'
       range: 0~90
       unit: °
       var: SHAPE_MODEL[94]、SHAPE_MODEL[95]、SHAPE_MODEL[98]、SHAPE_MODEL[99]
@@ -139,7 +139,7 @@ blocks:
 
         '
     - id: S6D10
-      name: Height (Extended mode Clear-Tooth height / total-Tooth height)
+      name: Height (Hat mode Clear-Tooth height / total-Tooth height)
       range: 0~50
       unit: mm
       var: SHAPE_MODEL[96]、SHAPE_MODEL[100]
@@ -169,16 +169,16 @@ blocks:
       range: Horizon / Taper
       var: SHAPE_MODEL[25]
       ac: 4
-      text: 'The wheel root (corresponding to the thread crest) is flat (Horizon) or tapered (Taper)
+      text: 'Shown when the trapezoid mode is **Extended**: the wheel root (corresponding to the thread crest) is flat (Horizon) or tapered (Taper)
 
         '
     - id: S6D14
-      name: Hat trapezoid parameters
+      name: Extended trapezoid parameters
       range: according to the drawing
       unit: mm / °
       var: SHAPE_MODEL[11]~SHAPE_MODEL[22]
       ac: 4
-      text: 'Shown when the trapezoid mode is **Hat**; enter from the workpiece drawing:
+      text: 'Shown when the trapezoid mode is **Extended**; enter from the workpiece drawing:
 
         **Pitch**, **Taper**: pitch and taper of the profile
 
@@ -200,9 +200,9 @@ blocks:
       var: SHAPE_MODEL[26]
       text: '**Nomal**: trapezoid with one flank section per side
 
-        **Extended**: trapezoid with two flank sections per side
+        **Extended**: trapezoid defined by width and height at the pitch diameter
 
-        **Hat**: trapezoid defined by width and height at the pitch diameter
+        **Hat**: trapezoid with two flank sections per side
 
         Shown after **Trapezoidal - tooth profile dressing mode selection** is enabled in the machine configuration; otherwise the trapezoid profile is always Nomal
 

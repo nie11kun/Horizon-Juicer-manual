@@ -22,10 +22,14 @@ blocks:
           - t: 安装新砂轮后，点击屏幕下方 **修整参数** 进入修整界面
             img: {src: dress_main_ext.png, h: 300}
             marks: [ifIsExternal]
+          - t: 选择 [修整器类型](section_3.html#S3D2)：碟形修整轮插补修整选 **X-Z**，成型滚压轮选 **成型X**
+            marks: [ifIsDressWare3, ifIsNotXW]
           - t: 选择 [修整器类型](section_3.html#S3D2)：碟形修整轮插补修整选 **X-W**，成型滚压轮选 **成型X**
-            marks: [ifIsDressWare3]
+            marks: [ifIsDressWare3, ifIsXW]
+          - t: 选择 [修整器类型](section_3.html#S3D1)：碟形修整轮插补修整选 **V-W**，成型滚压轮选 **成型V**
+            marks: [ifIsDressWare1, ifIsNotUW]
           - t: 选择 [修整器类型](section_3.html#S3D1)：碟形修整轮插补修整选 **U-W**，成型滚压轮选 **成型U**
-            marks: [ifIsDressWare1]
+            marks: [ifIsDressWare1, ifIsUW]
           - t: 插补修整：选择 [修整轮类型](section_3.html#S3D3) 和 [齿形](section_3.html#S3D4)，点击右侧对应齿形软键设置齿形参数
             img: {src: shape_tri_int.png, h: 300}
           - t: 点击右侧对应修整轮软键（单滚轮/方滚轮/双滚轮/滚压轮），按图纸输入修整轮直径、圆弧半径或齿高等参数

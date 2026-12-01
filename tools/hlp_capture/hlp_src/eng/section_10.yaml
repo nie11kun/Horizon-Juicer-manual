@@ -22,10 +22,14 @@ blocks:
           - t: After mounting the new wheel, click **dress** at the bottom of the screen to open the dressing screen
             img: {src: dress_main_ext.png, h: 300}
             marks: [ifIsExternal]
+          - t: "Select [Ware type](section_3.html#S3D2): **X-Z** for interpolation dressing with a disc dressing wheel, **Roll-X** for a form roller"
+            marks: [ifIsDressWare3, ifIsNotXW]
           - t: "Select [Ware type](section_3.html#S3D2): **X-W** for interpolation dressing with a disc dressing wheel, **Roll-X** for a form roller"
-            marks: [ifIsDressWare3]
+            marks: [ifIsDressWare3, ifIsXW]
+          - t: "Select [Ware type](section_3.html#S3D1): **V-W** for interpolation dressing with a disc dressing wheel, **Roll-V** for a form roller"
+            marks: [ifIsDressWare1, ifIsNotUW]
           - t: "Select [Ware type](section_3.html#S3D1): **U-W** for interpolation dressing with a disc dressing wheel, **Roll-U** for a form roller"
-            marks: [ifIsDressWare1]
+            marks: [ifIsDressWare1, ifIsUW]
           - t: "Interpolation dressing: select [Wheel type](section_3.html#S3D3) and [Shape Type](section_3.html#S3D4), then click the corresponding profile softkey on the right to set the profile parameters"
             img: {src: shape_tri_int.png, h: 300}
           - t: "Click the corresponding dressing wheel softkey on the right (Single W. / Round W. / Double W. / Roll W.) and enter the dressing wheel diameter, radii or tooth height from the drawing"

@@ -27,7 +27,7 @@ blocks:
       unit: mm
       var: DRESSER[3]
       ac: 4
-      text: 'Distance between grinding wheel centre and dressing wheel centre in the infeed direction; affects the front/back start position of dressing
+      text: 'Distance between grinding wheel centre and dressing wheel centre in the dressing infeed direction. When it is entered on a dressing wheel page, the program calculates the **initial contact** from it, the new wheel diameter and the dressing wheel diameter; on the other machine types it is only stored and not used
 
         Calculation:
 
@@ -35,13 +35,19 @@ blocks:
 
         2. Enter the **Disc diameter** D2 from the roller drawing
 
-        3. Move the machine until the wheel periphery just touches the dressing wheel periphery, record the X coordinate X1 and enter it as **curt Touch.X**
+        3. Move the dressing infeed axis until the wheel periphery just touches the dressing wheel periphery and record the coordinate X1 of this axis
 
-        ?ifIsFrontDress: 4. Dressing centre distance = |X1 + D1/2 + D2/2|
+        ?ifIsUW: 4. Dressing centre distance = -(X1 - D1/2 - D2/2), X1 being the U coordinate
 
-        ?ifIsBackDress: 4. Dressing centre distance = |X1 - D1/2 - D2/2|
+        ?ifIsXW: 4. Dressing centre distance = -(X1 - D1/2 - D2/2)
 
-        After setting it, check that **init Touch.X** equals the curt Touch.X just entered; if equal, the setting is correct
+        ?ifIsBackDress: 4. Dressing centre distance = -(X1 - D1/2 - D2/2)
+
+        ?ifIsDressWare3,ifIsNotXW: 4. Dressing centre distance = -(X1 + D1/2 + D2/2) (dresser in front of the wheel)
+
+        ?ifIsDressWare1,ifIsNotUW: 4. On this machine the centre distance is not used for calculation; enter the initial contact directly from the actual contact position
+
+        On machines with automatic calculation, check after setting that the **initial contact** equals X1; if equal, the setting is correct
 
         '
     - id: S4D6
@@ -220,6 +226,22 @@ blocks:
         '
     - id: S4D2
       marks:
+      - ifIsNotUW
+      - ifIsDressWare1
+      name: init Touch.V / Left Init-Touch.V / Right Init-Touch.V (Right Init-Touch.X)
+      rec: measure by hand
+      range: -500~500
+      unit: mm
+      var: WHEEL[13] / WHEEL[14] / WHEEL[15]
+      ac: 4
+      text: 'After mounting a new wheel, move the V axis until the dressing wheel just touches the highest point of the grinding wheel periphery and record the V coordinate
+
+        New wheel dressing starts from this position; with Double W. the left and right wheel contact positions are shown separately
+
+        '
+    - id: S4D2
+      marks:
+      - ifIsUW
       - ifIsDressWare1
       name: init Touch.U / Left Init-Touch.U / Right Init-Touch.U (Right Init-Touch.X)
       rec: measure by hand
@@ -232,16 +254,17 @@ blocks:
         New wheel dressing starts from this position; with Double W. the left and right wheel contact positions are shown separately
 
         '
+      dup: true
     - id: S4D2
       marks:
       - ifIsDressWare2
-      name: init Touch.U / Left Init-Touch.U / Right Init-Touch.U (Right Init-Touch.X)
+      name: init Touch.V / Left Init-Touch.V / Right Init-Touch.V (Right Init-Touch.X)
       rec: measure by hand
       range: -500~500
       unit: mm
       var: WHEEL[13] / WHEEL[14] / WHEEL[15]
       ac: 4
-      text: 'After mounting a new wheel, move the U axis until the dressing wheel just touches the highest point of the grinding wheel periphery and record the U coordinate
+      text: 'After mounting a new wheel, move the V axis until the dressing wheel just touches the highest point of the grinding wheel periphery and record the V coordinate
 
         New wheel dressing starts from this position; with Double W. the left and right wheel contact positions are shown separately
 
@@ -276,6 +299,21 @@ blocks:
       dup: true
     - id: S4D3
       marks:
+      - ifIsNotUW
+      - ifIsDressWare1
+      name: curt Touch.V / Left Cur-Touch.V / Right Cur-Touch.V (Right Cur-Touch.X)
+      range: updated automatically
+      unit: mm
+      var: WHEEL[11] / WHEEL[12]
+      ac: 4
+      text: 'V coordinate at which the current grinding wheel touches the dressing wheel, updated automatically after every dressing
+
+        When the wheel status on the dressing screen is Used W., dressing starts from this position
+
+        '
+    - id: S4D3
+      marks:
+      - ifIsUW
       - ifIsDressWare1
       name: curt Touch.U / Left Cur-Touch.U / Right Cur-Touch.U (Right Cur-Touch.X)
       range: updated automatically
@@ -287,15 +325,16 @@ blocks:
         When the wheel status on the dressing screen is Used W., dressing starts from this position
 
         '
+      dup: true
     - id: S4D3
       marks:
       - ifIsDressWare2
-      name: curt Touch.U / Left Cur-Touch.U / Right Cur-Touch.U (Right Cur-Touch.X)
+      name: curt Touch.V / Left Cur-Touch.V / Right Cur-Touch.V (Right Cur-Touch.X)
       range: updated automatically
       unit: mm
       var: WHEEL[11] / WHEEL[12]
       ac: 4
-      text: 'U coordinate at which the current grinding wheel touches the dressing wheel, updated automatically after every dressing
+      text: 'V coordinate at which the current grinding wheel touches the dressing wheel, updated automatically after every dressing
 
         When the wheel status on the dressing screen is Used W., dressing starts from this position
 
