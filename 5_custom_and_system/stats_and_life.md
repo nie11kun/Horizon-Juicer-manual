@@ -1,6 +1,8 @@
 # 5.3 加工统计、砂轮记录与配件寿命管理
 
-在 **CUSTOM 主页** 上，**`VS5 加工统计`**（需 **`ac4` 钥匙开关 3 档** 及 `TECHNOLOGY[57] = 1` 开启，进入 `a_stats.com` **`Mask1`**）与 **`VS3 配件寿命`**（**`ac7` 钥匙开关 0 档** 即可进入，需 `TECHNOLOGY[368] = 1` 开启，进入 `a_stats.com` **`Mask3`**）为两个独立的垂直软键入口，共同隶属于 `a_stats.com` 模块，将“工艺质量追溯”与“耗材预警防错”集中管理。
+在 **CUSTOM 主页** 上，统计与耗材模块共同隶属于 `a_stats.com`，提供两个独立的垂直软键入口：
+- **`VS5 加工统计`**（`Mask1`）：需 **`ac4` 钥匙开关 3 档** 及 `TECHNOLOGY[57] = 1` 开启，用于追溯换砂轮台账与修整轮寿命；
+- **`VS3 配件寿命`**（`Mask3`）：**`ac7` 钥匙开关 0 档** 即可进入，需 `TECHNOLOGY[368] = 1` 开启，用于监控核心耗材预警与防错停机。
 
 ## 1. 加工统计主视图与修整轮生命周期（`Mask1`）
 
@@ -25,16 +27,15 @@
 
 ![配件寿命管理界面实拍（Mask3）](../images/sinutrain/hmi_stats_life.png)
 
-| 序号 | 监控配件项目 | 设定寿命（NC 变量） | 当前已用计数 | 报警阈值 | 重置时间记录 | 适用机型 |
-| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | **滚轮** | `SERVICE_LIFE[0]` | `SERVICE_LIFE[10]` | `SERVICE_LIFE[5]` | `SERVICE_LIFE_TXT[0]` | 全机型 |
-| **2** | **夹具** | `SERVICE_LIFE[1]` | `SERVICE_LIFE[11]` | `SERVICE_LIFE[6]` | `SERVICE_LIFE_TXT[1]` | 全机型 |
-| **3** | **金刚笔一（外圆）** | `SERVICE_LIFE[2]` | `SERVICE_LIFE[12]` | `SERVICE_LIFE[7]` | `SERVICE_LIFE_TXT[2]` | 仅磨削中心（`;ifIsCenter`） |
-| **4** | **金刚笔二（端面）** | `SERVICE_LIFE[3]` | `SERVICE_LIFE[13]` | `SERVICE_LIFE[8]` | `SERVICE_LIFE_TXT[3]` | 仅磨削中心（`;ifIsCenter`） |
+| 监控配件项目与适用机型 | 设定寿命（NC） | 当前已用计数 | 报警阈值 | 重置时间记录 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. 滚轮**（全机型） | `SERVICE_LIFE[0]` | `SERVICE_LIFE[10]` | `SERVICE_LIFE[5]` | `SERVICE_LIFE_TXT[0]` |
+| **2. 夹具**（全机型） | `SERVICE_LIFE[1]` | `SERVICE_LIFE[11]` | `SERVICE_LIFE[6]` | `SERVICE_LIFE_TXT[1]` |
+| **3. 金刚笔一（外圆）**<br>*仅磨削中心（`;ifIsCenter`）* | `SERVICE_LIFE[2]` | `SERVICE_LIFE[12]` | `SERVICE_LIFE[7]` | `SERVICE_LIFE_TXT[2]` |
+| **4. 金刚笔二（端面）**<br>*仅磨削中心（`;ifIsCenter`）* | `SERVICE_LIFE[3]` | `SERVICE_LIFE[13]` | `SERVICE_LIFE[8]` | `SERVICE_LIFE_TXT[3]` |
 
-> **机型差异说明**：对于**普通外/内螺纹机型（`;ifIsNotCenter`）**，`Mask3` 表格仅显示前 2 行（**滚轮**与**夹具**），且底层 `B_SET_SERVICE_LIFE.SPF` 会自动裁剪跳过金刚笔一/二的寿命初始化、计数与报警检查。
->
-> **配件编码登记与单行重置**：`Mask3` 表格下方提供 **`滚轮编号`**（NC：`SERVICE_LIFE_TXT[5]` / HMI：`SERVICE_LIFE_TXT[6]`）与 **`夹具编号`**（NC：`SERVICE_LIFE_TXT[6]` / HMI：`SERVICE_LIFE_TXT[7]`）登记框，并设有 **`报警提示信息`**（`SERVICE_LIFE[19]` = `1` 开启）开关；更换任一耗材后勾选该行右侧 **`重置`** 按钮，系统会立即将对应 `目前寿命` 清零并刷新 `重置时间`（`SERVICE_LIFE_TXT[0..3]`）。
+- **机型差异**：对于**普通外/内螺纹机型（`;ifIsNotCenter`）**，`Mask3` 表格仅显示前 2 行（**滚轮**与**夹具**），底层 `B_SET_SERVICE_LIFE.SPF` 也会自动跳过金刚笔一/二的初始化、计数与报警检查。
+- **配件编码登记与单行重置**：表格下方提供 **`滚轮编号`**（NC：`SERVICE_LIFE_TXT[5]` / HMI：`SERVICE_LIFE_TXT[6]`）、**`夹具编号`**（NC：`SERVICE_LIFE_TXT[6]` / HMI：`SERVICE_LIFE_TXT[7]`）与 **`报警提示信息`**（`SERVICE_LIFE[19]` = `1` 开启）开关；更换耗材后勾选该行右侧 **`重置`** 按钮，即可立即清零对应 `目前寿命` 并刷新 `重置时间`（`SERVICE_LIFE_TXT[0..3]`）。
 
 ### 自动累加与超限停机保护逻辑（`B_SET_SERVICE_LIFE.SPF`）
 

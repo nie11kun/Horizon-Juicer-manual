@@ -53,20 +53,25 @@
 4. **2× 超采样技术示意图（[tools/generate_diagrams.py](tools/generate_diagrams.py) & [tools/build_diagrams_and_cover.py](tools/build_diagrams_and_cover.py)）**：
    - `images/diagrams/` 下架构图与原理图须以 `3200×1520` 绘制再 `LANCZOS` 降采样至 `1600×760`；
    - 使用 `msyh.ttc` / `msyhbd.ttc` 渲染混合中英文（禁用缺字终端字体与方框符号），复杂说明须经像素宽度换行防止溢出边框。
+5. **新增/更新图片必须用 `tinifier.bat` 压缩**：
+   - 凡在 `images/`（含 `images/sinutrain/`、`images/diagrams/`）、封面图或 HMI 帮助图包中**新增或重新生成**的 PNG/JPG 图片，经 `read_file` 目检通过后，**必须调用系统环境变量中的 `tinifier` 进行压缩**：单张改动用 `tinifier.bat <文件相对路径>`，**多张改动时一次性并发传多个目标路径/目录**（例如 `& "c:\Users\Marco Nie\Application\tinifier.exe" compress -e png -e jpg -e PNG -e JPG -r <path1> <path2> ...` 或直接传单个改动子目录给 `tinifier.bat`），避免逐张反复启动命令浪费效率；
+   - **只传本次改动的目标文件路径或目录**（日常改单图时不要对整个 `images/` 目录全量重跑以免浪费 TinyPNG API 额度）；
+   - 保留 `tools/raw_overrides/` 为无损干净底图，**不对底图做有损压缩**；
+   - 仅单张更新截图时，通过 Python 单独调用 `annotate_image(...)`，勿运行全量 `annotate_screenshots.py` 覆盖其它已压缩成品图。
 
 ---
 
 ## 4. HonKit 排版、KaTeX 与构建验收门禁
 
 1. **表格防断列与防截断规则**：
-   - [styles/website.css](styles/website.css) 与 [styles/pdf.css](styles/pdf.css) 已启用表格单元格自动换行与 `code` 断行（`word-break: break-all; overflow-wrap: anywhere;`），并设置 `.markdown-section { overflow-x: visible !important; }` 防止静默裁切；
+   - [styles/website.css](styles/website.css) 与 [styles/pdf.css](styles/pdf.css) 在桌面端采用表格 `overflow-wrap: break-word; word-break: normal;`（表内 `code` 同样不腰斩断字），并在 `@media screen and (max-width: 900px)` 窄屏下启用 `overflow-wrap: anywhere;` 兜底，同时设置 `.markdown-section { overflow-x: visible !important; }` 防止静默裁切；
    - **严禁在 Markdown 表格单元格内写入未转义的竖线 `|`**（即便包在行内反引号中，也会被 HonKit 提前拆分成多余列并遗留裸反引号）；多路径/多选项须改用顿号、`或`、`/` 或 `<br>` 分隔；
    - 撰写宽表时控制列数（通常 `<= 5` 列）与长连续路径/数组枚举（必要时用 `<br>` 分行）。
 2. **KaTeX 与 HTML 转义安全**：
    - 同一段落中避免出现未转义的双 `$`（如 `$A_DBB[...]` 与 `$MN_...`）；正文中系统美元符变量统一写作 <code>&#36;A_DBB[...]</code>，或在独立代码块内书写；严禁把行内反引号 `` ` `` 跨入 `<code>...</code>` 标签。
 3. **收尾必跑验证流水线**（每次修改完成后按序执行，不可跳过）：
-   1. `npm run build` → 确认全部章节（当前 40 页 / 83 个资源文件）无报错生成；
-   2. `python tools/audit_manual.py` → 确认全部 Markdown（40 篇）与引用图片（81 处嵌入）存在、无旧图、无敏感词、无散落 `$`、无表格断列、无裸数字下标缩写，且 `_book/**/*.html` 中 `<table>` 列数全部匹配（`td == th`）、零 `Bad <code> spans`、零残余反引号/星号与零 `katex-error`，输出 `ALL AUDITS PASSED!`；
+   1. `npm run build` → 确认全部章节（当前 42 页 / 84 个资源文件）无报错生成；
+   2. `python tools/audit_manual.py` → 确认全部 Markdown（42 篇）与引用图片（82 处嵌入）存在、无旧图、无敏感词、无散落 `$`、无表格断列、无裸数字下标缩写，且 `_book/**/*.html` 中 `<table>` 列数全部匹配（`td == th`）、零 `Bad <code> spans`、零残余反引号/星号与零 `katex-error`，输出 `ALL AUDITS PASSED!`；
    3. Playwright 视口表格溢出与图片加载检查 → 在 `1366/1024/800/660px` 视口扫描全部生成页，`overflows` 与 `broken_imgs`（校验 `img.complete && img.naturalWidth > 0`）均须为 `0`；
    4. `npm run pdf` → **执行 `npm run pdf` 前，以及向 `tools/vm_bridge/packages/` 生成含 `.md` 文件的临时程序包前，均必须先停止后台 `honkit serve` 进程**（防止 `chokidar` 监听 `_ebook_tmp` 或临时包内 `Parameter_Index.md` 触发并发重建导致 Node V8 堆内存 OOM），随后验证生成 `output.pdf`（大于 1 MB、`%PDF-` 头部有效，且经 PyMuPDF 校验 `right_edge_warnings == 0`）；
    5. **GitHub Pages 发布核验**：推送 `main` 前确认 `git status` 中未暂存/跟踪 `tools/audit_manual.py` 与 `tools/vm_bridge/packages/`；推送后确认 `.github/workflows/deploy.yml` 运行成功并将静态站点部署至 `gh-pages`（保持根目录 `CNAME` 为 `hj-manual.niekun.net`）。

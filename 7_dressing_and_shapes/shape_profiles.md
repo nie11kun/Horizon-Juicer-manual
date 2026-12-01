@@ -4,14 +4,24 @@
 
 ## 1. 四大标准齿形参数详解
 
-> **变量下标说明**：本节括号内标注的 `SHAPE_MODEL[...]` 与 `DRESSER[...]` 均为 **NC 全局数组（0-based 下标，与 `MGUD.DEF` 和 `Parameter_Index.md` 一致）**；若核对 `a_shapecommon.com` HMI 脚本绑定，请统一按 **HMI 索引 = NC 索引 + 1** 换算（详见 [10.3 节](../10_appendix_and_troubleshooting/variables_and_markers.md)）。
+> **变量下标说明**：本节括号内标注的 `SHAPE_MODEL[...]` 与 `DRESSER[...]` 均为 **NC 全局数组（0-based 下标，与 `MGUD.DEF` 和 `Parameter_Index.md` 一致）**；若核对 `a_shapecommon.com` HMI 脚本绑定，请统一按 **HMI 索引 = NC 索引 + 1** 换算（详见 [10.4 节](../10_appendix_and_troubleshooting/full_variable_index.md)）。
 
 ### 1.1 三角齿形（`Mask7` 标准 / `Mask10` 带丝底凹槽）
 
 ![SinuTrain 三角齿形参数界面实拍（Mask7）](../images/sinutrain/hmi_shape_triangle.png)
 
-- **标准三角（`DRESSER[111] = 0`）**：设置 **`齿底圆弧半径`**（`SHAPE_MODEL[100]`）、**`左/右斜面角度`**（`SHAPE_MODEL[101]` / `SHAPE_MODEL[102]`，与垂线夹角，如 `60°` 公制螺纹单边输 `30°`）、**`左/右齿根圆弧半径`**（`SHAPE_MODEL[1]` / `SHAPE_MODEL[2]`）、**`齿高`**（`SHAPE_MODEL[103]`）、**`锥度`**（`SHAPE_MODEL[5]`）及 **`延长线角度`**（`SHAPE_MODEL[104]`）；
-- **带丝底凹槽（`Mask10`，当 `DRESSER[111] = 1` 且 `SHAPE_MODEL[6] = 1` 时）**：拆分为上下两段独立定义 **`上-左/右斜面角度 & 上-齿高`**（`SHAPE_MODEL[105]` / `SHAPE_MODEL[106]` / `SHAPE_MODEL[107]`）与 **`下-左/右斜面角度 & 总-齿高`**（`SHAPE_MODEL[101]` / `SHAPE_MODEL[102]` / `SHAPE_MODEL[103]`），专门用于带排屑凹槽或特殊顶角的三角螺纹。
+- **标准三角（`DRESSER[111] = 0`）**：
+
+| 界面参数 | NC 变量（0-based） | 说明 |
+| :--- | :--- | :--- |
+| **齿底圆弧半径** | `SHAPE_MODEL[100]` | 齿顶/齿底过渡圆弧半径 |
+| **左/右斜面角度** | `SHAPE_MODEL[101]` / `SHAPE_MODEL[102]` | 与垂线夹角（如 `60°` 公制螺纹单边输 `30°`） |
+| **左/右齿根圆弧半径** | `SHAPE_MODEL[1]` / `SHAPE_MODEL[2]` | 砂轮两侧齿根圆弧半径 |
+| **齿高 / 锥度 / 延长线角度** | `SHAPE_MODEL[103]` / `SHAPE_MODEL[5]` / `SHAPE_MODEL[104]` | 总齿高、齿形锥度及侧面外延角度 |
+
+- **带丝底凹槽（`Mask10`，当 `DRESSER[111] = 1` 且 `SHAPE_MODEL[6] = 1` 时）**：专门用于带排屑凹槽或特殊顶角的三角螺纹，拆分为上下两段斜面独立定义：
+  - **上段斜面**：**`上-左斜面角度`**（`SHAPE_MODEL[105]`）、**`上-右斜面角度`**（`SHAPE_MODEL[106]`）、**`上-齿高`**（`SHAPE_MODEL[107]`）；
+  - **下段斜面**：**`下-左斜面角度`**（`SHAPE_MODEL[101]`）、**`下-右斜面角度`**（`SHAPE_MODEL[102]`）、**`总-齿高`**（`SHAPE_MODEL[103]`）。
 
 ![SinuTrain 三角带丝底凹槽两段斜面齿形界面实拍（Mask10）](../images/sinutrain/hmi_shape_tri_groove.png)
 
@@ -21,8 +31,12 @@
 
 根据 `系统配置` 是否打开 `SHAPE_MODEL[26] = 1`，允许通过顶端下拉框切换三种梯形模式（`SHAPE_MODEL[25]`）：
 
-1. **`0` 标准对称/等腰梯形（`Mask8`）**：设定 `齿底长度`（`SHAPE_MODEL[90]`）、`齿底左/右圆弧半径`（`SHAPE_MODEL[91]` / `SHAPE_MODEL[92]`）、`左/右斜面角度`（`SHAPE_MODEL[93]` / `SHAPE_MODEL[94]`）、`左/右齿根圆弧 R`（`SHAPE_MODEL[3]` / `SHAPE_MODEL[4]`）、`齿高`（`SHAPE_MODEL[95]`）、`锥度`（`SHAPE_MODEL[11]`）、`齿顶模式`（`SHAPE_MODEL[24]`：`0` 平顶 / `1` 锥顶）与 `延长线角度`（`SHAPE_MODEL[96]`）；
-2. **`1` 扩展偏梯形/锯齿形（`Mask1`）**：按螺距直接输入 `螺距`（`SHAPE_MODEL[10]`）、`中径宽度`（`SHAPE_MODEL[12]`）、`中径高度`（`SHAPE_MODEL[13]`）、`齿底高度`（`SHAPE_MODEL[14]`）、`左/右半角`（`SHAPE_MODEL[15]` / `SHAPE_MODEL[16]`）、`左/右齿尖 R`（`SHAPE_MODEL[17]` / `SHAPE_MODEL[18]`）、`左/右齿底 R`（`SHAPE_MODEL[19]` / `SHAPE_MODEL[20]`）与 `延长斜线角度`（`SHAPE_MODEL[21]`）；
+1. **`0` 标准对称/等腰梯形（`Mask8`）**：
+   - 底边与侧面：`齿底长度`（`SHAPE_MODEL[90]`）、`齿底左/右圆弧半径`（`SHAPE_MODEL[91]` / `SHAPE_MODEL[92]`）、`左/右斜面角度`（`SHAPE_MODEL[93]` / `SHAPE_MODEL[94]`）；
+   - 齿根与齿顶：`左/右齿根圆弧 R`（`SHAPE_MODEL[3]` / `SHAPE_MODEL[4]`）、`齿高`（`SHAPE_MODEL[95]`）、`锥度`（`SHAPE_MODEL[11]`）、`齿顶模式`（`SHAPE_MODEL[24]`：`0` 平顶 / `1` 锥顶）与 `延长线角度`（`SHAPE_MODEL[96]`）。
+2. **`1` 扩展偏梯形/锯齿形（`Mask1`）**：
+   - 基本尺寸：`螺距`（`SHAPE_MODEL[10]`）、`中径宽度`（`SHAPE_MODEL[12]`）、`中径高度`（`SHAPE_MODEL[13]`）、`齿底高度`（`SHAPE_MODEL[14]`）；
+   - 角度与圆角：`左/右半角`（`SHAPE_MODEL[15]` / `SHAPE_MODEL[16]`）、`左/右齿尖 R`（`SHAPE_MODEL[17]` / `SHAPE_MODEL[18]`）、`左/右齿底 R`（`SHAPE_MODEL[19]` / `SHAPE_MODEL[20]`）与 `延长斜线角度`（`SHAPE_MODEL[21]`）。
 3. **`2` 戴帽梯形（`Mask3`）**：两段斜面结构，区分上斜面角度（`SHAPE_MODEL[97]` / `SHAPE_MODEL[98]`）与下斜面角度（`SHAPE_MODEL[93]` / `SHAPE_MODEL[94]`），及上齿高（`SHAPE_MODEL[99]`）与总齿高（`SHAPE_MODEL[95]`）。
 
 ![SinuTrain 扩展偏梯形（锯齿形）齿形参数界面实拍（Mask1）](../images/sinutrain/hmi_shape_trap_ext.png)
@@ -60,12 +74,16 @@ $$e = \left( R - \frac{D_b}{2} \right) \cdot \sin\left( \frac{\alpha}{180} \cdot
 
 ![四大标准齿形几何定义与滚珠双圆弧参数对比示意图](../images/diagrams/diag_tooth_profiles.png)
 
-*仅外螺纹在 `VS8 下一页` 可选*：结构同样采用三列左/右圆弧及偏心表（`SHAPE_MODEL[30..41]`），附加 **`修整圆弧角度`**（`SHAPE_MODEL[42]`，`45°~90°`）、**`过渡斜线角度 / 长度`**（`SHAPE_MODEL[43]` / `SHAPE_MODEL[44]`）、**`齿顶过渡方式`**（`SHAPE_MODEL[49]`：`0` 圆弧 / `1` 平顶）、**`齿顶圆弧 R`**（`SHAPE_MODEL[45]`）、**`中径`**（`SHAPE_MODEL[46]`）、**`小径`**（`SHAPE_MODEL[47]`）与 **`中径接触角`**（`SHAPE_MODEL[48]`）。
+*仅外螺纹在 `VS8 下一页` 可选*：结构同样采用三列左/右圆弧及偏心表（`SHAPE_MODEL[30..41]`），并附加以下专属参数：
+- **修整与过渡**：`修整圆弧角度`（`SHAPE_MODEL[42]`，`45°~90°`）、`过渡斜线角度 / 长度`（`SHAPE_MODEL[43]` / `SHAPE_MODEL[44]`）；
+- **齿顶与径向控制**：`齿顶过渡方式`（`SHAPE_MODEL[49]`：`0` 圆弧 / `1` 平顶）、`齿顶圆弧 R`（`SHAPE_MODEL[45]`）、`中径`（`SHAPE_MODEL[46]`）、`小径`（`SHAPE_MODEL[47]`）与 `中径接触角`（`SHAPE_MODEL[48]`）。
 
 ## 2. 多线修整、外部轨迹与通用“10 线段积木模型”
 
-1. **多线（多牙）一体修整**：
-   - 在三角（开关 `SHAPE_MODEL[8]` / 齿数 `SHAPE_MODEL[9]` / 间隔螺距 `SHAPE_MODEL[29]` / 齿高补偿 `SHAPE_MODEL[73]`）、梯形（`SHAPE_MODEL[74]` / `SHAPE_MODEL[66]` / `SHAPE_MODEL[75]` / `SHAPE_MODEL[76]`）及双圆弧（`SHAPE_MODEL[77]` / `SHAPE_MODEL[67]` / `SHAPE_MODEL[78]` / `SHAPE_MODEL[79]`）界面左下/右下角均设有 **多线修整** 扩展栏，可一次性在单片宽砂轮上同时修出 `N` 个等螺距牙槽，支持 **`间隔螺距`** 与 **`齿高补偿`**（正值令左侧齿逐个变矮以作渐进切入牙）。
+1. **多线（多牙）一体修整**：可一次性在单片宽砂轮上同时修出 `N` 个等螺距牙槽，支持 **`间隔螺距`** 与 **`齿高补偿`**（正值令左侧齿逐个变矮以作渐进切入牙）。三类齿形的扩展栏变量（`开关 / 齿数 / 间隔螺距 / 齿高补偿`）对应如下：
+   - **三角**：`SHAPE_MODEL[8]` / `SHAPE_MODEL[9]` / `SHAPE_MODEL[29]` / `SHAPE_MODEL[73]`；
+   - **梯形**：`SHAPE_MODEL[74]` / `SHAPE_MODEL[66]` / `SHAPE_MODEL[75]` / `SHAPE_MODEL[76]`；
+   - **双圆弧**：`SHAPE_MODEL[77]` / `SHAPE_MODEL[67]` / `SHAPE_MODEL[78]` / `SHAPE_MODEL[79]`。
 2. **外部自定义齿形轨迹（`DRESSER[139]` & `D_EXTERNE_SHAPE.SPF` / `D_LINE_TOOL_SHAPE.SPF`）**：
    - 当标准三角/梯形/双圆弧无法满足特殊异形螺杆时，在 **修整配置** 打开 **`外部齿形参数显示`（NC：`DRESSER[110]=1` / HMI：`DRESSER[111]`）**，可在修整主画面选择调用外挂曲线子程序：
      - **`D_EXTERNE_SHAPE.SPF`（`1 = 左右分开修整`）**：按 `DRESSER[56]` 设定的插补平面（`G17` / `G18` / `G19`）分别以 `DRESSER[44]=0`（右半边）与 `1`（左半边）分段切入修整；

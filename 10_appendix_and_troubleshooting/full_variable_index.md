@@ -7,7 +7,11 @@
 ### 快速分类导航目录
 
 - [1. `MGUD.DEF` 全局变量声明总表（60 项）](#mgud-def-list)
-- **2. `Parameter_Index.md` 全量明细（30 类 / 1,554 项）**：[PLC_NC交换变量（33 项）](#pi-sec-1) · [与桁架机器人交互相关的信号（13 项）](#pi-sec-2) · [快速输入输出信号（8 项）](#pi-sec-3) · [自动测量信号（6 项）](#pi-sec-4) · [修整主参数(DRESSER)（146 项）](#pi-sec-5) · [初始化参数(INI)（163 项）](#pi-sec-6) · [对刀(TOOL_SET)（70 项）](#pi-sec-7) · [滚轮参数(WHEEL)（20 项）](#pi-sec-8) · [磨削参数(GRIND)（10 项）](#pi-sec-9) · [工序基本参数（130 项）](#pi-sec-10) · [工艺表格参数（433 项）](#pi-sec-11) · [DIY参数（14 项）](#pi-sec-12) · [工件头数参数（8 项）](#pi-sec-13) · [当前磨削次数参数（10 项）](#pi-sec-14) · [修整进给量参数（29 项）](#pi-sec-15) · [修整速度参数（29 项）](#pi-sec-16) · [修整轮线速度参数（35 项）](#pi-sec-17) · [磨削修整次数参数（29 项）](#pi-sec-18) · [R参数使用情况（7 项）](#pi-sec-19) · [内螺纹反相孔倒角参数（28 项）](#pi-sec-20) · [内螺纹夹具自磨R参数版程序参数（22 项）](#pi-sec-21) · [蜗杆用R参数（23 项）](#pi-sec-22) · [通用齿形模型变量（78 项）](#pi-sec-23) · [SHAPE MODEL（136 项）](#pi-sec-24) · [RING GROOVE（31 项）](#pi-sec-25) · [SCREW TAP（19 项）](#pi-sec-26) · [SERVICE_LIFE（15 项）](#pi-sec-27) · [SERVICE_LIFE_TXT（7 项）](#pi-sec-28) · [DRESS_WHEEL_NUM（1 项）](#pi-sec-29) · [DRESS_WHEEL_DATE（1 项）](#pi-sec-30)
+- **2. `Parameter_Index.md` 全量明细（30 类 / 1,554 项）**：
+  - **信号与 I/O**：[PLC_NC交换变量（33 项）](#pi-sec-1) · [与桁架机器人交互相关的信号（13 项）](#pi-sec-2) · [快速输入输出信号（8 项）](#pi-sec-3) · [自动测量信号（6 项）](#pi-sec-4)
+  - **核心磨削与修整**：[修整主参数(DRESSER)（146 项）](#pi-sec-5) · [初始化参数(INI)（163 项）](#pi-sec-6) · [对刀(TOOL_SET)（70 项）](#pi-sec-7) · [滚轮参数(WHEEL)（20 项）](#pi-sec-8) · [磨削参数(GRIND)（10 项）](#pi-sec-9)
+  - **工艺与 R 参数**：[工序基本参数（130 项）](#pi-sec-10) · [工艺表格参数（433 项）](#pi-sec-11) · [DIY参数（14 项）](#pi-sec-12) · [工件头数参数（8 项）](#pi-sec-13) · [当前磨削次数参数（10 项）](#pi-sec-14) · [修整进给量参数（29 项）](#pi-sec-15) · [修整速度参数（29 项）](#pi-sec-16) · [修整轮线速度参数（35 项）](#pi-sec-17) · [磨削修整次数参数（29 项）](#pi-sec-18) · [R参数使用情况（7 项）](#pi-sec-19) · [内螺纹反相孔倒角参数（28 项）](#pi-sec-20) · [内螺纹夹具自磨R参数版程序参数（22 项）](#pi-sec-21) · [蜗杆用R参数（23 项）](#pi-sec-22)
+  - **齿形与寿命台账**：[通用齿形模型变量（78 项）](#pi-sec-23) · [SHAPE MODEL（136 项）](#pi-sec-24) · [RING GROOVE（31 项）](#pi-sec-25) · [SCREW TAP（19 项）](#pi-sec-26) · [SERVICE_LIFE（15 项）](#pi-sec-27) · [SERVICE_LIFE_TXT（7 项）](#pi-sec-28) · [DRESS_WHEEL_NUM（1 项）](#pi-sec-29) · [DRESS_WHEEL_DATE（1 项）](#pi-sec-30)
 - [3. `MGUD.DEF` 补充系统与备份变量表（22 项）](#mgud-extra-vars)
 
 <a id="mgud-def-list"></a>

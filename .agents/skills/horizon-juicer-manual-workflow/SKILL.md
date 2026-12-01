@@ -49,12 +49,13 @@ description: >-
 1. **HMI 与软件截图框选标注**（[tools/annotate_screenshots.py](../../../tools/annotate_screenshots.py)，当前维护 7 张 Creator + 60 张 SinuTrain HMI 截图）：
    - 规范坐标与气泡模式：尽量使用 `out_l`、`out_r`、`top_r`、`bot_l`、`vleft`（右侧 VS）、`htop`（底栏 HS），确保编号气泡不遮挡界面文字或输入框数值；
    - **像素行扫描防切字**：EasyScreen 实测渲染行存在顶栏偏移与行高放大，精调紧凑多行框选时先用 Pillow 扫描 `tools/raw_overrides/*.png` 的非背景像素行区间 `[y0, y1]`，让框线精确落在行间空白处；图例文字中必须书写完整数组名（如 `TECHNOLOGY[350/351]`，严禁简写为 `TECH[...]`）；
-   - 运行 `python tools/annotate_screenshots.py` 输出至 `images/creator_*.png` 与 `images/sinutrain/hmi_*.png`。
+   - 运行 `python tools/annotate_screenshots.py` 输出至 `images/creator_*.png` 与 `images/sinutrain/hmi_*.png`（仅单张更新截图时，通过 Python 单独调用 `annotate_image(...)` 避免覆盖其它已压缩成品图）。
 2. **2× 超采样原理图与封面/架构图**（[tools/generate_diagrams.py](../../../tools/generate_diagrams.py)、[tools/build_diagrams_and_cover.py](../../../tools/build_diagrams_and_cover.py)）：
    - `diag_*.png` 使用 `3200×1520` 画布 + `msyh.ttc` / `msyhbd.ttc` 绘制并 `LANCZOS` 降采样到 `1600×760`；
    - 长文本使用 `wrap_text_px` 按像素宽度换行，避免压线或出框。
    - **特别核对点**：`diag_mcp_keys.png`、`hmi_navigation_map.png`、`arch_ecosystem_flow.png` 中权限必须遵循 `ac1=制造商口令 / ac2=服务口令 / ac3=用户口令 / ac4..7=钥匙开关3..0档`，软键必须按画面分离、标明选配显隐。
 3. **目检门禁**：任何重绘或重标注图片必须调用 `read_file` 查看完整输出 PNG，核查文字清晰度、框线包围完整度与气泡对齐度。
+4. **新增/更新图片用 `tinifier` 批量/单次压缩**：目检通过后，调用系统 `PATH` 中的 `tinifier.bat <文件或目录>`（多张改动时一次性并发传给 `tinifier.exe compress -e png -e jpg -e PNG -e JPG -r <paths...>`，避免逐张调用浪费时间；日常只传本次改动的目标以节省 TinyPNG API 额度；`tools/raw_overrides/` 底图保留无损不压缩）。
 
 ---
 
@@ -64,7 +65,7 @@ description: >-
 2. **禁止裸数字下标缩写**：正文与表格引用 NC/HMI 数组或 PLC 地址时，必须写出完整变量名与下标（如 `SHAPE_MODEL[1]` / `SHAPE_MODEL[2]`、`NC：PROCESS[45] / HMI：PROCESS[46]`、`INI[157]` / `INI[160]`、<code>&#36;A_DBB[3]</code> / <code>&#36;A_DBB[4]</code>、`DB4900.DBX3.0` / `DB4900.DBX4.0`），严禁省略数组前缀写成 `（1/2）`、`（103）`、`[160]`、`HMI 44` 等裸数字；密集参数节首须补充 0-based NC vs `+1` HMI 换算说明。
 3. **Markdown 表格防断列**：严禁在表格单元格内出现未转义的竖线 `|`（包括行内代码 `` `/user|oem|siemens/...` `` 内部），否则 HonKit 会提前拆分出多余列并遗留裸反引号；多路径/多选项改用顿号、`或`、`/` 或 `<br>`。
 4. `$` 符号安全：正文系统变量写为 `<code>&#36;A_DBB[...]</code>`，数学公式用 `$...$` 或 `$$...$$`，不可留孤立 `$`。
-5. 宽表格布局：优先控制在 3～5 列；长列表用 `<br>` 分隔；保持 [styles/website.css](../../../styles/website.css) 中 `.markdown-section { overflow-x: visible !important; }` 及 `td code { word-break: break-all; overflow-wrap: anywhere; }` 不被覆盖。
+5. 宽表格布局：优先控制在 3～5 列；长列表用 `<br>` 分隔；保持 [styles/website.css](../../../styles/website.css) 中 `.markdown-section { overflow-x: visible !important; }`、桌面端 `table td/code` `overflow-wrap: break-word; word-break: normal;` 及 `@media (max-width: 900px)` 窄屏 `overflow-wrap: anywhere;` 规则不被覆盖。
 
 ---
 
@@ -77,9 +78,9 @@ description: >-
    npm run build
    python tools/audit_manual.py
    ```
-   确认全部章节（当前 40 页 / 83 个资源文件）零报错生成、`SUMMARY.md` 无缺页/孤儿页、图片全存在（81 处文档内嵌图）、无旧图/敏感词/散落 `$`、无裸数字下标缩写、Markdown 表格列数一致，且 `_book/**/*.html` 中 `<table>` 列数完全匹配（`td == th`）、`<code>` 标签完整、零残余反引号/星号与零 `katex-error`，输出 `ALL AUDITS PASSED!`。
+   确认全部章节（当前 42 页 / 84 个资源文件）零报错生成、`SUMMARY.md` 无缺页/孤儿页、图片全存在（82 处文档内嵌图）、无旧图/敏感词/散落 `$`、无裸数字下标缩写、Markdown 表格列数一致，且 `_book/**/*.html` 中 `<table>` 列数完全匹配（`td == th`）、`<code>` 标签完整、零残余反引号/星号与零 `katex-error`，输出 `ALL AUDITS PASSED!`。
 2. **Playwright 多视口表格防溢出与图片加载实测**：
-   - 使用 Python `playwright.sync_api` 打开 `_book/` 全部生成 HTML 页面（当前 40 页），在 `1366px（带侧边栏）`、`1024px（带侧边栏）`、`800px`、`660px` 视口下检测 `.markdown-section table` 的 `getBoundingClientRect().right` 与 `scrollWidth` 是否超过 `.markdown-section`，同时校验全部 `<img>` 标签 `complete && naturalWidth > 0`，确认 `overflows == 0` 且 `broken_imgs == 0`。
+   - 使用 Python `playwright.sync_api` 打开 `_book/` 全部生成 HTML 页面（当前 42 页），在 `1366px（带侧边栏）`、`1024px（带侧边栏）`、`800px`、`660px` 视口下检测 `.markdown-section table` 的 `getBoundingClientRect().right` 与 `scrollWidth` 是否超过 `.markdown-section`，同时校验全部 `<img>` 标签 `complete && naturalWidth > 0`，确认 `overflows == 0` 且 `broken_imgs == 0`。
 3. **PDF 导出与检验（先停 Serve 防 OOM）**：
    ```powershell
    # 先停止端口 4000 / 35729 上运行的 honkit serve，避免 chokidar 监听 _ebook_tmp 触发堆溢出

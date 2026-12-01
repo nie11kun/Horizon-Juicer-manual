@@ -46,14 +46,25 @@
 
 在工艺参数界面右侧可根据机床硬件与授权选配打开三个专业设置页：
 
-| 软键入口 | 子画面 | 核心设置内容 |
-| :---: | :--- | :--- |
-| **`VS4`** | **附加配置（`Mask3`）** | 1. **梯度进刀**：分别开关 `粗磨梯度变化`（NC：`TECHNOLOGY[118]` / HMI：`TECHNOLOGY[119]`）与 `半精磨梯度变化`（NC：`TECHNOLOGY[124]` / HMI：`TECHNOLOGY[125]`）及 `总变化量`（NC：`TECHNOLOGY[119]` / HMI：`TECHNOLOGY[120]`，第一刀与最后一刀进给差值；注意：若总变化量大于设定进刀量两倍则自动取消梯度）；<br>2. **多头分头微调**：开启 `TECHNOLOGY[125]=1`（HMI：`TECHNOLOGY[126]`）后，支持分别对 **第 1 头至第 6 头** 独立输入 `X 进刀补偿`（`TECHNOLOGY[144..149]`）、`C 角度补偿`（`TECHNOLOGY[342..347]`）与 `X 锥度补偿`（`TECHNOLOGY[380..385]`），解决多头丝杠各头分度及尺寸微差 |
-| **`VS5`** | **Y 轴设置（`Mask4`）** | 针对带有数控 `Y` 轴偏心补偿机构的多轴磨床：设定电主轴端面距 `A` 轴回转中心距（`TECHNOLOGY[353]`）、`磨杆长度`（`TECHNOLOGY[360]`）、`修整中心到磨杆端面距`（`TECHNOLOGY[365]`）及 `A=0°` 基准 Y 位（`TECHNOLOGY[354/355]`）。开启 `自动计算实际位置`（`TECHNOLOGY[356]=1`）后，系统根据旋转角 `A` 自动解算并补偿磨削/修整 `Y` 轴目标坐标（`TECHNOLOGY[357/358]`） |
-| **`VS6`** | **UW 挡块设置（`Mask5`）** | *仅内螺纹配置了 **UW 修整器**（`;ifIsUW`）显示（未配 UW 时界面自动屏蔽该软键）*：当主轴配有机械挡块/力矩夹紧轴（NC：`TECHNOLOGY[364]=1` / HMI：`TECHNOLOGY[365]`）时，设定 **`夹紧位置`**（`TECHNOLOGY[361]` / HMI：`TECHNOLOGY[362]`）、**`松开位置`**（`TECHNOLOGY[362]` / HMI：`TECHNOLOGY[363]`）、**`夹紧力矩 %`**（`TECHNOLOGY[363]` / HMI：`TECHNOLOGY[364]`）与 **`监控范围 mm`**（`TECHNOLOGY[366]` / HMI：`TECHNOLOGY[367]`），配合 <code>&#36;A_DBB[40]</code> / <code>&#36;A_DBB[41]</code> 确保 `UW` 修整期间磨头刚性锁止不发生振动偏移 |
+### 3.1 `VS4` 附加配置（`Mask3`）
+
+- **梯度进刀**：分别开关 `粗磨梯度变化`（NC：`TECHNOLOGY[118]` / HMI：`TECHNOLOGY[119]`）与 `半精磨梯度变化`（NC：`TECHNOLOGY[124]` / HMI：`TECHNOLOGY[125]`）及 `总变化量`（NC：`TECHNOLOGY[119]` / HMI：`TECHNOLOGY[120]`，第一刀与最后一刀进给差值；注意：若总变化量大于设定进刀量两倍则自动取消梯度）；
+- **多头分头微调**：开启 `TECHNOLOGY[125]=1`（HMI：`TECHNOLOGY[126]`）后，支持分别对 **第 1 头至第 6 头** 独立输入 `X 进刀补偿`（`TECHNOLOGY[144..149]`）、`C 角度补偿`（`TECHNOLOGY[342..347]`）与 `X 锥度补偿`（`TECHNOLOGY[380..385]`），解决多头丝杠各头分度及尺寸微差。
 
 ![工艺附加配置界面实拍（Mask3：梯度进刀与 6 头分头微调）](../images/sinutrain/hmi_process_addon.png)
 
+### 3.2 `VS5` Y 轴设置（`Mask4`）
+
+针对带有数控 `Y` 轴偏心补偿机构的多轴磨床：
+- **基础几何偏置**：设定电主轴端面距 `A` 轴回转中心距（`TECHNOLOGY[353]`）、`磨杆长度`（`TECHNOLOGY[360]`）、`修整中心到磨杆端面距`（`TECHNOLOGY[365]`）及 `A=0°` 基准 Y 位（`TECHNOLOGY[354/355]`）；
+- **自动计算实际位置**：开启 `TECHNOLOGY[356]=1` 后，系统根据旋转角 `A` 自动解算并补偿磨削/修整 `Y` 轴目标坐标（`TECHNOLOGY[357/358]`）。
+
 ![工艺 Y 轴设置界面实拍（Mask4：A 轴回转偏心与 Y 轴自动计算）](../images/sinutrain/hmi_process_yaxis.png)
+
+### 3.3 `VS6` UW 挡块设置（`Mask5`）
+
+*仅内螺纹配置了 **UW 修整器**（`;ifIsUW`）显示（未配 UW 时界面自动屏蔽该软键）*：
+- **使能与位置设置**：当主轴配有机械挡块/力矩夹紧轴（NC：`TECHNOLOGY[364]=1` / HMI：`TECHNOLOGY[365]`）时，设定 **`夹紧位置`**（`TECHNOLOGY[361]` / HMI：`TECHNOLOGY[362]`）与 **`松开位置`**（`TECHNOLOGY[362]` / HMI：`TECHNOLOGY[363]`）；
+- **力矩与锁止监控**：设定 **`夹紧力矩 %`**（`TECHNOLOGY[363]` / HMI：`TECHNOLOGY[364]`）与 **`监控范围 mm`**（`TECHNOLOGY[366]` / HMI：`TECHNOLOGY[367]`），配合 <code>&#36;A_DBB[40]</code> / <code>&#36;A_DBB[41]</code> 确保 `UW` 修整期间磨头刚性锁止不发生振动偏移。
 
 ![工艺 UW 挡块设置界面实拍（Mask5：力矩夹紧轴控制、夹紧/松开位与监控范围）](../images/sinutrain/hmi_process_uw_block.png)
