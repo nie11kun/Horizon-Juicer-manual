@@ -244,12 +244,11 @@ blocks:
       - ifIsUW
       - ifIsDressWare1
       name: init Touch.U / Left Init-Touch.U / Right Init-Touch.U (Right Init-Touch.X)
-      rec: measure by hand
-      range: -500~500
+      range: calculated automatically
       unit: mm
       var: WHEEL[13] / WHEEL[14] / WHEEL[15]
       ac: 4
-      text: 'After mounting a new wheel, move the U axis until the dressing wheel just touches the highest point of the grinding wheel periphery and record the U coordinate
+      text: 'U coordinate at which the dressing wheel touches the periphery of a new grinding wheel; read-only, calculated from the dressing centre distance, the new wheel diameter and the dressing wheel diameter after the centre distance is entered; if it is wrong, check the dressing centre distance
 
         New wheel dressing starts from this position; with Double W. the left and right wheel contact positions are shown separately
 
@@ -274,13 +273,17 @@ blocks:
       marks:
       - ifIsDressWare3
       name: init Touch.X / Left Init-Touch.X / Right Init-Touch.X
-      range: calculated automatically
+      range: calculated automatically (internal thread), entered by hand (external thread)
       unit: mm
       var: WHEEL[13] / WHEEL[14] / WHEEL[15]
       ac: 4
-      text: 'X coordinate at which the dressing wheel touches the periphery of a new grinding wheel; calculated automatically after the correct dressing centre distance is set
+      text: 'X coordinate at which the dressing wheel touches the periphery of a new grinding wheel
 
-        Can be used to check that the dressing centre distance is correct
+        ?ifIsInternal: On internal thread machines this field is read-only and calculated automatically after the correct dressing centre distance is set
+
+        ?ifIsExternal: External thread machines do not use the dressing centre distance: move the X axis until the dressing wheel just touches the highest point of the new wheel and enter this X coordinate here directly
+
+        ?ifIsInternal: Can be used to check that the dressing centre distance is correct
 
         '
     - id: S4D14

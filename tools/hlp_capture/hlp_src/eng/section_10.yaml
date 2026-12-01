@@ -37,13 +37,17 @@ blocks:
           - t: "Locate the dressing wheel: set [wheel distance](section_4.html#S4D12) (dressing centre distance) and [Dress Pos.W](section_4.html#S4D13) (dressing centre)"
             marks: [ifIsInternal]
             note: |
-              Dressing centre distance: measure the new wheel diameter D1 and enter it as New Wheel-D on the dressing screen; enter the dressing wheel diameter D2; move X until the wheel just touches the dressing wheel periphery and enter the X coordinate X1 as **curt Touch.X**
-              ?ifIsFrontDress: dressing centre distance = |X1 + D1/2 + D2/2|
-              ?ifIsBackDress: dressing centre distance = |X1 - D1/2 - D2/2|
-              After setting, **init Touch.X** on the dressing wheel page must equal the X1 just entered; if equal, it is correct
+              Dressing centre distance: measure the new wheel diameter D1 and enter it as New Wheel-D on the dressing screen; enter the dressing wheel diameter D2; move the dressing infeed axis until the wheel just touches the dressing wheel periphery and record the coordinate X1 of this axis
+              ?ifIsUW: dressing centre distance = -(X1 - D1/2 - D2/2), X1 being the U coordinate; after input, **init Touch.U** on the dressing wheel page is calculated automatically and must equal X1
+              ?ifIsXW: dressing centre distance = -(X1 - D1/2 - D2/2); after input, **init Touch.X** on the dressing wheel page is calculated automatically and must equal X1
+              ?ifIsBackDress: dressing centre distance = -(X1 - D1/2 - D2/2); after input, **init Touch.X** on the dressing wheel page is calculated automatically and must equal X1
+              ?ifIsDressWare3,ifIsNotXW: dressing centre distance = -(X1 + D1/2 + D2/2) (dresser in front of the wheel); after input, **init Touch.X** on the dressing wheel page is calculated automatically and must equal X1
+              ?ifIsDressWare1,ifIsNotUW: on this machine the centre distance is not used for calculation; enter the V coordinate X1 directly as **init Touch.V** on the dressing wheel page
               Dressing centre: touch both wheel faces with the left and right side faces of the dressing wheel, record Z1 and Z2; dressing centre = (Z1 + Z2) / 2
-          - t: "Locate the dressing wheel: set [Dress Pos.W](section_4.html#S4D6) (dressing centre) and enter the U coordinate at which the dressing wheel just touches the new wheel periphery as [init Touch.U](section_4.html#S4D2)"
-            marks: [ifIsExternal]
+          - t: "Locate the dressing wheel: set [Dress Pos.W](section_4.html#S4D6) (dressing centre) and enter the V coordinate at which the dressing wheel just touches the new wheel periphery as [init Touch.V](section_4.html#S4D2)"
+            marks: [ifIsExternal, ifIsDressWare1]
+          - t: "Locate the dressing wheel: set [Dress Pos.W](section_4.html#S4D13) (dressing centre) and enter the X coordinate at which the dressing wheel just touches the new wheel periphery as [init Touch.X](section_4.html#S4D14) (external thread machines do not use the dressing centre distance; the initial contact is entered by hand)"
+            marks: [ifIsExternal, ifIsDressWare3]
           - t: "Return to the dressing screen and set [Wheel Status](section_3.html#S3D16) to **New W.**"
           - t: "Enter [New Wheel-D](section_3.html#S3D14) (about 0.2 mm larger than measured), [Wh.Width](section_3.html#S3D13) and [Line Speed](section_3.html#S3D15) (usually about 22 m/s)"
           - t: "Set [Minimal diameter](section_3.html#S3D5); an alarm is given when the wheel becomes smaller"

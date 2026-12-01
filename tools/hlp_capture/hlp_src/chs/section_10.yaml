@@ -37,13 +37,17 @@ blocks:
           - t: 标定修整轮位置：设置 [修整中心距](section_4.html#S4D12) 和 [修整中心](section_4.html#S4D13)
             marks: [ifIsInternal]
             note: |
-              修整中心距：测量新砂轮直径 D1 输入修整界面新砂轮直径；输入修整轮直径 D2；移动 X 轴使砂轮刚好接触修整轮外沿，把 X 坐标 X1 输入 **当前接触.X**
-              ?ifIsFrontDress: 修整中心距 = |X1 + D1/2 + D2/2|
-              ?ifIsBackDress: 修整中心距 = |X1 - D1/2 - D2/2|
-              设置后滚轮界面的 **初始接触.X** 应等于刚才输入的 X1，相等即正确
+              修整中心距：测量新砂轮直径 D1 输入修整界面新砂轮直径；输入修整轮直径 D2；移动修整进给轴使砂轮刚好接触修整轮外沿，记录该轴坐标 X1
+              ?ifIsUW: 修整中心距 = -(X1 - D1/2 - D2/2)，X1 为 U 坐标；输入后滚轮界面的 **初始接触.U** 自动算出，应等于 X1
+              ?ifIsXW: 修整中心距 = -(X1 - D1/2 - D2/2)；输入后滚轮界面的 **初始接触.X** 自动算出，应等于 X1
+              ?ifIsBackDress: 修整中心距 = -(X1 - D1/2 - D2/2)；输入后滚轮界面的 **初始接触.X** 自动算出，应等于 X1
+              ?ifIsDressWare3,ifIsNotXW: 修整中心距 = -(X1 + D1/2 + D2/2)（修整器在砂轮前方）；输入后滚轮界面的 **初始接触.X** 自动算出，应等于 X1
+              ?ifIsDressWare1,ifIsNotUW: 本机修整中心距不参与计算，把 V 坐标 X1 直接输入滚轮界面的 **初始接触.V**
               修整中心：用修整轮左右侧面分别轻触砂轮两端面，记录 Z1、Z2，修整中心 = (Z1 + Z2) / 2
-          - t: 标定修整轮位置：设置 [修整中心](section_4.html#S4D6)，并把修整轮刚好接触新砂轮外圆时的 U 坐标输入 [初始接触.U](section_4.html#S4D2)
-            marks: [ifIsExternal]
+          - t: 标定修整轮位置：设置 [修整中心](section_4.html#S4D6)，并把修整轮刚好接触新砂轮外圆时的 V 坐标输入 [初始接触.V](section_4.html#S4D2)
+            marks: [ifIsExternal, ifIsDressWare1]
+          - t: 标定修整轮位置：设置 [修整中心](section_4.html#S4D13)，并把修整轮刚好接触新砂轮外圆时的 X 坐标输入 [初始接触.X](section_4.html#S4D14)（外螺纹机床不使用修整中心距，初始接触直接手动输入）
+            marks: [ifIsExternal, ifIsDressWare3]
           - t: 返回修整界面，将 [砂轮状态](section_3.html#S3D16) 设为 **新砂轮**
           - t: 输入 [新砂轮直径](section_3.html#S3D14)（比实测大 0.2mm 左右）、[砂轮宽度](section_3.html#S3D13)、[砂轮线速度](section_3.html#S3D15)（通常 22m/s 左右）
           - t: 设置 [砂轮最小磨削直径](section_3.html#S3D5)，砂轮小于此直径时报警
