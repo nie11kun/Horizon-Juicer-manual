@@ -38,7 +38,7 @@ blocks:
       name: Grinding related
       range: see table
       ac: 3
-      text: 'Wheel drive type, wheel action after machining, spiral exit, automatic rotation angle, constant speed mode, extended process interface, ring groove machining, three-wire measurement display, automatic rough grinding calculation, compensation display after dressing, left-hand machining direction, automatic door control, power-off retraction, additional cooling channel, pressure display, infeed mode for two-way grinding, etc.
+      text: 'Grinding wheel drive type (shown as **Internal wheel drive type** on grinding centers), wheel action after machining, spiral exit, automatic rotation angle, constant speed mode, extended process interface, ring groove machining, three-wire measurement display, automatic rough grinding calculation, compensation display after dressing, left-hand machining direction, automatic door control, power-off retraction, additional cooling channel, pressure display, infeed mode for two-way grinding, etc.
 
         '
     - id: S7D3

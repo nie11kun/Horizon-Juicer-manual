@@ -85,8 +85,9 @@ blocks:
       dup: true
     - id: S4D13
       marks:
+      - ifIsNotXW
       - ifIsDressWare3
-      name: Dress Pos.W (dressing centre)
+      name: Dress Pos.Z (dressing centre)
       rec: calculate from measurement
       range: -2000~2000
       unit: mm
@@ -101,8 +102,26 @@ blocks:
         '
     - id: S4D13
       marks:
-      - ifIsDressWare4
+      - ifIsXW
+      - ifIsDressWare3
       name: Dress Pos.W (dressing centre)
+      rec: calculate from measurement
+      range: -2000~2000
+      unit: mm
+      var: DRESSER[22]
+      ac: 4
+      text: 'Coordinate of the dresser horizontal axis when the dressing wheel (the arc centre for Single W.) is aligned with the middle of the grinding wheel width; affects the left/right position of the dressed profile
+
+        Measuring: touch the left and right faces of the grinding wheel with the side faces of the dressing wheel and record Z1 and Z2; dressing centre = (Z1 + Z2) / 2
+
+        With Double W. it is the coordinate when the middle between the two wheels is aligned with the grinding wheel centre
+
+        '
+      dup: true
+    - id: S4D13
+      marks:
+      - ifIsDressWare4
+      name: Dress Pos.Z (dressing centre)
       rec: calculate from measurement
       range: -2000~2000
       unit: mm
@@ -419,7 +438,9 @@ blocks:
 
         '
     - id: S4D19
-      name: NC-init Touch (profile formed contact)
+      marks:
+      - ifIsNotUW
+      name: NC-init Touch.V (profile formed contact)
       range: read-only
       unit: mm
       var: WHEEL[13]
@@ -427,6 +448,18 @@ blocks:
       text: 'Contact coordinate of the roller when the outer contour of a new wheel has been formed completely; recorded by the program
 
         '
+    - id: S4D19
+      marks:
+      - ifIsUW
+      name: NC-init Touch.U (profile formed contact)
+      range: read-only
+      unit: mm
+      var: WHEEL[13]
+      readonly: true
+      text: 'Contact coordinate of the roller when the outer contour of a new wheel has been formed completely; recorded by the program
+
+        '
+      dup: true
     - id: S4D23
       name: init Touch / curt Touch
       range: none

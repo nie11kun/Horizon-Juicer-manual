@@ -29,6 +29,23 @@ blocks:
 
         '
     - id: S27D4
+      marks:
+      - ifIsHasU
+      name: start Pos.U (left face grinding start point)
+      rec: calculated automatically
+      range: none
+      text: 'Calculated automatically from the external current grinding contact on the external parameter screen, read-only
+
+        ?ifIsHasU: grinding start point = external current contact + 0.1 mm
+
+        ?ifIsNotHasUFront: grinding start point = external current contact + 0.1 mm
+
+        ?ifIsNotHasUBack: grinding start point = external current contact - 0.1 mm
+
+        '
+    - id: S27D4
+      marks:
+      - ifIsNotHasU
       name: start Pos.X (left face grinding start point)
       rec: calculated automatically
       range: none
@@ -41,7 +58,27 @@ blocks:
         ?ifIsNotHasUBack: grinding start point = external current contact - 0.1 mm
 
         '
+      dup: true
     - id: S27D5
+      marks:
+      - ifIsHasU
+      name: end Pos.U (left face grinding end point)
+      rec: calculated automatically
+      range: none
+      text: 'Calculated automatically from the external current grinding contact and the left flange height, read-only
+
+        ?ifIsHasU: grinding end point = external current contact + flange height + 1 mm
+
+        ?ifIsNotHasUFront: grinding end point = external current contact + flange height + 1 mm
+
+        ?ifIsNotHasUBack: grinding end point = external current contact - flange height - 1 mm
+
+        During the reciprocating stroke the end point is further shortened by **End Pos Compensate** in the left face column
+
+        '
+    - id: S27D5
+      marks:
+      - ifIsNotHasU
       name: end Pos.X (left face grinding end point)
       rec: calculated automatically
       range: none
@@ -56,6 +93,7 @@ blocks:
         During the reciprocating stroke the end point is further shortened by **End Pos Compensate** in the left face column
 
         '
+      dup: true
     - id: S27D6
       name: L-face Init Touch.Z / Init Touch.Z (left face initial grinding contact)
       rec: enter after measuring by hand
@@ -84,6 +122,23 @@ blocks:
 
         '
     - id: S27D8
+      marks:
+      - ifIsHasU
+      name: start Pos.U (right face grinding start point)
+      rec: calculated automatically
+      range: none
+      text: 'Calculated automatically from the external current grinding contact and the right wall thickness, read-only
+
+        ?ifIsHasU: grinding start point = external current contact - wall thickness
+
+        ?ifIsNotHasUFront: grinding start point = external current contact - wall thickness
+
+        ?ifIsNotHasUBack: grinding start point = external current contact + wall thickness
+
+        '
+    - id: S27D8
+      marks:
+      - ifIsNotHasU
       name: start Pos.X (right face grinding start point)
       rec: calculated automatically
       range: none
@@ -96,7 +151,27 @@ blocks:
         ?ifIsNotHasUBack: grinding start point = external current contact + wall thickness
 
         '
+      dup: true
     - id: S27D9
+      marks:
+      - ifIsHasU
+      name: end Pos.U (right face grinding end point)
+      rec: calculated automatically
+      range: none
+      text: 'Calculated automatically from the external current grinding contact, read-only
+
+        ?ifIsHasU: grinding end point = external current contact + 1 mm
+
+        ?ifIsNotHasUFront: grinding end point = external current contact + 1 mm
+
+        ?ifIsNotHasUBack: grinding end point = external current contact - 1 mm
+
+        During the reciprocating stroke the end point is further shortened by **End Pos Compensate** in the right face column
+
+        '
+    - id: S27D9
+      marks:
+      - ifIsNotHasU
       name: end Pos.X (right face grinding end point)
       rec: calculated automatically
       range: none
@@ -111,6 +186,7 @@ blocks:
         During the reciprocating stroke the end point is further shortened by **End Pos Compensate** in the right face column
 
         '
+      dup: true
     - id: S27D10
       name: R-face Init Touch.Z / Init Touch.Z (right face initial grinding contact)
       rec: enter after measuring by hand
@@ -287,19 +363,43 @@ blocks:
 
         '
     - id: S27D29
+      marks:
+      - ifIsHasU
+      name: Start Pos.U (dressing start point)
+      rec: coordinate with the diamond about 5 mm in front of the wheel
+      range: none
+      text: 'Move the diamond dresser by hand to a suitable position in front of the wheel and record the coordinate as dressing start point
+
+        '
+    - id: S27D29
+      marks:
+      - ifIsNotHasU
       name: Start Pos.X (dressing start point)
       rec: coordinate with the diamond about 5 mm in front of the wheel
       range: none
       text: 'Move the diamond dresser by hand to a suitable position in front of the wheel and record the coordinate as dressing start point
 
         '
+      dup: true
     - id: S27D30
+      marks:
+      - ifIsHasU
+      name: End Pos.U (dressing end point)
+      rec: coordinate with the diamond about 5 mm behind the wheel
+      range: none
+      text: 'Move the diamond dresser by hand to a suitable position behind the wheel and record the coordinate as dressing end point
+
+        '
+    - id: S27D30
+      marks:
+      - ifIsNotHasU
       name: End Pos.X (dressing end point)
       rec: coordinate with the diamond about 5 mm behind the wheel
       range: none
       text: 'Move the diamond dresser by hand to a suitable position behind the wheel and record the coordinate as dressing end point
 
         '
+      dup: true
     - id: S27D31
       name: Line Speed (wheel surface speed for dressing)
       rec: none

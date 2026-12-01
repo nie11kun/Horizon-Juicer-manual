@@ -179,6 +179,19 @@ blocks:
         成型修整时齿形由滚轮决定，此项不起作用
 
         '
+    - id: S3D4
+      marks:
+      - ifIsOnlyArc
+      name: 齿形
+      range: 双圆弧（固定）
+      var: DRESSER[5]
+      readonly: true
+      text: '本机插补修整只修双圆弧齿形（滚珠丝杠/螺母滚道），齿形固定为 **双圆弧**，不可切换
+
+        齿形参数点击右侧对应的齿形软键设置
+
+        '
+      dup: true
     - id: S3D24
       name: 平面锥度
       range: 无

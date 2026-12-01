@@ -841,6 +841,18 @@ blocks:
 
         '
     - id: S1D76
+      marks:
+      - ifIsNotXW
+      name: Dress left.Z / Dress right.Z / Dress angle.C
+      range: none
+      var: DRESSER[64] / DRESSER[65] / INI[68]
+      ac: 4
+      text: 'For dressing the wheel before fixture grinding: left and right end coordinates of the dresser horizontal axis stroke, and the C-axis angle at which the headstock dresser is located
+
+        '
+    - id: S1D76
+      marks:
+      - ifIsXW
       name: Dress left.W / Dress right.W / Dress angle.C
       range: none
       var: DRESSER[64] / DRESSER[65] / INI[68]
@@ -848,6 +860,7 @@ blocks:
       text: 'For dressing the wheel before fixture grinding: left and right end coordinates of the dresser horizontal axis stroke, and the C-axis angle at which the headstock dresser is located
 
         '
+      dup: true
     - id: S1D77
       name: Current Pos.X (fixture dressing) / Dress Times / Dress Feed-Rate
       range: none

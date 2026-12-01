@@ -8,6 +8,19 @@ blocks:
       h: 300
   - params:
     - id: S26D1
+      marks:
+      - ifIsHasU
+      name: Safe Pos.U (external wheel retract position)
+      rec: rear limit of the external wheel axis
+      range: none
+      text: 'Safe position at which the external grinding wheel waits while internal grinding is done
+
+        Set it to the rear limit position to ensure safe operation
+
+        '
+    - id: S26D1
+      marks:
+      - ifIsNotHasU
       name: Safe Pos.X (external wheel retract position)
       rec: rear limit of the external wheel axis
       range: none
@@ -16,6 +29,7 @@ blocks:
         Set it to the rear limit position to ensure safe operation
 
         '
+      dup: true
     - id: S26D2
       name: Safe Pos.Z (table grinding start position)
       rec: Z coordinate with the workpiece clear of the external wheel
@@ -70,6 +84,21 @@ blocks:
 
         '
     - id: S26D8
+      marks:
+      - ifIsHasU
+      var: PROCESS[47]
+      name: Exter Init Touch.U / Init Touch.U (external initial grinding contact)
+      rec: enter after measuring by hand
+      range: none
+      ac: 4
+      text: 'Position at which the external wheel starts grinding the workpiece cylinder. In manual tool setting bring the wheel close to the workpiece outer diameter, leave a gap of about 0.05 mm and enter the coordinate
+
+        In Mass mode every part starts feeding from this position; after the external wheel is dressed the program compensates this value by the dressing amount
+
+        '
+    - id: S26D8
+      marks:
+      - ifIsNotHasU
       var: PROCESS[47]
       name: Exter Init Touch.X / Init Touch.X (external initial grinding contact)
       rec: enter after measuring by hand
@@ -80,7 +109,23 @@ blocks:
         In Mass mode every part starts feeding from this position; after the external wheel is dressed the program compensates this value by the dressing amount
 
         '
+      dup: true
     - id: S26D9
+      marks:
+      - ifIsHasU
+      var: PROCESS[21]
+      name: Exter Curt Touch.U / Current Touch.U (external current grinding contact)
+      rec: accumulated automatically
+      range: none
+      ac: 4
+      text: 'Current grinding position of the external wheel, updated automatically after every infeed
+
+        In Single mode the program continues from this position; the end face grinding start/end points and the step grinding positions are calculated from it
+
+        '
+    - id: S26D9
+      marks:
+      - ifIsNotHasU
       var: PROCESS[21]
       name: Exter Curt Touch.X / Current Touch.X (external current grinding contact)
       rec: accumulated automatically
@@ -91,6 +136,7 @@ blocks:
         In Single mode the program continues from this position; the end face grinding start/end points and the step grinding positions are calculated from it
 
         '
+      dup: true
     - id: S26D50
       name: Grind size compensa (grinding size compensation)
       rec: fine adjustment according to measurement
@@ -332,7 +378,9 @@ blocks:
 
         '
     - id: S26D32
-      name: current Touch (current dressing contact)
+      marks:
+      - ifIsHasU
+      name: current Touch.U (current dressing contact)
       rec: accumulated automatically
       range: none
       text: '?ifIsHasU: U-axis coordinate of the diamond and wheel in the front/back direction
@@ -342,8 +390,24 @@ blocks:
         Coordinate at which the current wheel touches the diamond; with wheel status Used W. dressing starts from this position. Updated automatically after every dressing
 
         '
+    - id: S26D32
+      marks:
+      - ifIsNotHasU
+      name: current Touch.X (current dressing contact)
+      rec: accumulated automatically
+      range: none
+      text: '?ifIsHasU: U-axis coordinate of the diamond and wheel in the front/back direction
+
+        ?ifIsNotHasU: X-axis coordinate of the diamond and wheel in the front/back direction
+
+        Coordinate at which the current wheel touches the diamond; with wheel status Used W. dressing starts from this position. Updated automatically after every dressing
+
+        '
+      dup: true
     - id: S26D33
-      name: Init Touch (initial dressing contact)
+      marks:
+      - ifIsHasU
+      name: Init Touch.U (initial dressing contact)
       rec: enter after measuring by hand
       range: none
       text: '?ifIsHasU: U-axis coordinate of the diamond and wheel in the front/back direction
@@ -353,6 +417,20 @@ blocks:
         Dressing position for a new wheel; make sure the diamond does not touch the wheel during the first dressing stroke from start to end point
 
         '
+    - id: S26D33
+      marks:
+      - ifIsNotHasU
+      name: Init Touch.X (initial dressing contact)
+      rec: enter after measuring by hand
+      range: none
+      text: '?ifIsHasU: U-axis coordinate of the diamond and wheel in the front/back direction
+
+        ?ifIsNotHasU: X-axis coordinate of the diamond and wheel in the front/back direction
+
+        Dressing position for a new wheel; make sure the diamond does not touch the wheel during the first dressing stroke from start to end point
+
+        '
+      dup: true
     - id: S26D34
       name: Minimal diameter (minimum grinding diameter)
       rec: calculate the smallest usable wheel diameter
@@ -545,6 +623,19 @@ blocks:
 
         '
     - id: S26D58
+      marks:
+      - ifIsHasU
+      name: Current Touch.U / Init Touch.U
+      range: read-only
+      unit: mm
+      readonly: true
+      text: 'Current grinding position and initial contact of the step; the initial contact is taken from the external current or initial contact (decided by Grind Pos Choice)
+
+        '
+      var: PROCESS[109]、TECHNOLOGY[178]、PROCESS[21]、PROCESS[47]
+    - id: S26D58
+      marks:
+      - ifIsNotHasU
       name: Current Touch.X / Init Touch.X
       range: read-only
       unit: mm
@@ -553,6 +644,7 @@ blocks:
 
         '
       var: PROCESS[109]、TECHNOLOGY[178]、PROCESS[21]、PROCESS[47]
+      dup: true
     - id: S26D59
       name: Total Amount / Set Amount
       range: read-only

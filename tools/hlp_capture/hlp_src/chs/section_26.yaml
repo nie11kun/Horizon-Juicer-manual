@@ -8,6 +8,19 @@ blocks:
       h: 300
   - params:
     - id: S26D1
+      marks:
+      - ifIsHasU
+      name: 安全位置.U（外圆退刀位）
+      rec: 外圆轴向后极限位
+      range: 无
+      text: '此参数影响加工内磨时外圆砂轮停留安全位置
+
+        推荐将此参数设置到向后极限位置，保证机床安全运行
+
+        '
+    - id: S26D1
+      marks:
+      - ifIsNotHasU
       name: 安全位置.X（外圆退刀位）
       rec: 外圆轴向后极限位
       range: 无
@@ -16,6 +29,7 @@ blocks:
         推荐将此参数设置到向后极限位置，保证机床安全运行
 
         '
+      dup: true
     - id: S26D2
       name: 安全位置.Z（台面磨削起始位）
       rec: 工件离开外圆砂轮后Z坐标
@@ -70,8 +84,10 @@ blocks:
 
         '
     - id: S26D8
+      marks:
+      - ifIsHasU
       var: PROCESS[47]
-      name: 外圆初始磨削接触
+      name: 外圆初始接触.U / 初始磨削接触.U
       rec: 手动测量后输入
       range: 无
       ac: 4
@@ -80,9 +96,25 @@ blocks:
         批量生产模式下每个工件从此位置开始进刀；外圆砂轮修整后程序按修整量自动补偿此值
 
         '
+    - id: S26D8
+      marks:
+      - ifIsNotHasU
+      var: PROCESS[47]
+      name: 外圆初始接触.X / 初始磨削接触.X
+      rec: 手动测量后输入
+      range: 无
+      ac: 4
+      text: '外圆砂轮开始磨削工件外圆的位置。手动对刀时使砂轮接近工件外圆，留约 0.05mm 间隙，记录此时坐标输入
+
+        批量生产模式下每个工件从此位置开始进刀；外圆砂轮修整后程序按修整量自动补偿此值
+
+        '
+      dup: true
     - id: S26D9
+      marks:
+      - ifIsHasU
       var: PROCESS[21]
-      name: 外圆当前磨削接触
+      name: 外圆当前接触.U / 当前磨削接触.U
       rec: 自动累计
       range: 无
       ac: 4
@@ -91,6 +123,20 @@ blocks:
         单件调整模式下启动程序从此位置继续磨削；端面磨削起点、终点和台阶磨削位置都以它为基准计算
 
         '
+    - id: S26D9
+      marks:
+      - ifIsNotHasU
+      var: PROCESS[21]
+      name: 外圆当前接触.X / 当前磨削接触.X
+      rec: 自动累计
+      range: 无
+      ac: 4
+      text: '外圆砂轮当前的磨削位置，每次进刀后自动更新
+
+        单件调整模式下启动程序从此位置继续磨削；端面磨削起点、终点和台阶磨削位置都以它为基准计算
+
+        '
+      dup: true
     - id: S26D50
       name: 磨削尺寸补偿
       rec: 根据测量结果微调
@@ -332,7 +378,9 @@ blocks:
 
         '
     - id: S26D32
-      name: 当前接触
+      marks:
+      - ifIsHasU
+      name: 当前修整接触.U
       rec: 自动累积
       range: 无
       text: '?ifIsHasU: 此参数输入金刚笔和砂轮前后位置上U轴的坐标
@@ -342,8 +390,24 @@ blocks:
         当前砂轮和金刚笔接触时候的坐标，砂轮状态为旧砂轮时使用此修整位置开始修整。此参数每次修整后会自动计算累计
 
         '
+    - id: S26D32
+      marks:
+      - ifIsNotHasU
+      name: 当前修整接触.X
+      rec: 自动累积
+      range: 无
+      text: '?ifIsHasU: 此参数输入金刚笔和砂轮前后位置上U轴的坐标
+
+        ?ifIsNotHasU: 此参数输入金刚笔和砂轮前后位置上X轴的坐标
+
+        当前砂轮和金刚笔接触时候的坐标，砂轮状态为旧砂轮时使用此修整位置开始修整。此参数每次修整后会自动计算累计
+
+        '
+      dup: true
     - id: S26D33
-      name: 初始接触
+      marks:
+      - ifIsHasU
+      name: 初始修整接触.U
       rec: 手动测量后输入
       range: 无
       text: '?ifIsHasU: 此参数输入金刚笔和砂轮前后位置上U轴的坐标
@@ -353,6 +417,20 @@ blocks:
         新砂轮时砂轮和金刚笔修整位置，此参数需保证第一次修整时金刚笔从起点到终点修整过程中金刚笔不要接触砂轮
 
         '
+    - id: S26D33
+      marks:
+      - ifIsNotHasU
+      name: 初始修整接触.X
+      rec: 手动测量后输入
+      range: 无
+      text: '?ifIsHasU: 此参数输入金刚笔和砂轮前后位置上U轴的坐标
+
+        ?ifIsNotHasU: 此参数输入金刚笔和砂轮前后位置上X轴的坐标
+
+        新砂轮时砂轮和金刚笔修整位置，此参数需保证第一次修整时金刚笔从起点到终点修整过程中金刚笔不要接触砂轮
+
+        '
+      dup: true
     - id: S26D34
       name: 最小磨削直径
       rec: 计算砂轮最小可用直径
@@ -545,6 +623,19 @@ blocks:
 
         '
     - id: S26D58
+      marks:
+      - ifIsHasU
+      name: 当前磨削接触.U / 初始磨削接触.U
+      range: 只读
+      unit: mm
+      readonly: true
+      text: '台阶的当前磨削位置与起始接触位置；初始接触取自外圆当前或初始接触（由初始接触模式决定）
+
+        '
+      var: PROCESS[109]、TECHNOLOGY[178]、PROCESS[21]、PROCESS[47]
+    - id: S26D58
+      marks:
+      - ifIsNotHasU
       name: 当前磨削接触.X / 初始磨削接触.X
       range: 只读
       unit: mm
@@ -553,6 +644,7 @@ blocks:
 
         '
       var: PROCESS[109]、TECHNOLOGY[178]、PROCESS[21]、PROCESS[47]
+      dup: true
     - id: S26D59
       name: 累计磨削总量 / 设定磨削总量
       range: 只读

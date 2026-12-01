@@ -29,7 +29,9 @@ blocks:
 
         '
     - id: S27D4
-      name: 左端面磨削起点
+      marks:
+      - ifIsHasU
+      name: 磨削起点.U（左端面）
       rec: 自动计算
       range: 无
       text: '根据外圆参数界面的外圆当前磨削接触自动计算，只读
@@ -41,8 +43,26 @@ blocks:
         ?ifIsNotHasUBack: 磨削起点 = 外圆当前接触 - 0.1mm
 
         '
+    - id: S27D4
+      marks:
+      - ifIsNotHasU
+      name: 磨削起点.X（左端面）
+      rec: 自动计算
+      range: 无
+      text: '根据外圆参数界面的外圆当前磨削接触自动计算，只读
+
+        ?ifIsHasU: 磨削起点 = 外圆当前接触 + 0.1mm
+
+        ?ifIsNotHasUFront: 磨削起点 = 外圆当前接触 + 0.1mm
+
+        ?ifIsNotHasUBack: 磨削起点 = 外圆当前接触 - 0.1mm
+
+        '
+      dup: true
     - id: S27D5
-      name: 左端面磨削终点
+      marks:
+      - ifIsHasU
+      name: 磨削终点.U（左端面）
       rec: 自动计算
       range: 无
       text: '根据外圆当前磨削接触和左端面耳高自动计算，只读
@@ -56,6 +76,24 @@ blocks:
         实际拉磨时终点再按左端面一栏的 **终点补偿** 缩短
 
         '
+    - id: S27D5
+      marks:
+      - ifIsNotHasU
+      name: 磨削终点.X（左端面）
+      rec: 自动计算
+      range: 无
+      text: '根据外圆当前磨削接触和左端面耳高自动计算，只读
+
+        ?ifIsHasU: 磨削终点 = 外圆当前接触 + 耳高 + 1mm
+
+        ?ifIsNotHasUFront: 磨削终点 = 外圆当前接触 + 耳高 + 1mm
+
+        ?ifIsNotHasUBack: 磨削终点 = 外圆当前接触 - 耳高 - 1mm
+
+        实际拉磨时终点再按左端面一栏的 **终点补偿** 缩短
+
+        '
+      dup: true
     - id: S27D6
       name: 左端面初始磨削接触
       rec: 手动测量后输入
@@ -84,7 +122,9 @@ blocks:
 
         '
     - id: S27D8
-      name: 右端面磨削起点
+      marks:
+      - ifIsHasU
+      name: 磨削起点.U（右端面）
       rec: 自动计算
       range: 无
       text: '根据外圆当前磨削接触和右端面壁厚自动计算，只读
@@ -96,8 +136,26 @@ blocks:
         ?ifIsNotHasUBack: 磨削起点 = 外圆当前接触 + 壁厚
 
         '
+    - id: S27D8
+      marks:
+      - ifIsNotHasU
+      name: 磨削起点.X（右端面）
+      rec: 自动计算
+      range: 无
+      text: '根据外圆当前磨削接触和右端面壁厚自动计算，只读
+
+        ?ifIsHasU: 磨削起点 = 外圆当前接触 - 壁厚
+
+        ?ifIsNotHasUFront: 磨削起点 = 外圆当前接触 - 壁厚
+
+        ?ifIsNotHasUBack: 磨削起点 = 外圆当前接触 + 壁厚
+
+        '
+      dup: true
     - id: S27D9
-      name: 右端面磨削终点
+      marks:
+      - ifIsHasU
+      name: 磨削终点.U（右端面）
       rec: 自动计算
       range: 无
       text: '根据外圆当前磨削接触自动计算，只读
@@ -111,6 +169,24 @@ blocks:
         实际拉磨时终点再按右端面一栏的 **终点补偿** 缩短
 
         '
+    - id: S27D9
+      marks:
+      - ifIsNotHasU
+      name: 磨削终点.X（右端面）
+      rec: 自动计算
+      range: 无
+      text: '根据外圆当前磨削接触自动计算，只读
+
+        ?ifIsHasU: 磨削终点 = 外圆当前接触 + 1mm
+
+        ?ifIsNotHasUFront: 磨削终点 = 外圆当前接触 + 1mm
+
+        ?ifIsNotHasUBack: 磨削终点 = 外圆当前接触 - 1mm
+
+        实际拉磨时终点再按右端面一栏的 **终点补偿** 缩短
+
+        '
+      dup: true
     - id: S27D10
       name: 右端面初始磨削接触
       rec: 手动测量后输入
@@ -287,19 +363,43 @@ blocks:
 
         '
     - id: S27D29
-      name: 修整起点
+      marks:
+      - ifIsHasU
+      name: 修整起点.U
       rec: 金刚笔在砂轮前侧外 5mm 处的坐标
       range: 无
       text: '手动将金刚笔开到砂轮前侧合适位置，记录坐标定位修整起点
 
         '
+    - id: S27D29
+      marks:
+      - ifIsNotHasU
+      name: 修整起点.X
+      rec: 金刚笔在砂轮前侧外 5mm 处的坐标
+      range: 无
+      text: '手动将金刚笔开到砂轮前侧合适位置，记录坐标定位修整起点
+
+        '
+      dup: true
     - id: S27D30
-      name: 修整终点
+      marks:
+      - ifIsHasU
+      name: 修整终点.U
       rec: 金刚笔在砂轮后侧外 5mm 处的坐标
       range: 无
       text: '手动将金刚笔开到砂轮后侧合适位置，记录坐标作为修整终点
 
         '
+    - id: S27D30
+      marks:
+      - ifIsNotHasU
+      name: 修整终点.X
+      rec: 金刚笔在砂轮后侧外 5mm 处的坐标
+      range: 无
+      text: '手动将金刚笔开到砂轮后侧合适位置，记录坐标作为修整终点
+
+        '
+      dup: true
     - id: S27D31
       name: 砂轮线速度
       rec: 无

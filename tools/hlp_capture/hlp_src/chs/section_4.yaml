@@ -85,8 +85,9 @@ blocks:
       dup: true
     - id: S4D13
       marks:
+      - ifIsNotXW
       - ifIsDressWare3
-      name: 修整中心.W
+      name: 修整中心.Z
       rec: 按测量计算
       range: -2000~2000
       unit: mm
@@ -101,8 +102,26 @@ blocks:
         '
     - id: S4D13
       marks:
-      - ifIsDressWare4
+      - ifIsXW
+      - ifIsDressWare3
       name: 修整中心.W
+      rec: 按测量计算
+      range: -2000~2000
+      unit: mm
+      var: DRESSER[22]
+      ac: 4
+      text: '修整轮（单滚轮为圆弧圆心）对准砂轮宽度中心时修整器水平轴的坐标，影响修出齿形的左右位置
+
+        测量方法：用修整轮左右侧面分别轻触砂轮左右端面，记录两个坐标 Z1、Z2，修整中心 = (Z1 + Z2) / 2
+
+        双滚轮时为两滚轮间距中心对准砂轮中心时的坐标
+
+        '
+      dup: true
+    - id: S4D13
+      marks:
+      - ifIsDressWare4
+      name: 修整中心.Z
       rec: 按测量计算
       range: -2000~2000
       unit: mm
@@ -419,7 +438,9 @@ blocks:
 
         '
     - id: S4D19
-      name: 轮廓成型接触
+      marks:
+      - ifIsNotUW
+      name: 轮廓成型接触.V
       range: 只读
       unit: mm
       var: WHEEL[13]
@@ -427,6 +448,18 @@ blocks:
       text: '新砂轮外轮廓完全修出成型时滚压轮的接触坐标，由程序记录
 
         '
+    - id: S4D19
+      marks:
+      - ifIsUW
+      name: 轮廓成型接触.U
+      range: 只读
+      unit: mm
+      var: WHEEL[13]
+      readonly: true
+      text: '新砂轮外轮廓完全修出成型时滚压轮的接触坐标，由程序记录
+
+        '
+      dup: true
     - id: S4D23
       name: 初始接触 / 当前接触
       range: 无

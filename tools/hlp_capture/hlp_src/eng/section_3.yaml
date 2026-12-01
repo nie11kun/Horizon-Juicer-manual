@@ -179,6 +179,19 @@ blocks:
         With form dressing the profile is given by the roller and this setting has no effect
 
         '
+    - id: S3D4
+      marks:
+      - ifIsOnlyArc
+      name: Shape Type (tooth profile)
+      range: Arc (fixed)
+      var: DRESSER[5]
+      readonly: true
+      text: 'Interpolation dressing on this machine dresses only the double-arc (gothic arch) profile for ball screws and nuts; the profile is fixed to **Arc** and cannot be changed
+
+        Set the profile parameters with the corresponding profile softkey on the right
+
+        '
+      dup: true
     - id: S3D24
       name: Planar taper
       range: none

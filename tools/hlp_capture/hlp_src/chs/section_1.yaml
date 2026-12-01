@@ -837,6 +837,18 @@ blocks:
 
         '
     - id: S1D76
+      marks:
+      - ifIsNotXW
+      name: 修整左端.Z / 修整右端.Z / 修整角度.C
+      range: 无
+      var: DRESSER[64] / DRESSER[65] / INI[68]
+      ac: 4
+      text: '夹具磨削前修整砂轮时，修整器水平轴往复的左、右端坐标及头架修整器所在的 C 轴角度
+
+        '
+    - id: S1D76
+      marks:
+      - ifIsXW
       name: 修整左端.W / 修整右端.W / 修整角度.C
       range: 无
       var: DRESSER[64] / DRESSER[65] / INI[68]
@@ -844,6 +856,7 @@ blocks:
       text: '夹具磨削前修整砂轮时，修整器水平轴往复的左、右端坐标及头架修整器所在的 C 轴角度
 
         '
+      dup: true
     - id: S1D77
       name: 当前接触.X（夹具修整）/ 修整次数 / 进刀量
       range: 无
