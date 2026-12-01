@@ -784,16 +784,16 @@
 <li><strong><code>磨削起点</code></strong> 与 <strong><code>磨削终点</code></strong> 无需手工填死，程序 <strong>自动依据 <code>端面参数</code> 页面内的左/右端面初始接触位计算</strong>（对应关系：<code>磨削起点 = 左端面初始接触 + 0.1 mm + 退刀槽长度</code>，即 <code>PROCESS[48] + 0.1 + PROCESS[112]</code>；<code>磨削终点 = 右端面初始接触 + 0.1 mm</code>，实际来回拉磨时终点再减去 <code>外圆终点补偿</code> <code>TECHNOLOGY[44]</code>，即 <code>PROCESS[47] + 0.1 - TECHNOLOGY[44]</code>）；</li>
 <li><strong><code>退刀槽长度</code>（<code>PROCESS[112]</code>）</strong>：根据工件左端根部退刀槽实际宽度填写。外圆磨削起点会自动让开 <code>退刀槽长度</code>，砂轮在退刀槽以外进刀，<strong>来回拉磨的范围均不包含退刀槽段</strong>，避免砂轮尖角在退刀槽处切入磨损产生条纹；</li>
 <li><strong><code>外圆初始磨削接触</code>（<code>PROCESS[46]</code>）</strong> / <strong><code>当前磨削接触</code>（<code>PROCESS[20]</code>）</strong>：手动对刀用砂轮轻触外圆后，建议往安全侧回退 <code>0.05 ~ 0.1 mm</code> 输入 <code>初始接触</code>（<em>注：磨削中心的自动对刀只管测量端面/跳动/内孔，<strong>外圆和端面的实际磨削起点位置均以此处手动输入为准</strong></em>）；</li>
-<li><strong><code>磨削尺寸补偿</code>（<code>TECHNOLOGY[296]</code>）</strong>：范围 <code>-1.0 ~ 1.0 mm</code>，微调外圆成品最终外径尺寸（<strong>正值成品变大，负值变小</strong>；该补偿项开放 <strong><code>ac7</code> 钥匙开关 0 档</strong> 权限，便于操作工日常批产直接微调尺寸，而 <strong><code>VS2 工艺</code></strong> 表内粗/半精/精/终磨循环次数与进给深度统一受 <strong><code>ac4</code> 钥匙开关 3 档</strong> 保护）；</li>
-<li><strong><code>外圆退刀位</code>（<code>INI[107]</code>）</strong> &amp; <strong><code>台面磨削起始</code>（<code>INI[108]</code>）</strong>：务必把 <code>外圆退刀位</code> 设在外圆轴极限安全退避点，防止加工内螺纹期间发生机械干涉及碰撞。</li>
+<li><strong><code>磨削尺寸补偿</code>（<code>TECHNOLOGY[296]</code>）</strong>：范围 <code>-1.0 ~ 1.0 mm</code>，微调外圆成品最终外径尺寸（<strong>正值成品变大，负值变小</strong>；为单次半径半值补偿——<strong>仅在下次磨削开始时将输入值的一半累加至初始与当前接触后自动清零</strong>；该补偿项开放 <strong><code>ac7</code> 钥匙开关 0 档</strong> 权限，便于日常微调，而 <strong><code>VS2 工艺</code></strong> 表内粗/半精/精/终磨循环次数与进给深度统一受 <strong><code>ac4</code> 钥匙开关 3 档</strong> 保护）；</li>
+<li><strong><code>外圆退刀位</code>（<code>INI[107]</code>）</strong>、<strong><code>台面磨削起始</code>（<code>INI[108]</code>）</strong> 与 <strong><code>安全位置.C</code>（<code>INI[27]</code>）</strong>：务必把 <code>外圆退刀位</code> 设在外圆轴极限安全退避点，防止加工内螺纹期间发生机械干涉；<code>安全位置.C</code> 定义程序结束后头架自动停泊角度（<code>0° ~ 360°</code>）。</li>
 </ul>
 <h2 id="2-外圆工艺表：保持分段-vs-来回拉磨（mask24）">2. 外圆工艺表：保持分段 vs 来回拉磨（<code>Mask24</code>）</h2>
 <p><img src="../images/sinutrain/hmi_center_cyl_process.png" alt="SinuTrain 外圆磨削四阶段工艺表实拍（Mask24）"></img></p>
-<p>外圆四道工艺表（粗磨/半精磨/精磨/终磨）支持两种截然不同的进刀策略（<code>TECHNOLOGY[239..242]</code>）：</p>
+<p>外圆四道工艺表（粗磨/半精磨/精磨/终磨）支持两种截然不同的进刀策略（<code>TECHNOLOGY[239]</code>～<code>TECHNOLOGY[242]</code>）：</p>
 <ol>
-<li><strong><code>保持</code>（切入磨）</strong>：砂轮切入到深度后不左右水平拉动直接停留（<code>INI[146]</code> / <code>TECHNOLOGY[27..29]</code>），适合粗磨快速去余量；若 <strong><code>外圆长度</code>（<code>INI[30]</code>）</strong> 大于外圆砂轮宽度，可在右上角设置 <strong><code>保持分段</code>（<code>INI[145]</code>，<code>1~10</code> 段）</strong>，令每段宽度略小于砂轮宽度分段切入剥余量；</li>
+<li><strong><code>保持</code>（切入磨）</strong>：砂轮切入到深度后不左右水平拉动直接停留（<code>INI[146]</code> / <code>TOOL_SET[27]</code>～<code>TOOL_SET[29]</code>，HMI：<code>TOOL_SET[28]</code>～<code>TOOL_SET[30]</code>），适合粗磨快速去余量；若 <strong><code>外圆长度</code>（<code>INI[30]</code>）</strong> 大于外圆砂轮宽度，可在右上角设置 <strong><code>保持分段</code>（<code>INI[145]</code>，<code>1~10</code> 段）</strong>，令每段宽度略小于砂轮宽度分段切入剥余量；</li>
 <li><strong><code>来回</code>（纵磨拉磨）</strong>：切入后 Z 轴在起终点之间往返平滑磨削一次，适合半精磨与精磨抛光表面粗糙度；</li>
-<li><strong><code>外圆终点补偿</code>（<code>TECHNOLOGY[44]</code>）</strong>：防止砂轮拉出右端面过远，可输入如 <code>5 mm</code> 提前结束行程；</li>
+<li><strong>顶部与通用配置项</strong>：支持 <strong><code>粗磨自动计算</code></strong>（按总余量与后三道工序自动反算粗磨进给深度）、按件修整（<code>已加工</code> / <code>修整设定</code>）、<strong><code>外圆终点补偿</code>（<code>TECHNOLOGY[44]</code>，防砂轮拉出右端面过远）</strong> 及 <strong><code>恒转速</code></strong> 模式切换；</li>
 <li><strong><code>直接靠磨左端</code>（<code>TECHNOLOGY[37]</code>）</strong>：开启后外圆一磨完顺势向左靠磨 1 个循环的左端面精/粗量清根，提升复合节拍；</li>
 <li><strong><code>同修端面</code>（<code>INI[41]</code>）</strong>：开启后每逢外圆磨削过程中触发自动修整，同时顺带修一轮端面（调用端面精修次数）保持两面垂直度！</li>
 </ol>
@@ -801,19 +801,21 @@
 <p><img src="../images/sinutrain/hmi_center_cyl_dress.png" alt="SinuTrain 外圆金刚笔修整与锥度微调实拍（Mask26）"></img></p>
 <ul>
 <li>设置 <strong><code>修整起点.Z</code>（<code>DRESSER[93]</code>）</strong> 与 <strong><code>修整终点.Z</code>（<code>DRESSER[72]</code>）</strong>（建议各自超出砂轮端缘约 <code>5 mm</code> 安全区间，若用液压外圆修整器需先伸出后再对位置）；</li>
-<li>标定金刚笔外圆接触的 <strong><code>初始修整接触.X</code></strong>（<code>DRESSER[119]</code>）与 <strong><code>当前修整接触.X</code></strong>（<code>DRESSER[88]</code>），并在上方设置 <strong><code>粗修整量</code>（<code>DRESSER[84]</code>）</strong> 与 <strong><code>精修整量</code>（<code>DRESSER[85]</code>）</strong>（以及对应粗/精修次数与速度）；</li>
-<li><strong><code>锥度微调</code>（<code>DRESSER[132]</code>）</strong>：仅用作外圆母线轻微锥度纠偏（建议在 <code>0 ~ 0.02 mm</code> 范围内微调）：<strong>实测工件“里大外小（左大右小）”输正值，反之输负值</strong>；</li>
+<li>标定金刚笔外圆接触的 <strong><code>初始修整接触</code>（<code>DRESSER[119]</code>）</strong> 与 <strong><code>当前修整接触</code>（<code>DRESSER[88]</code>）</strong>（有 <code>U</code> 轴机型对应 <code>.U</code> 轴，无 <code>U</code> 轴机型对应 <code>.X</code> 轴），并在上方设置 <strong><code>粗修整量</code>（<code>DRESSER[84]</code>）</strong>、<strong><code>精修整量</code>（<code>DRESSER[85]</code>）</strong>（以及对应粗/精修次数与速度）与 <strong><code>磨削中修整补偿</code>（<code>DRESSER[92]</code>，磨削中自动修整时每修一刀额外累加至 <code>PROCESS[46]</code> 与 <code>PROCESS[20]</code>）</strong>；</li>
+<li><strong><code>锥度微调</code>（<code>DRESSER[132]</code>）</strong>：仅用作外圆母线轻微锥度纠偏（范围 <strong><code>±0.02 mm</code></strong>）：<strong>实测工件“里大外小（左大右小）”输正值，反之输负值</strong>；</li>
 <li><strong><code>偏转补偿角</code>（<code>DRESSER[59]</code>）</strong>：默认 <code>0°</code>（外磨砂轮外圆和侧面均定期修整保持垂直 <code>90°</code> 夹角）。若设备采用斜置砂轮且从始至终 <strong>不修端面仅修外圆</strong>，必须填入实际倾斜装配角度，让系统每修一次外圆自动折算补偿左右端面 Z 初始接触坐标；</li>
-<li><strong><code>外磨修整头架固定角</code>（<code>DRESSER[54/55]</code>）</strong>：如需要求修整外磨砂轮时头架转至并锁在特定躲避角可开启使用。</li>
+<li><strong><code>外磨修整头架固定角</code>（开关 <code>DRESSER[54]</code> / 角度 <code>DRESSER[55]</code>）</strong>：开启 <code>DRESSER[54]=1</code> 时，修整外圆砂轮前令头架停转并定向至 <code>Mask26</code> 中设置的 <strong><code>DRESSER[55]</code></strong> 躲避角。</li>
 </ul>
-<h2 id="4-外圆台阶一--台阶二加工（mask33--mask34）">4. 外圆台阶一 &amp; 台阶二加工（<code>Mask33</code> / <code>Mask34</code>）</h2>
+<h2 id="4-外圆台阶一--台阶二加工（mask33--mask34--sparinispf）">4. 外圆台阶一 &amp; 台阶二加工（<code>Mask33</code> / <code>Mask34</code> &amp; <code>S_PAR_INI.SPF</code>）</h2>
 <p><img src="../images/sinutrain/hmi_center_step1.png" alt="SinuTrain 外圆台阶一独立使能与工艺参数实拍（Mask33）"></img></p>
 <p>当工件外圆存在一处或两处台肩需要单独清磨时，分别点击右侧 <strong><code>VS5 台阶一</code></strong>（<code>Mask33</code>）或 <strong><code>VS6 台阶二</code></strong>（<code>Mask34</code>）：</p>
 <ol>
 <li><strong>独立使能开关</strong>：打开各自子画面左上角的红色 <strong><code>使能</code></strong>（台阶一 <code>PROCESS[24]</code> / 台阶二 <code>PROCESS[25]</code>）；</li>
-<li><strong>轴向定位、长度与分段参数</strong>（两台阶各自独立）：<ul>
-<li><strong>台阶一（<code>Mask33</code>）</strong>：设定 <strong><code>距左端面</code></strong>（<code>PROCESS[55]</code>）、<strong><code>台阶长度</code></strong>（<code>INI[12]</code>）、<strong><code>保持分段</code></strong>（<code>INI[13]</code>）与 <strong><code>终点补偿</code></strong>（<code>TECHNOLOGY[47]</code>）；</li>
-<li><strong>台阶二（<code>Mask34</code>）</strong>：设定 <strong><code>距台阶一</code></strong>（NC：<code>TECHNOLOGY[178]</code> / HMI：<code>TECHNOLOGY[179]</code>）、<strong><code>台阶长度</code></strong>（<code>TECHNOLOGY[185]</code>）、<strong><code>保持分段</code></strong>（<code>TECHNOLOGY[186]</code>）与 <strong><code>终点补偿</code></strong>（<code>TECHNOLOGY[179]</code>）；</li>
+<li><strong>轴向定位、长度与起止自动公式（<code>S_PAR_INI.SPF</code>）</strong>（两台阶各自独立）：<ul>
+<li><strong>台阶一（<code>Mask33</code>）</strong>：设定 <strong><code>距左端面</code></strong>（<code>PROCESS[55]</code>）、<strong><code>台阶长度</code></strong>（<code>INI[12]</code>）、<strong><code>保持分段</code></strong>（<code>INI[13]</code>）与 <strong><code>终点补偿</code></strong>（<code>TECHNOLOGY[47]</code>），起止点自动计算为：
+<code>起点 INI[6] = 左端面当前接触 PROCESS[34] + 距左端面 PROCESS[55]</code>；<code>终点 INI[7] = 右端面初始接触 PROCESS[47] + 0.1 - 终点补偿 TECHNOLOGY[47]</code>；</li>
+<li><strong>台阶二（<code>Mask34</code>）</strong>：设定 <strong><code>距台阶一</code></strong>（NC：<code>TECHNOLOGY[178]</code> / HMI：<code>TECHNOLOGY[179]</code>）、<strong><code>台阶长度</code></strong>（<code>TECHNOLOGY[185]</code>）、<strong><code>保持分段</code></strong>（<code>TECHNOLOGY[186]</code>）与 <strong><code>终点补偿</code></strong>（<code>TECHNOLOGY[179]</code>），起止点自动计算为：
+<code>起点 INI[6] = PROCESS[34] + PROCESS[55] + 距台阶一 TECHNOLOGY[178]</code>；<code>终点 INI[7] = PROCESS[47] + 0.1 - 终点补偿 TECHNOLOGY[179]</code>；</li>
 </ul>
 </li>
 <li><strong>级联 <code>初始接触模式</code>（注意台阶一与台阶二的参考基准不同！）</strong>：<ul>
@@ -824,11 +826,15 @@
 <li><strong>独立两列工艺表</strong>：下方简化提供 <strong>精磨（半精）</strong> 与 <strong>终磨（精）</strong> 两列参数（循环次数、进给深度、速度、线速度及转速），填写即可投入运行。</li>
 </ol>
 <h2 id="5-外圆在线量仪闭环控制（jgrindonlinespf）">5. 外圆在线量仪闭环控制（<code>J_GRIND_ONLINE.SPF</code>）</h2>
-<p>当设备配有外圆主动量仪并在 <strong>机床配置 → 第四类磨削中心配置</strong> 中开启 <strong><code>外圆在线测量显示</code></strong>（NC：<code>INI[149] = 1</code> / HMI：<code>INI[150]</code>）时，外圆切入阶段由 <code>J_GRIND_ONLINE.SPF</code> 执行三段闭环分级进给与退刀：</p>
+<p>当设备配有外圆主动量仪，需同时满足 <strong>机床配置开启 <code>INI[149] = 1</code>（HMI <code>INI[150]</code>）</strong>、<strong>加工选择看板开启 <code>在线测量</code>（<code>TECHNOLOGY[295] = 1</code> / HMI <code>TECHNOLOGY[296]</code>）</strong>，且进入 <strong>半精磨及以上工序阶段（<code>PROCESS[18] &gt;= 1</code>，粗磨阶段不使用在线量仪）</strong> 时，由 <code>J_GRIND_ONLINE.SPF</code> 执行三段闭环分级进给与退刀：</p>
 <ol>
-<li><strong>快速 IO 参数门槛</strong>：控制器需配合西门子快速硬件输入/输出参数 <strong><code>MD21220</code></strong> / <strong><code>MD21230</code></strong> 响应量仪微米级到达信号；</li>
-<li><strong>三段分级进给减速（<code>INI[116..119]</code> / HMI：<code>INI[117..120]</code>）</strong>：砂轮先以进给速率 <strong><code>FA</code></strong> 切入，依次触发量仪粗磨/半精/到寸信号并在 <strong><code>FMA[3]</code></strong> 与 <strong><code>FMA[2]</code></strong> 阶段降速及延时精磨，最终触发停进并进入 <strong><code>STA</code></strong> 光磨；</li>
-<li><strong>量仪气缸缩回互锁（<code>M92</code> / <code>M93</code>）</strong>：磨削开始时发 <code>M92</code> 伸出量仪测爪卡入外圆，到寸触发或退刀结束前发 <strong><code>M93</code></strong> 强迫量仪气缸完全缩回，确保后续 Z 向退出或内螺纹主轴切入零碰撞。</li>
+<li><strong>快速 IO 参数门槛</strong>：控制器需配合西门子高速输入/输出分配参数 <strong><code>MD21220</code></strong> / <strong><code>MD21230</code></strong> 响应量仪微米级到达信号；</li>
+<li><strong>三段分级进给与光磨延时（<code>INI[116]</code>～<code>INI[119]</code> / HMI：<code>INI[117]</code>～<code>INI[120]</code>）</strong>：<ul>
+<li>砂轮到位前先发 <strong><code>M92</code></strong> 伸出量仪并置位 <strong><code>$A_OUT[3]=1</code></strong>，等待量仪就位信号 <strong><code>$A_IN[11]==1</code></strong> 稳定 5 秒后进入测量磨削；</li>
+<li>先以初始进给 <strong><code>FA</code></strong> 切入，量仪第 1 信号触发切换到 <strong><code>FMA[3]</code></strong>，第 2 信号触发切换至 <strong><code>FMA[2]</code></strong> 精磨；到达终尺寸后保持进给停止，执行光磨延时 <strong><code>STA</code>（<code>INI[119]</code> 秒）</strong>；</li>
+</ul>
+</li>
+<li><strong>量仪撤回与安全位退刀</strong>：光磨完成后发 <strong><code>M93</code></strong> 缩回量仪气缸并置 <strong><code>$A_OUT[3]=0</code></strong> 结束测量，随后砂轮自动退回对应安全位——<strong>有 <code>U</code> 轴时 <code>U</code> 轴退至 <code>INI[107]</code>，无 <code>U</code> 轴时 <code>X</code> 轴退至 <code>INI[10]</code>（工件中心）</strong>，确保后续 Z 向退出或内螺纹主轴切入零碰撞。</li>
 </ol>
 
                                 
@@ -873,7 +879,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"next":{"title":"9.3 左右端面磨削、修整及交叉补偿","level":"4.4.3","depth":2,"path":"9_grinding_center/endface_grinding.md","ref":"9_grinding_center/endface_grinding.md","articles":[]},"previous":{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"path":"9_grinding_center/center_overview.md","ref":"9_grinding_center/center_overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"9_grinding_center/cylindrical_and_step.md","mtime":"2026-12-01T01:05:18.155Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"next":{"title":"9.3 左右端面磨削、修整及交叉补偿","level":"4.4.3","depth":2,"path":"9_grinding_center/endface_grinding.md","ref":"9_grinding_center/endface_grinding.md","articles":[]},"previous":{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"path":"9_grinding_center/center_overview.md","ref":"9_grinding_center/center_overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"9_grinding_center/cylindrical_and_step.md","mtime":"2026-12-01T04:01:02.677Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

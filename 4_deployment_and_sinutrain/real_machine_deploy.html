@@ -795,6 +795,12 @@
 <td style="text-align:center">按需设为 <strong><code>20</code></strong></td>
 <td style="text-align:left">同步动作中无法直接使用普通 GUD 变量，若需要开放 <code>SYG_RM[0]</code>～<code>SYG_RM[19]</code> 供同步动作使用，可设该参数为 <code>20</code></td>
 </tr>
+<tr>
+<td style="text-align:left"><strong><code>MD11420</code></strong></td>
+<td style="text-align:left"><code>$MN_LEN_PROTOCOL_FILE</code>（协议/日志输出文件容量）</td>
+<td style="text-align:center">按全参数备份需求增大</td>
+<td style="text-align:left">若使用“所有变量”全量备份至本地或外部存储时文件被截断，需适当增大该协议文件长度上限</td>
+</tr>
 </tbody>
 </table>
 <blockquote>
@@ -814,7 +820,7 @@
 </li>
 <li><strong>导入主程序 <code>MPF/&lt;机床型号&gt;.MPF</code>（第三步）</strong>：<ul>
 <li>将 <code>NC-Data/MPF/&lt;机床型号&gt;.MPF</code> 传入 <strong>零件程序（Part Programs）</strong> 目录。</li>
-<li><strong>重要初始化操作</strong>：第一次投产调试前，请务必检查 <code>&lt;机床型号&gt;.MPF</code> 内的轴速度（<code>INI[54]</code>～<code>INI[65]</code>、S轴/V/W/U/A速度）、主轴等待延时（<code>INI[71]</code>、<code>INI[112..115]</code>）、换刀指令标记（<strong>禁止在未安装或未配置 <code>TCHANGE</code> 子程序时直接保留无效 <code>T0 D0</code></strong>，需按源码内备注视实际机床情况处理），并在 <strong>AUTO</strong> 模式下运行一次该初始化主程序使预设生效。</li>
+<li><strong>重要初始化操作</strong>：第一次投产调试前，请务必检查 <code>&lt;机床型号&gt;.MPF</code> 内的轴速度（<code>INI[54]</code>～<code>INI[65]</code>、磨削中心 <code>INI[105]</code>～<code>INI[106]</code>、丝锥 <code>SCREW_TAP[9]</code>～<code>SCREW_TAP[10]</code>）、主轴最高转速限值（<code>INI[150]</code>～<code>INI[152]</code>）、启动延时（<code>INI[112]</code>～<code>INI[115]</code>，磨削中心另含 <code>INI[142]</code>～<code>INI[143]</code>）与换刀指令（<code>T0D0</code>，<strong>禁止在未安装或未配置 <code>TCHANGE</code> 子程序时直接保留无效 <code>T0 D0</code></strong>，需按源码内备注视实际机床情况处理），并在 <strong>AUTO</strong> 模式下运行一次该初始化主程序使预设生效。</li>
 </ul>
 </li>
 </ol>
@@ -843,13 +849,13 @@
 <ul>
 <li><strong>砂轮与修整轮驱动类型</strong>：内/外磨砂轮（<code>INI[36]</code>）、修整轮（<code>INI[37]</code>）、磨削中心外圆砂轮（<code>INI[91]</code>），决定 <code>F_GRINDWHEEL_RUN.SPF</code> 发送伺服指令 <code>M1=3 S1=</code> 还是变频模拟量 <code>R299+M13</code>；</li>
 <li><strong>辅助轴与自动对刀基准</strong>：A 轴使能（<code>INI[16]</code>）、自动对刀开关（<code>INI[69]</code>）及测量方向（<code>±1</code>）；</li>
-<li><strong>默认限值与权限锁</strong>：默认安全转速（<code>1000</code> / <code>5000</code>）以及 <code>UP1</code>～<code>UP9</code> 界面输入框读写权限状态（详见 <a href="../5_custom_and_system/machine_settings.html">5.2 机床系统配置与安全解锁</a>）。</li>
+<li><strong>默认限值与权限锁</strong>：默认安全转速（外/内磨砂轮低速 <code>1000</code> / <code>5000 rpm</code>，修整轮与磨削中心外圆砂轮低速 <code>800 rpm</code>）、内螺纹安全 Z 最小距（<code>TECHNOLOGY[387]=30</code>）、出厂编号绑定（<code>INI[130]=machineIndex</code>）、统计与按键复位开关（<code>TECHNOLOGY[57]=1</code>、<code>INI[70]=1</code>）以及 <code>UP1</code>～<code>UP5</code>、<code>UP7</code>、<code>UP9</code> 界面输入框读写权限锁（详见 <a href="../5_custom_and_system/machine_settings.html">5.2 机床系统配置与安全解锁</a>）。</li>
 </ul>
 <h2 id="5-逻辑驱动器与前置后置-usb-配置文件（extdevini）">5. 逻辑驱动器与前置/后置 USB 配置文件（<code>extdev.ini</code>）</h2>
 <p>如果客户需要使用 <strong>外部齿形轨迹程序加载</strong> 或 <strong>参数备份恢复到 USB</strong> 功能，请注意以下两个接口配置要求：</p>
 <ol>
 <li><strong>前置 USB 存储（备份与读取）</strong>：<ul>
-<li>需将 <code>Source_Library</code>（或程序包内附带的）配置示例 <code>extdev.ini</code> 放入控制器的 <code>/oem/sinumerik/nck/</code>（或 <code>/user/sinumerik/nck/</code>）目录，并 <strong>重启 CNC 系统</strong> 后生效。</li>
+<li>示例配置文件 <code>extdev.ini</code> 已打包在输出包的 <code>user/sinumerik/nck/</code> 目录中（必要时也可核对或放入 <code>/oem/sinumerik/nck/</code> 并 <strong>重启 CNC 系统</strong> 后生效）；828D 系统前 USB（<code>/dev/ext/9</code>）可直接支持参数备份与恢复。</li>
 <li>注意：受西门子底层系统限制，<strong>部分固件测试无法直接执行向后置 USB 写入备份</strong>（建议备份优先使用 <code>内部SPF</code>、<code>CF卡</code> 或正确配置了 <code>extdev.ini</code> 的 <code>前USB</code>）。</li>
 </ul>
 </li>
@@ -906,7 +912,7 @@
 <tr>
 <td style="text-align:center"><strong><code>ac7</code></strong></td>
 <td style="text-align:left"><strong>钥匙开关 0 档</strong>（最低级别 / 无限制）</td>
-<td style="text-align:left">始终可操作：进入 <strong><code>HS7 用户界面</code></strong>、查看 <strong><code>VS1 出厂信息</code></strong> / <strong><code>VS3 配件寿命</code></strong>，以及各加工画面常规导航软键与只读监控数据</td>
+<td style="text-align:left">始终可操作：进入 <strong><code>HS7 用户界面</code></strong>、查看 <strong><code>VS1 出厂信息</code></strong> / <strong><code>VS3 配件寿命</code></strong>（含 <code>Mask3</code> 数值调整与单行重置）、各加工画面常规导航，以及日常微调项（中径补偿、偏刀补偿、全长导程/锥度补偿、对刀结果调整、修整页砂轮状态/粗修次数/砂轮宽度/新砂轮直径）</td>
 </tr>
 </tbody>
 </table>
@@ -953,7 +959,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"4.1 真机 NC-Data 与 CF 卡部署流程","level":"3.1.1","depth":2,"next":{"title":"4.2 SinuTrain 4.8 SP4 仿真导入与缓存刷新","level":"3.1.2","depth":2,"path":"4_deployment_and_sinutrain/sinutrain_simulation.md","ref":"4_deployment_and_sinutrain/sinutrain_simulation.md","articles":[]},"previous":{"title":"第 4 章 真机部署与 SinuTrain 仿真","level":"3.1","depth":1,"path":"4_deployment_and_sinutrain/README.md","ref":"4_deployment_and_sinutrain/README.md","articles":[{"title":"4.1 真机 NC-Data 与 CF 卡部署流程","level":"3.1.1","depth":2,"path":"4_deployment_and_sinutrain/real_machine_deploy.md","ref":"4_deployment_and_sinutrain/real_machine_deploy.md","articles":[]},{"title":"4.2 SinuTrain 4.8 SP4 仿真导入与缓存刷新","level":"3.1.2","depth":2,"path":"4_deployment_and_sinutrain/sinutrain_simulation.md","ref":"4_deployment_and_sinutrain/sinutrain_simulation.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"4_deployment_and_sinutrain/real_machine_deploy.md","mtime":"2026-12-01T01:05:18.154Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"4.1 真机 NC-Data 与 CF 卡部署流程","level":"3.1.1","depth":2,"next":{"title":"4.2 SinuTrain 4.8 SP4 仿真导入与缓存刷新","level":"3.1.2","depth":2,"path":"4_deployment_and_sinutrain/sinutrain_simulation.md","ref":"4_deployment_and_sinutrain/sinutrain_simulation.md","articles":[]},"previous":{"title":"第 4 章 真机部署与 SinuTrain 仿真","level":"3.1","depth":1,"path":"4_deployment_and_sinutrain/README.md","ref":"4_deployment_and_sinutrain/README.md","articles":[{"title":"4.1 真机 NC-Data 与 CF 卡部署流程","level":"3.1.1","depth":2,"path":"4_deployment_and_sinutrain/real_machine_deploy.md","ref":"4_deployment_and_sinutrain/real_machine_deploy.md","articles":[]},{"title":"4.2 SinuTrain 4.8 SP4 仿真导入与缓存刷新","level":"3.1.2","depth":2,"path":"4_deployment_and_sinutrain/sinutrain_simulation.md","ref":"4_deployment_and_sinutrain/sinutrain_simulation.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"4_deployment_and_sinutrain/real_machine_deploy.md","mtime":"2026-12-01T04:01:02.676Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

@@ -771,9 +771,9 @@
                                 
                                 <h1 id="51-custom-主页导航与设备编号信息">5.1 CUSTOM 主页导航与设备编号信息</h1>
 <h2 id="1-custom-自定义主入口（acustomcom）">1. CUSTOM 自定义主入口（<code>a_custom.com</code>）</h2>
-<p>按下机床面板 <strong><code>CUSTOM</code></strong> 键（或 Area Menu <strong><code>HS8 用户界面</code></strong>）后进入 <strong>Welcome</strong> 欢迎主页（标题由 <code>$85019</code> 对应文字显示），画面主体为欢迎页背景图（由 <code>cfg/custom.ini</code> 指定，按语言分别存放），默认是不含厂商标识与机型信息的通用背景；机床型号与出厂编号统一在 <strong>出厂信息</strong> 页查看，该页使用同风格的通用背景。</p>
+<p>按下机床面板 <strong><code>CUSTOM</code></strong> 键（或 Area Menu <strong><code>HS8 用户界面</code></strong>）后进入 <strong>Welcome</strong> 欢迎主页（标题由 <code>cfg/custom.ini</code> 中的 <code>Text=Welcome</code> 指定），画面主体为欢迎页背景图（按语言分别存放），默认是不含厂商标识与机型信息的通用背景；机床型号与出厂编号统一在 <strong>出厂信息</strong> 页查看，该页使用同风格的通用背景。</p>
 <p><img src="../images/sinutrain/hmi_custom_home.png" alt="SinuTrain 中 CUSTOM 欢迎主页实拍"></img></p>
-<p>欢迎主页下方水平软键与右侧垂直软键排布受系统参数与访问等级动态控制（注：<code>a_custom.com</code> 欢迎页底栏<strong>仅设 <code>HS7 用户界面</code></strong>，<code>HS1</code>～<code>HS6</code> 与 <code>HS8</code> 均为空；右侧主层 <strong><code>VS4</code>、<code>VS6</code>、<code>VS7</code> 为空</strong>）：</p>
+<p>欢迎主页下方水平软键与右侧垂直软键排布受系统参数与访问等级动态控制（注：<code>a_custom.com</code> 欢迎页底栏<strong>仅设 <code>HS7 用户界面</code></strong>，<code>HS1</code>～<code>HS6</code> 与 <code>HS8</code> 均为空；右侧主层 <strong><code>VS4</code>、<code>VS6</code>、<code>VS7</code> 为空</strong>；<strong><code>VS2</code>、<code>VS3</code>、<code>VS5</code> 按钮在欢迎页始终显示</strong>，当对应开关未开启时点击会自动退出）：</p>
 <table>
 <thead>
 <tr>
@@ -800,19 +800,19 @@
 <td style="text-align:center"><strong><code>VS2</code></strong></td>
 <td style="text-align:left"><strong>备份恢复</strong></td>
 <td style="text-align:left">参数备份与恢复（<code>a_backup_restore.com</code>）</td>
-<td style="text-align:left">需 <strong><code>ac3</code>（用户口令及以上）</strong> 权限，且在 <strong>机床配置</strong> 中开启 <strong>参数备份恢复界面</strong>（NC：<code>TECHNOLOGY[56]</code> = <code>1</code>）</td>
+<td style="text-align:left">需 <strong><code>ac3</code>（用户口令及以上）</strong> 权限，且在 <strong>机床配置</strong> 中开启 <strong>参数备份恢复界面</strong>（NC：<code>TECHNOLOGY[56] = 1</code> / HMI：<code>TECHNOLOGY[57] = 1</code>）</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong><code>VS3</code></strong></td>
 <td style="text-align:left"><strong>配件寿命</strong></td>
 <td style="text-align:left">易损配件寿命监控台账（<code>a_stats.com</code> <code>Mask3</code>）</td>
-<td style="text-align:left"><strong><code>ac7</code>（钥匙开关 0 档）</strong> 权限即可进入，需开启 <strong>配件寿命管理</strong>（NC：<code>TECHNOLOGY[368]</code> = <code>1</code>）</td>
+<td style="text-align:left"><strong><code>ac7</code>（钥匙开关 0 档）</strong> 权限即可进入，需开启 <strong>配件寿命管理</strong>（NC：<code>TECHNOLOGY[368] = 1</code> / HMI：<code>TECHNOLOGY[369] = 1</code>）</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong><code>VS5</code></strong></td>
 <td style="text-align:left"><strong>加工统计</strong></td>
 <td style="text-align:left">砂轮记录与修整轮生命周期统计（<code>a_stats.com</code> <code>Mask1</code>）</td>
-<td style="text-align:left">需 <strong><code>ac4</code>（钥匙开关 3 档及以上）</strong> 权限，且开启 <strong>加工统计界面</strong>（NC：<code>TECHNOLOGY[57]</code> = <code>1</code>）</td>
+<td style="text-align:left">需 <strong><code>ac4</code>（钥匙开关 3 档及以上）</strong> 权限，且开启 <strong>加工统计界面</strong>（NC：<code>TECHNOLOGY[57] = 1</code> / HMI：<code>TECHNOLOGY[58] = 1</code>）</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong><code>VS8</code> → <code>VS1</code></strong></td>
@@ -839,8 +839,8 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>机床型号</strong></td>
-<td style="text-align:left">文本资源 <code>machineNameLng</code> / 机型标识</td>
-<td style="text-align:left">展示生成程序包时填写的机床型号（只读展示，图中 <code>TEST</code> 为示例）</td>
+<td style="text-align:left">文本词条 <code>$85060</code>（由 <code>machineName</code> 替换）</td>
+<td style="text-align:left">展示生成程序包时填写的机床型号（只读展示，图中 <code>TEST</code> 为示例；注：<code>machineNameLng</code> 对应替换的是 <code>machineCHS</code> 说明文本）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>出厂编号</strong></td>
@@ -859,17 +859,28 @@
 </tr>
 </tbody>
 </table>
-<h2 id="3-多语言切换支持">3. 多语言切换支持</h2>
+<h2 id="3-多语言切换与-help-键在线帮助">3. 多语言切换与 <code>HELP</code> 键在线帮助</h2>
 <p>整个 <code>Horizon-Juicer</code> 界面文本字典全面支持 <strong>简体中文（<code>almc_chs.txt</code>，语言号 <code>8</code>）</strong>、<strong>英文（<code>almc_eng.txt</code>，语言号 <code>3</code>）</strong> 与 <strong>俄文（<code>almc_rus.txt</code>，语言号 <code>57</code>）</strong>。</p>
 <p>不光 EasyScreen 菜单文本框文本会自动跟随 SINUMERIK Operate 语言设置切换，NC 子程序内部的所有报警弹窗（如 <code>C_ALARM.SPF</code>）也会实时读取系统变量 <strong><code>$AN_LANGUAGE_ON_HMI</code></strong> 自动输出对应语种的精确中文、英文或俄文故障描述！</p>
-<h2 id="4-mcp-操作面板功能键与-c-轴手摇旋转（bcmovspf）">4. MCP 操作面板功能键与 C 轴手摇旋转（<code>B_C_MOV.SPF</code>）</h2>
+<ul>
+<li><strong><code>HELP</code> 键上下文在线帮助</strong>：在任意参数界面选中目标参数后按下 OP 面板 <strong><code>HELP</code></strong> 键，屏幕下半区即弹出对应 <code>hlp</code> 在线帮助页，可通过右侧软键切换 <strong>全屏</strong>、<strong>目录</strong>、<strong>搜索</strong> 或 <strong>退出帮助</strong>。</li>
+</ul>
+<h2 id="4-mcp-操作面板功能键、执行优先级与-c-轴旋转（bcmovspf）">4. MCP 操作面板功能键、执行优先级与 C 轴旋转（<code>B_C_MOV.SPF</code>）</h2>
 <p>在进入磨削画面与自动运行前，操作员常通过西门子 OP 软键区与 MCP 物理面板按钮触发自定义界面、砂轮修整、对刀、冷却及 C 轴旋转功能：</p>
 <p><img src="../images/diagrams/diag_mcp_keys.png" alt="西门子 MCP 与 OP 操作面板功能键分布示意"></img></p>
-<p>其中涉及 <strong>C 轴点动/自动连续旋转调试（如校表、找正或换装夹具）</strong> 的底层程序 <code>B_C_MOV.SPF</code> 运行逻辑如下：</p>
+<h3 id="41-mcp-功能键循环启动执行优先级">4.1 MCP 功能键循环启动执行优先级</h3>
+<p>在 <strong><code>AUTO</code></strong> 模式下按下 <strong>循环启动（Cycle Start）</strong> 时，主程序按如下顺序（由高到低）仲裁当前执行分支：</p>
 <ul>
-<li>当检测到 MCP C 轴旋转触发信号（<code>$A_DBB[6]==1</code>）时，程序根据配置判定旋转执行模式与 C 轴主轴映射参数 <code>MD35000 $MA_SPIND_ASSIGN_TO_MACHAX[C]</code>；</li>
-<li>调试工装同心度时，请确认修整及对刀灯熄灭且无运动报警，再按对应 MCP 功能键触发旋转或停止。</li>
+<li><strong><code>备份恢复</code>（<code>CHOICE != 0</code>）&gt; <code>空运行</code>（<code>TECHNOLOGY[53] = 1</code>）&gt; <code>C 轴旋转</code>（<code>$A_DBB[6] = 1</code>）&gt; <code>自磨夹具</code>（<code>DRESSER[117] = 1</code>）&gt; <code>修整</code>（<code>$A_DBB[0] = 1</code>）&gt; <code>自动对刀</code>（<code>$A_DBB[5] = 1</code>）&gt; <code>手动对刀</code>（<code>$A_DBB[1] = 1</code>）&gt; <code>正常磨削</code></strong>；</li>
+<li>循环运行期间按下 <strong>退刀中断键（<code>$A_DBB[2] = 1</code>）</strong> 将触发最高实时退刀保护动作。</li>
 </ul>
+<h3 id="42-c-轴旋转程序-bcmovspf-安全注意事项">4.2 C 轴旋转程序 <code>B_C_MOV.SPF</code> 安全注意事项</h3>
+<blockquote>
+<p><strong>安全警示</strong>：<code>B_C_MOV.SPF</code> 并非点动校表程序，而是<strong>在 <code>AUTO</code> 模式下连续运行且会同步调用 <code>F_GRINDWHEEL_RUN(INI[81])</code> 启动磨削砂轮</strong>，停止运行<strong>必须按下 <code>RESET</code> 复位键</strong>！因此<strong>严禁</strong>将 C 轴旋转键用于装卸夹具或人工盘车找正，触发前务必确认砂轮安全退让、修整及对刀灯熄灭且舱门处于安全状态。</p>
+<ul>
+<li>当检测到 MCP C 轴旋转触发信号（<code>$A_DBB[6]==1</code>）时，程序依据 <code>MD35000 $MA_SPIND_ASSIGN_TO_MACHAX[C]</code> 等主轴配置控制头架旋转。</li>
+</ul>
+</blockquote>
 
                                 
                                 </section>
@@ -913,7 +924,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"next":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},"previous":{"title":"第 5 章 系统主页、底层设置、统计与备份","level":"3.2","depth":1,"path":"5_custom_and_system/README.md","ref":"5_custom_and_system/README.md","articles":[{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"path":"5_custom_and_system/custom_home.md","ref":"5_custom_and_system/custom_home.md","articles":[]},{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"path":"5_custom_and_system/stats_and_life.md","ref":"5_custom_and_system/stats_and_life.md","articles":[]},{"title":"5.4 NC 全局参数备份与恢复","level":"3.2.4","depth":2,"path":"5_custom_and_system/backup_and_restore.md","ref":"5_custom_and_system/backup_and_restore.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/custom_home.md","mtime":"2026-12-01T01:05:18.154Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"next":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},"previous":{"title":"第 5 章 系统主页、底层设置、统计与备份","level":"3.2","depth":1,"path":"5_custom_and_system/README.md","ref":"5_custom_and_system/README.md","articles":[{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"path":"5_custom_and_system/custom_home.md","ref":"5_custom_and_system/custom_home.md","articles":[]},{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"path":"5_custom_and_system/stats_and_life.md","ref":"5_custom_and_system/stats_and_life.md","articles":[]},{"title":"5.4 NC 全局参数备份与恢复","level":"3.2.4","depth":2,"path":"5_custom_and_system/backup_and_restore.md","ref":"5_custom_and_system/backup_and_restore.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/custom_home.md","mtime":"2026-12-01T04:01:02.676Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

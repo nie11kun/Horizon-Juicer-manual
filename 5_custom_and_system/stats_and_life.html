@@ -770,10 +770,10 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="53-加工统计、砂轮记录与配件寿命管理">5.3 加工统计、砂轮记录与配件寿命管理</h1>
-<p>在 <strong>CUSTOM 主页</strong> 上，统计与耗材模块共同隶属于 <code>a_stats.com</code>，提供两个独立的垂直软键入口：</p>
+<p>在 <strong>CUSTOM 主页</strong> 上，统计与耗材模块共同隶属于 <code>a_stats.com</code>，提供两个独立的垂直软键入口（两者在欢迎页上始终显示，若对应开关未开启则点击后自动退出）：</p>
 <ul>
-<li><strong><code>VS5 加工统计</code></strong>（<code>Mask1</code>）：需 <strong><code>ac4</code> 钥匙开关 3 档</strong> 及 <code>TECHNOLOGY[57] = 1</code> 开启，用于追溯换砂轮台账与修整轮寿命；</li>
-<li><strong><code>VS3 配件寿命</code></strong>（<code>Mask3</code>）：<strong><code>ac7</code> 钥匙开关 0 档</strong> 即可进入，需 <code>TECHNOLOGY[368] = 1</code> 开启，用于监控核心耗材预警与防错停机。</li>
+<li><strong><code>VS5 加工统计</code></strong>（<code>Mask1</code>）：需 <strong><code>ac4</code> 钥匙开关 3 档</strong> 及 <code>TECHNOLOGY[57] = 1</code>（HMI <code>TECHNOLOGY[58]</code>）开启，用于追溯换砂轮台账与修整轮寿命；</li>
+<li><strong><code>VS3 配件寿命</code></strong>（<code>Mask3</code>）：<strong><code>ac7</code> 钥匙开关 0 档</strong> 即可进入，需 <code>TECHNOLOGY[368] = 1</code>（HMI <code>TECHNOLOGY[369]</code>）开启，用于监控核心耗材预警与防错停机。</li>
 </ul>
 <h2 id="1-加工统计主视图与修整轮生命周期（mask1）">1. 加工统计主视图与修整轮生命周期（<code>Mask1</code>）</h2>
 <p><img src="../images/sinutrain/hmi_stats_wheel.png" alt="加工统计与砂轮更换历史台账实拍"></img></p>
@@ -781,77 +781,72 @@
 <p>每次在磨削/修整流程（如 <code>B_DRESS.SPF</code> 中 <code>DRESSER[5] == 0</code> 切换新砂轮并<strong>启动修整</strong>时，或初次运行）启用新砂轮时，系统会自动将 <strong>当前砂轮序号</strong>（<code>CUR_WHEEL</code>）加 1（范围 <code>1～99</code> 循环覆盖），并在 <strong>该编号记录表</strong> 中写下两条实时数据：</p>
 <ul>
 <li><strong><code>WHEEL_CHANGED_DATA[CUR_WHEEL]</code></strong>：本次更换启用新砂轮时的控制器年月日与时分秒时间戳；</li>
-<li><strong><code>WHEEL_GRIND_CUMU[CUR_WHEEL]</code></strong>：该片砂轮服役期间<strong>仅统计批量生产模式（<code>INI[26]&lt;&gt;0</code>）</strong>下已累计完成的合格工件加工数量（单件调整模式不计数）。</li>
+<li><strong><code>WHEEL_GRIND_CUMU[CUR_WHEEL]</code></strong>：该片砂轮服役期间<strong>仅统计批量生产模式（<code>INI[26]&lt;&gt;0</code>）</strong>下已累计完成的合格工件加工数量（环形槽按加工完成件数累计，单件调整模式不计数）。</li>
 </ul>
 <blockquote>
 <p><strong>管理作用</strong>：工艺主管可直观调阅最近 99 次更换砂轮的时间跨度与单轮产出效率（件/片），识别砂轮批次质量波动或修整过度问题。</p>
 </blockquote>
 <h3 id="12-右侧：修整轮生命周期统计（当-technology134--1-显示）">1.2 右侧：修整轮生命周期统计（当 <code>TECHNOLOGY[134] = 1</code> 显示）</h3>
 <ul>
-<li><strong><code>修整轮生命周期次数设置</code>（<code>TECHNOLOGY[135]</code>）</strong>：设定单只金刚石滚轮/修整轮的额定修整次数上限；</li>
-<li><strong><code>修整轮修整次数累计</code>（<code>TECHNOLOGY[136]</code>）</strong> 与 <strong><code>修整轮修整量累计</code>（<code>TECHNOLOGY[137]</code>）</strong>：随修整循环自动递增；</li>
-<li><strong><code>VS4 重置修整轮计数</code></strong>（需 <strong><code>ac4</code> 钥匙开关 3 档</strong> 权限，且仅在 <code>TECHNOLOGY[134] = 1</code> 时显示）：更换新修整轮时按下后通过 <code>Mask2</code> 二次确认清零统计；</li>
+<li><strong><code>修整次数极限</code></strong>（NC：<code>TECHNOLOGY[135]</code> / HMI：<code>TECHNOLOGY[136]</code>）：设定单只金刚石滚轮/修整轮的额定修整次数上限；<strong>修改上限值前须先打开页面内置的 <code>para_switch_1</code> 小锁</strong>；</li>
+<li><strong><code>修整次数累计</code></strong>（NC：<code>TECHNOLOGY[136]</code> / HMI：<code>TECHNOLOGY[137]</code>）与 <strong><code>修整量累计</code></strong>（NC：<code>TECHNOLOGY[137]</code> / HMI：<code>TECHNOLOGY[138]</code>）：随修整循环自动递增；当 <code>TECHNOLOGY[136] &gt; TECHNOLOGY[135]</code> 时，触发 <strong><code>DRESSER[6]=14</code></strong>（修整轮寿命报警）；</li>
+<li><strong><code>VS4 重置计数</code></strong>（需 <strong><code>ac4</code> 钥匙开关 3 档</strong> 权限，且仅在 <code>TECHNOLOGY[134] = 1</code> 时显示）：更换新修整轮时按下后通过 <code>Mask2</code> 二次确认清零统计；</li>
 <li><strong><code>VS1 重置统计</code></strong>（同样需 <strong><code>ac4</code> 钥匙开关 3 档</strong> 权限）：清空历史砂轮加工台账表格。</li>
 </ul>
 <h2 id="2-配件寿命管理表（mask3--bsetservicelifespf）">2. 配件寿命管理表（<code>Mask3</code> &amp; <code>B_SET_SERVICE_LIFE.SPF</code>）</h2>
-<p>当开启 <code>配件寿命界面显示</code>（NC：<code>TECHNOLOGY[368] = 1</code> / HMI：<code>TECHNOLOGY[369]</code>）时，统计模块集成 <strong>配件寿命管理</strong> 子画面 <code>Mask3</code>，对现场 4 种核心易损件实施寿命预警与强制停机互锁：</p>
+<p>当开启 <code>配件寿命界面显示</code>（NC：<code>TECHNOLOGY[368] = 1</code> / HMI：<code>TECHNOLOGY[369]</code>）时，统计模块集成 <strong>配件寿命管理</strong> 子画面 <code>Mask3</code>，对现场 4 种核心易损件实施寿命预警与强制停机互锁（设定寿命与报警限制范围均为 <code>0～1000000 次</code>，且 <code>报警限制 &lt;= 设定寿命</code>）：</p>
 <p><img src="../images/sinutrain/hmi_stats_life.png" alt="配件寿命管理界面实拍（Mask3）"></img></p>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">监控配件项目与适用机型</th>
-<th style="text-align:left">设定寿命（NC）</th>
-<th style="text-align:left">当前已用计数</th>
-<th style="text-align:left">报警阈值</th>
-<th style="text-align:left">重置时间记录</th>
+<th style="text-align:left">设定寿命 / 报警阈值（NC / HMI）</th>
+<th style="text-align:left">当前已用计数（NC / HMI）</th>
+<th style="text-align:left">重置时间记录（NC / HMI）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>1. 滚轮</strong>（全机型）</td>
-<td style="text-align:left"><code>SERVICE_LIFE[0]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[10]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[5]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE_TXT[0]</code></td>
+<td style="text-align:left">设定：<code>SERVICE_LIFE[0]</code> / <code>SERVICE_LIFE[1]</code><br></br>报警：<code>SERVICE_LIFE[5]</code> / <code>SERVICE_LIFE[6]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE[10]</code><br></br><code>SERVICE_LIFE[11]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE_TXT[0]</code><br></br><code>SERVICE_LIFE_TXT[1]</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>2. 夹具</strong>（全机型）</td>
-<td style="text-align:left"><code>SERVICE_LIFE[1]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[11]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[6]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE_TXT[1]</code></td>
+<td style="text-align:left">设定：<code>SERVICE_LIFE[1]</code> / <code>SERVICE_LIFE[2]</code><br></br>报警：<code>SERVICE_LIFE[6]</code> / <code>SERVICE_LIFE[7]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE[11]</code><br></br><code>SERVICE_LIFE[12]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE_TXT[1]</code><br></br><code>SERVICE_LIFE_TXT[2]</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>3. 金刚笔一（外圆）</strong><br></br><em>仅磨削中心（<code>;ifIsCenter</code>）</em></td>
-<td style="text-align:left"><code>SERVICE_LIFE[2]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[12]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[7]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE_TXT[2]</code></td>
+<td style="text-align:left">设定：<code>SERVICE_LIFE[2]</code> / <code>SERVICE_LIFE[3]</code><br></br>报警：<code>SERVICE_LIFE[7]</code> / <code>SERVICE_LIFE[8]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE[12]</code><br></br><code>SERVICE_LIFE[13]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE_TXT[2]</code><br></br><code>SERVICE_LIFE_TXT[3]</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>4. 金刚笔二（端面）</strong><br></br><em>仅磨削中心（<code>;ifIsCenter</code>）</em></td>
-<td style="text-align:left"><code>SERVICE_LIFE[3]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[13]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE[8]</code></td>
-<td style="text-align:left"><code>SERVICE_LIFE_TXT[3]</code></td>
+<td style="text-align:left">设定：<code>SERVICE_LIFE[3]</code> / <code>SERVICE_LIFE[4]</code><br></br>报警：<code>SERVICE_LIFE[8]</code> / <code>SERVICE_LIFE[9]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE[13]</code><br></br><code>SERVICE_LIFE[14]</code></td>
+<td style="text-align:left"><code>SERVICE_LIFE_TXT[3]</code><br></br><code>SERVICE_LIFE_TXT[4]</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>机型差异</strong>：对于<strong>普通外/内螺纹机型（<code>;ifIsNotCenter</code>）</strong>，<code>Mask3</code> 表格仅显示前 2 行（<strong>滚轮</strong>与<strong>夹具</strong>），底层 <code>B_SET_SERVICE_LIFE.SPF</code> 也会自动跳过金刚笔一/二的初始化、计数与报警检查。</li>
-<li><strong>配件编码登记与单行重置</strong>：表格下方提供 <strong><code>滚轮编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[5]</code> / HMI：<code>SERVICE_LIFE_TXT[6]</code>）、<strong><code>夹具编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[6]</code> / HMI：<code>SERVICE_LIFE_TXT[7]</code>）与 <strong><code>报警提示信息</code></strong>（<code>SERVICE_LIFE[19]</code> = <code>1</code> 开启）开关；更换耗材后勾选该行右侧 <strong><code>重置</code></strong> 按钮，即可立即清零对应 <code>目前寿命</code> 并刷新 <code>重置时间</code>（<code>SERVICE_LIFE_TXT[0..3]</code>）。</li>
+<li><strong>配件编码登记、<code>↺</code> 重置与超限高亮</strong>：表格下方提供 <strong><code>滚轮编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[5]</code> / HMI：<code>SERVICE_LIFE_TXT[6]</code>）、<strong><code>夹具编号</code></strong>（NC：<code>SERVICE_LIFE_TXT[6]</code> / HMI：<code>SERVICE_LIFE_TXT[7]</code>）与 <strong><code>报警提示信息</code></strong>（<code>SERVICE_LIFE[19]</code> = <code>1</code> 开启，<strong>需 <code>ac4</code> 权限修改</strong>）开关。当目前寿命超过报警限制时，界面数值变为 <strong>醒目红字（<code>#FF0000</code>）</strong>。更换耗材后点击对应行右侧 <strong><code>↺</code> 重置</strong> 按钮，将立即清零 <code>目前寿命</code>、把上次时间戳清空为空字符串 <code>""</code>（在<strong>下一次循环启动</strong>时自动写入最新启用时间戳），同时临时解锁 <code>滚轮编号</code> / <code>夹具编号</code> 输入框直至录入非空新编号。</li>
 </ul>
 <h3 id="自动累加与超限停机保护逻辑（bsetservicelifespf）">自动累加与超限停机保护逻辑（<code>B_SET_SERVICE_LIFE.SPF</code>）</h3>
 <ul>
-<li>每次执行对应修整或加工循环时，子程序调用 <code>B_SET_SERVICE_LIFE(2, NUM)</code> 为对应配件计数 <code>+1</code>；</li>
+<li><strong>精确触发时机</strong>：<strong>滚轮、外圆金刚笔一、端面金刚笔二</strong>均为<strong>每修整一刀累计 <code>+1</code></strong>；<strong>夹具</strong>仅在<strong>机械手每次自动装夹工件时累计 <code>+1</code></strong>（普通手动上下料装夹不触发夹具计数）；</li>
 <li>每次主程序 <code>A_GRINDING.SPF</code> / <code>A_GRIND_CENTER.SPF</code> 启动瞬间，立即调用 <code>B_SET_SERVICE_LIFE(1, 0)</code>：<ol>
-<li>自动补齐尚未初始化的 <code>SERVICE_LIFE_TXT[0..3]</code> 起始启用时间戳；</li>
-<li>若 <strong><code>是否需要报警</code>（<code>SERVICE_LIFE[19]</code> = <code>1</code>）</strong> 且 <strong>当前计数 &gt; 报警限制</strong>（如 <code>SERVICE_LIFE[10] &gt; SERVICE_LIFE[5]</code>），系统立即弹出中文报警提示 <strong>“滚轮/夹具/金刚笔一/金刚笔二寿命不足，请更换!”</strong>，并执行 <strong><code>M0</code> + 长延时</strong> 锁死程序，迫使操作员确认更换配件并在此界面点击对应行右侧勾选/重置按钮清零后才能恢复生产！</li>
+<li>自动补齐尚未初始化（为空字符串）的 <code>SERVICE_LIFE_TXT[0]</code>～<code>SERVICE_LIFE_TXT[3]</code> 起始启用时间戳；</li>
+<li>若 <strong><code>报警提示信息</code>（<code>SERVICE_LIFE[19] = 1</code>）</strong> 且 <strong>当前计数 &gt; 报警限制</strong>（如 <code>SERVICE_LIFE[10] &gt; SERVICE_LIFE[5]</code>），系统立即弹出中文报警提示 <strong>“滚轮/夹具/金刚笔一/金刚笔二寿命不足，请更换!”</strong>，并执行 <strong><code>M0</code> + 长延时</strong> 锁死程序，迫使操作员确认更换配件并在此界面点击对应行 <strong><code>↺</code> 重置</strong> 按钮清零后才能恢复生产！</li>
 </ol>
 </li>
 </ul>
 <h2 id="3-滚轮编号历史台账（mask4--vs1）">3. 滚轮编号历史台账（<code>Mask4</code> / <code>VS1</code>）</h2>
-<p>在 <code>Mask3</code> 按下 <strong><code>VS1</code></strong> 软键可进入 <strong>滚轮编号管理列表</strong> <code>Mask4</code>。系统支持记录并管理多达 <strong>100 个滚轮编号（<code>DRESS_WHEEL_NUM[0..99]</code>）</strong> 及其对应装机时间（<code>DRESS_WHEEL_DATE[0..99]</code>）。通过上方 <code>当前滚轮序号</code>（NC：<code>INI[161]</code> / HMI：<code>INI[162]</code>）绑定当前机台正在使用的滚轮档案，实现单只滚轮从上线到报废的全程可追溯管理。</p>
+<p>在 <code>Mask3</code> 按下 <strong><code>VS1 滚轮记录</code></strong> 软键可进入 <strong>滚轮编号管理列表</strong> <code>Mask4</code>。系统支持记录并管理多达 <strong>100 个滚轮编号（<code>DRESS_WHEEL_NUM[0]</code>～<code>DRESS_WHEEL_NUM[99]</code>）</strong> 及其对应装机时间（<code>DRESS_WHEEL_DATE[0]</code>～<code>DRESS_WHEEL_DATE[99]</code>）。该表<strong>全程为只读状态（<code>WR3</code>）</strong>，每当在 <code>Mask3</code> 中更换并填写新的 <strong><code>滚轮编号</code></strong> 时，系统会自动向列表追加一行最新记录并通过 <code>当前滚轮序号</code>（NC：<code>INI[161]</code> / HMI：<code>INI[162]</code>）追踪当前在机滚轮。</p>
 <p><img src="../images/sinutrain/hmi_stats_wheel_id.png" alt="滚轮编号历史台账界面实拍（Mask4）"></img></p>
 
                                 
@@ -896,7 +891,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"next":{"title":"5.4 NC 全局参数备份与恢复","level":"3.2.4","depth":2,"path":"5_custom_and_system/backup_and_restore.md","ref":"5_custom_and_system/backup_and_restore.md","articles":[]},"previous":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/stats_and_life.md","mtime":"2026-12-01T01:05:18.154Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"next":{"title":"5.4 NC 全局参数备份与恢复","level":"3.2.4","depth":2,"path":"5_custom_and_system/backup_and_restore.md","ref":"5_custom_and_system/backup_and_restore.md","articles":[]},"previous":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"path":"5_custom_and_system/machine_settings.md","ref":"5_custom_and_system/machine_settings.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/stats_and_life.md","mtime":"2026-12-01T04:01:02.676Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

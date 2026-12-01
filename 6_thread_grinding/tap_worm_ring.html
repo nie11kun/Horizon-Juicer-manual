@@ -809,14 +809,14 @@
 <td style="text-align:left">依据图纸输入 <code>0° ~ 90°</code> 螺旋槽角度，程序内部据此解算 B 轴随动补偿系数 <code>SCREW_TAP[16]</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>B 轴起始角</strong></td>
+<td style="text-align:left"><strong>加工起始角.B</strong></td>
 <td style="text-align:left"><code>SCREW_TAP[5]</code></td>
-<td style="text-align:left">开始磨削时 <code>B</code> 轴（铲磨径向偏心轴）起始相位角；微调该角可改变每齿背铲量起点位置</td>
+<td style="text-align:left">开始磨削时 <code>B</code> 轴（铲磨径向偏心轴）起始相位角；在后续补偿时会自动跟随主画面 <strong><code>偏刀补偿</code></strong> 与 <strong><code>跳齿C调整</code></strong> 同步修正</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>粗磨不铲磨</strong></td>
+<td style="text-align:left"><strong>粗磨设置</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[174]</code></td>
-<td style="text-align:left"><code>0</code> 正常全程铲磨 / <code>1</code> 粗磨仅开圆槽、后续再启动 B 轴铲背（提升粗加工效率并保护砂轮）</td>
+<td style="text-align:left"><code>0</code> <strong>粗磨铲磨</strong> / <code>1</code> <strong>粗磨不铲磨</strong>（<strong>仅当 <code>跳齿 = 0</code> 时生效</strong>，粗磨先开圆槽、后续再启动 B 轴铲背）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>跳齿开关</strong></td>
@@ -836,14 +836,14 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>丝锥手动对刀要点</strong>：丝锥对刀时砂轮默认转速为 <code>1500 RPM</code>（如需更改应在初始化主程序内修改 <code>INI[53]</code>），开启 <code>DRF</code> 后需同时关注 <strong>X 轴接触深度</strong> 与 <strong>B 轴相位角度</strong> 以确认铲背曲线与齿槽完美对中；若铲背量太小对刀阶段不易辨认，可先试磨一件实测后再微调 <code>B轴起始角</code> 与 <code>跳齿C/角度调整</code>。</p>
+<p><strong>丝锥手动对刀要点</strong>：丝锥对刀时砂轮默认转速为 <code>1500 RPM</code>（如需更改应在初始化主程序内修改 <code>INI[53]</code>），开启 <code>DRF</code> 后需同时关注 <strong>X 轴接触深度</strong> 与 <strong>B 轴相位角度</strong> 以确认铲背曲线与齿槽完美对中；若铲背量太小对刀阶段不易辨认，可先试磨一件实测后再微调 <code>加工起始角.B</code> 与 <code>跳齿C/角度调整</code>。</p>
 </blockquote>
 <h2 id="2-蜗杆磨削模式与冷却松夹-m-指令（ifishasworm）">2. 蜗杆磨削模式与冷却/松夹 M 指令（<code>;ifIsHasWorm</code>）</h2>
-<p>当软件生成勾选 <strong>包含蜗杆</strong> 后，在磨削主画面右上角及修整界面会启用蜗杆专有输入与齿形调用接口：</p>
+<p>当软件生成 <strong>仅外螺纹且修整器选 <code>VW</code> 或 <code>XZ</code></strong> 并勾选 <strong>包含蜗杆</strong> 后，在磨削主画面右上角及修整界面会启用蜗杆专有输入与齿形调用接口：</p>
 <ul>
-<li><strong>输入模式切换（NC：<code>INI[86]</code> / HMI：<code>INI[87]</code>）</strong>：支持在 <strong><code>0</code> 输入螺距（<code>INI[4]</code>）</strong> 与 <strong><code>1</code> 输入模数（<code>INI[76]</code>）</strong> 之间自由切换。选择模数后系统配合工件中径/分度圆直径与旋向自动核算导程及修整参数；</li>
+<li><strong>蜗杆使能与模数切换（NC：<code>INI[86]</code> / HMI：<code>INI[87]</code>）</strong>：开启 <code>蜗杆使能</code> 后支持输入 <strong><code>蜗杆模数</code></strong>（NC：<code>INI[76]</code> / HMI：<code>INI[77]</code>，范围 <code>0 ~ 50</code>）与 <strong><code>分度圆直径</code></strong>（替代常规中径），或按常规螺距输入（<code>INI[4]</code>）；<strong>注意：启用蜗杆模式（<code>INI[86]=1</code>）时，系统自动切换至 <code>WORM_SHAPE</code> 并禁用通用/外部齿形程序</strong>；</li>
 <li><strong>蜗杆齿形参数入口（<code>WORM_SHAPE</code> / <code>INI[18]</code>）</strong>：在 <code>HS3 修整参数</code>（<code>a_dress.com</code> <code>Mask3</code>）中可动态录入 <strong><code>蜗杆齿形程序名</code></strong>（<code>WORM_SHAPE</code>）与 <strong><code>蜗杆齿高</code></strong>（NC：<code>INI[18]</code> / HMI：<code>INI[19]</code>）；</li>
-<li><strong>修整初始化底层计算（<code>C_DRESS_WORM_INIT.SPF</code>）</strong>：<code>DRESS_PART/Worm/C_DRESS_WORM_INIT.SPF</code> 利用临时 <code>R</code> 变量 <strong><code>R3 ~ R29</code></strong> 统一计算滚轮圆弧半径（<code>R29=DRESSER[32]</code>）、砂轮宽度与直径（<code>R8</code>/<code>R9</code>）、修整中心间距（<code>R10=DRESSER[34]-DRESSER[33]</code>）、高低差（<code>R11=WHEEL[15]</code>）及 VW/XZ 停留退回速度；</li>
+<li><strong>修整初始化底层计算（<code>C_DRESS_WORM_INIT.SPF</code>）</strong>：<code>DRESS_PART/Worm/C_DRESS_WORM_INIT.SPF</code> 利用临时 <code>R</code> 变量 <strong><code>R3</code>～<code>R29</code></strong> 统一计算滚轮圆弧半径（<code>R29=DRESSER[32]</code>）、砂轮宽度与直径（<code>R8</code>/<code>R9</code>）、修整中心间距（<code>R10=DRESSER[34]-DRESSER[33]</code>）、高低差（<code>R11=WHEEL[15]</code>）及 VW/XZ 停留退回速度；</li>
 </ul>
 <p><img src="../images/sinutrain/hmi_worm_grind.png" alt="SinuTrain 蜗杆磨削模式与模数输入界面实拍（Mask1）"></img></p>
 <p><img src="../images/sinutrain/hmi_worm_dress.png" alt="SinuTrain 蜗杆修整参数与齿形/齿高扩展区实拍（Mask3）"></img></p>
@@ -857,7 +857,7 @@
 </li>
 </ul>
 <h2 id="3-环形槽磨削模式（mask51--bringgroovespf）">3. 环形槽磨削模式（<code>Mask51</code> &amp; <code>B_RING_GROOVE.SPF</code>）</h2>
-<p>当系统设定中开启 <code>RING[49] = 1</code>（HMI：<code>RING[50]</code>）后，磨削界面左上角呈现 <strong><code>螺纹 / 环形槽</code></strong> 切换控件（NC：<code>RING[0]</code> / HMI：<code>RING[1]</code>）。切到 <strong><code>1</code> 环形槽</strong> 后，画面自动跳转至 <strong>环形槽磨削参数页（<code>Mask51</code>）</strong>：</p>
+<p>当系统设定中开启 <code>RING[49] = 1</code>（HMI：<code>RING[50]</code>）后，磨削界面左上角呈现 <strong><code>螺纹 / 环形槽</code></strong> 切换控件（NC：<code>RING[0]</code> / HMI：<code>RING[1]</code>）。切到 <strong><code>1</code> 环形槽</strong> 后，画面自动跳转至 <strong>环形槽磨削参数页（<code>Mask51</code>）</strong>。注意：<strong>进入环形槽模式后，系统会强制按批量生产、右旋、单头及按次修整规则运行</strong>：</p>
 <p><img src="../images/sinutrain/hmi_ring_groove.png" alt="SinuTrain 环形槽四组参数矩阵界面实拍（Mask51）"></img></p>
 <table>
 <thead>
@@ -877,9 +877,9 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>起刀坐标</strong></td>
-<td style="text-align:left"><strong>工件右端 / 初始磨削接触位</strong></td>
+<td style="text-align:left"><strong>首槽起始.Z / 首槽起始.X</strong></td>
 <td style="text-align:left"><code>INI[2]</code> / <code>PROCESS[13]</code></td>
-<td style="text-align:left">手动测量设置第 1 个环形槽的 <code>Z</code>（磨削起始 <code>.Z</code>）与 <code>X</code> 接触位置；<code>C</code> 轴仅作圆周转动磨削（<code>INI[17]=0</code> 无导程移动）</td>
+<td style="text-align:left">手动测量设置第 1 个环形槽的 <code>Z</code> 与 <code>X</code> 接触位置；<code>C</code> 轴仅作圆周转动磨削（<code>INI[17]=0</code> 无导程移动）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>当前槽实时坐标</strong></td>
@@ -889,33 +889,33 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>四组参数矩阵</strong></td>
-<td style="text-align:left"><strong>槽数（第 1～4 组）</strong></td>
-<td style="text-align:left"><code>RING[11/21/31/41]</code></td>
-<td style="text-align:left">支持同一工件最多切出 <strong>4 组</strong> 不同螺距、槽深或偏移的等距环形槽群</td>
+<td style="text-align:left"><strong>环形槽数（第 1 组及 2～4 组）</strong></td>
+<td style="text-align:left"><code>RING[1]</code>、<code>RING[11]</code>、<code>RING[21]</code>、<code>RING[31]</code>、<code>RING[41]</code></td>
+<td style="text-align:left">支持同一工件最多切出 <strong>4 组</strong> 不同槽距、槽升量或偏移的环形槽群（含第一组槽数 <code>RING[1]</code> 及第 1～4 组槽数）</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
-<td style="text-align:left"><strong>螺距（第 1～4 组）</strong></td>
-<td style="text-align:left"><code>RING[10/20/30/40]</code></td>
+<td style="text-align:left"><strong>槽距（第 1～4 组）</strong></td>
+<td style="text-align:left"><code>RING[10]</code>、<code>RING[20]</code>、<code>RING[30]</code>、<code>RING[40]</code></td>
 <td style="text-align:left">本组内部相邻两槽之间的 Z 向中心距（mm）</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><strong>槽升量（第 1～4 组）</strong></td>
-<td style="text-align:left"><code>TECHNOLOGY[164..167]</code></td>
-<td style="text-align:left"><em>（如用于渐进/螺旋变槽深需求时的单槽深度偏移控制）</em></td>
+<td style="text-align:left"><code>TECHNOLOGY[164]</code>～<code>TECHNOLOGY[167]</code></td>
+<td style="text-align:left">本组内相邻两槽在径向（X 轴）的步进增量</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><strong>组水平偏移（Z）</strong></td>
-<td style="text-align:left"><code>RING[12/22/32/42]</code></td>
+<td style="text-align:left"><code>RING[12]</code>、<code>RING[22]</code>、<code>RING[32]</code>、<code>RING[42]</code></td>
 <td style="text-align:left">第 k 组相对于前一组在 Z 向的整体偏移补偿</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><strong>组垂直偏移（X）</strong></td>
-<td style="text-align:left"><code>RING[13/23/33/43]</code></td>
-<td style="text-align:left">第 k 组相对于前一组在 X 径向的整体台阶偏移，可叠加各组锥度偏移 <code>RING[14/24/34/44]</code></td>
+<td style="text-align:left"><code>RING[13]</code>、<code>RING[23]</code>、<code>RING[33]</code>、<code>RING[43]</code></td>
+<td style="text-align:left">第 k 组相对于前一组在 X 径向的整体台阶偏移（HMI 脚本绑定 <code>RING[14]</code>、<code>RING[24]</code>、<code>RING[34]</code>、<code>RING[44]</code> 即为该变量之 1-based 下标）</td>
 </tr>
 </tbody>
 </table>
@@ -965,7 +965,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"6.3 丝锥、蜗杆与环形槽专用功能","level":"4.1.3","depth":2,"next":{"title":"6.4 高级模块（上）：夹具自磨、倒角、空运行与两端变径","level":"4.1.4","depth":2,"path":"6_thread_grinding/advanced_modules.md","ref":"6_thread_grinding/advanced_modules.md","articles":[]},"previous":{"title":"6.2 工艺参数表、附加配置、Y 轴与 UW 挡块","level":"4.1.2","depth":2,"path":"6_thread_grinding/process_params.md","ref":"6_thread_grinding/process_params.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"6_thread_grinding/tap_worm_ring.md","mtime":"2026-12-01T01:05:18.155Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"6.3 丝锥、蜗杆与环形槽专用功能","level":"4.1.3","depth":2,"next":{"title":"6.4 高级模块（上）：夹具自磨、倒角、空运行与两端变径","level":"4.1.4","depth":2,"path":"6_thread_grinding/advanced_modules.md","ref":"6_thread_grinding/advanced_modules.md","articles":[]},"previous":{"title":"6.2 工艺参数表、附加配置、Y 轴与 UW 挡块","level":"4.1.2","depth":2,"path":"6_thread_grinding/process_params.md","ref":"6_thread_grinding/process_params.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"6_thread_grinding/tap_worm_ring.md","mtime":"2026-12-01T04:01:02.676Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

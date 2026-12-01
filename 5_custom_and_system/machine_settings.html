@@ -779,14 +779,14 @@
 <p><img src="../images/sinutrain/hmi_setting_challenge.png" alt="机床配置动态口令验证界面（右下角显示 6 位挑战码）"></img></p>
 <ol>
 <li><strong>自动环境自检</strong>：进入界面时后台按 <code>user &gt; oem &gt; siemens</code> 层级优先顺序查找私有配置文件 <code>machine_sec.ini</code> 并校验字段有效性。如右侧红色状态框提示 <code>配置丢失</code>、<code>配置缺损</code> 或 <code>配置无效</code>，请先按 <a href="../3_creator_tools/password_calculator.html">3.1 节</a> 方法恢复配置包后再继续；</li>
-<li><strong>获取 6 位挑战码</strong>：按下右侧垂直软键 <strong><code>VS3</code></strong>，右下角将显示当前生成的 <strong>6 位数字挑战码</strong>（持久化种子每次递增变化，防止重放）；</li>
-<li><strong>计算并输入解锁</strong>：在调试电脑 <code>HorizonJuicerCreator</code> 的 <strong>口令计算</strong> 工具中，或登录网页版口令计算器 <a href="https://hjpc.niekun.net/" target="_blank">https://hjpc.niekun.net/</a>（需向管理员申请账户和密码，见 <a href="../3_creator_tools/password_calculator.html">3.1 节</a>）填入该 6 位挑战码算出 6 位动态密码，再回到机床界面填入 <strong><code>口令验证</code></strong>（<code>PASSWD_CHECK</code>）输入框，验证通过即自动切入 <code>Mask1</code> 主参数配置页。</li>
+<li><strong>获取 6 位挑战码</strong>：按下右侧垂直软键 <strong><code>VS3</code></strong>，右下角将显示当前生成的 <strong>6 位数字挑战码</strong>（每次重按 <strong><code>VS3</code></strong> 都会刷新生成新挑战码并使前一次挑战码失效，防止重放）；</li>
+<li><strong>计算并输入解锁</strong>：在调试电脑 <code>HorizonJuicerCreator</code> 的 <strong>口令计算</strong> 工具中，或登录网页版口令计算器 <a href="https://hjpc.niekun.net/" target="_blank">https://hjpc.niekun.net/</a>（需向管理员申请账户和密码，见 <a href="../3_creator_tools/password_calculator.html">3.1 节</a>）填入该 6 位挑战码算出 6 位动态密码，再回到机床界面填入 <strong><code>口令验证</code></strong>（<code>PASSWD_CHECK</code>）输入框，验证通过即自动切入 <code>Mask1</code> 主参数配置页（输错口令会在红字状态框提示 <strong>口令错误</strong> <code>&lt;code&gt;&amp;#36;85271&lt;/code&gt;</code>）。</li>
 </ol>
 <blockquote>
-<p><strong>安全说明</strong>：核心密钥盐值与口令派生计算规则（以 <code>******</code> 脱敏代指）在本地加密配置中运行，本手册不公开内部算法常量，请勿尝试手动修改 <code>machine_sec.ini</code> 内参数，否则会触发 <code>配置无效</code> 告警。</p>
+<p><strong>安全说明</strong>：核心密钥盐值与口令派生计算规则在本地加密配置中运行，本手册不公开内部算法常量，请勿尝试手动修改 <code>machine_sec.ini</code> 内参数，否则会触发 <code>配置无效</code> 告警。</p>
 </blockquote>
 <h2 id="2-六大类底层配置参数详表（mask1）">2. 六大类底层配置参数详表（<code>Mask1</code>）</h2>
-<p>进入 <code>Mask1</code> 后，屏幕按功能分区展示 6 大类配置项（右侧滚动条可上下浏览全表）。下表同时列出 <strong>NC 变量名（0-based，用于 <code>.SPF</code> 与 <code>MGUD.DEF</code>）</strong> 与 <strong>HMI 脚本引用名（1-based，<code>NC+1</code>）</strong>，方便现场跨文件核对：</p>
+<p>进入 <code>Mask1</code> 后，屏幕按功能分区展示 6 大类配置项（右侧滚动条可上下浏览全表）。修改后<strong>立即生效，无需重启系统</strong>；枚举框使用 <strong><code>SELECT</code></strong> 键切换，数值框按 <strong><code>INPUT</code></strong> 确认写入；部分子参数需先打开上级主开关才会从只读灰底（<code>WR1</code>）解锁为可编辑。注意：<strong>关闭某项界面开关时，也会同步禁用或清零其对应的运行时功能</strong>。下表同时列出 <strong>NC 变量名（0-based，用于 <code>.SPF</code> 与 <code>MGUD.DEF</code>）</strong> 与 <strong>HMI 脚本引用名（1-based，<code>NC+1</code>）</strong>：</p>
 <p><img src="../images/sinutrain/hmi_setting_mask1_top.png" alt="机床配置参数页实拍（上部分：磨削与修整配置）"></img></p>
 <p><img src="../images/sinutrain/hmi_setting_mask1_mid.png" alt="机床配置参数页实拍（中部分：对刀与磨削中心配置）"></img></p>
 <p><img src="../images/sinutrain/hmi_setting_mask1_bottom.png" alt="机床配置参数页实拍（下部分：扩展界面与输入安全限值）"></img></p>
@@ -841,7 +841,7 @@
 <td style="text-align:left"><strong>转完 A 轴不关闭液压</strong></td>
 <td style="text-align:left"><code>INI[158]</code></td>
 <td style="text-align:left"><code>INI[159]</code></td>
-<td style="text-align:left"><em>需配 A 轴</em>：<code>0</code> 转完关闭液压 / <code>1</code> 保持夹紧松开液压状态</td>
+<td style="text-align:left"><em>需配 A 轴</em>：<code>0</code> <code>M36</code> 夹紧后发 <code>M74</code> 关闭液压站 / <code>1</code>（默认）不发 <code>M74</code> 保持液压开启</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>按头数修整参数显示</strong></td>
@@ -925,13 +925,13 @@
 <td style="text-align:left"><strong>自动门选择</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[59]</code></td>
 <td style="text-align:left"><code>TECHNOLOGY[60]</code></td>
-<td style="text-align:left"><code>1</code> 自动门 1（<code>$A_DBB[9/10]</code>）/ <code>2</code> 自动门 2（<code>$A_DBB[22/23]</code>）</td>
+<td style="text-align:left"><code>1</code> 自动门 1（<code>$A_DBB[9]</code> / <code>$A_DBB[10]</code>）/ <code>2</code> 自动门 2（<code>$A_DBB[22]</code> / <code>$A_DBB[23]</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>自动门开关检测</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[64]</code></td>
 <td style="text-align:left"><code>TECHNOLOGY[65]</code></td>
-<td style="text-align:left"><code>0</code> 不检测到位信号（延时放行）/ <code>1</code> 强制等待开关检测信号</td>
+<td style="text-align:left"><code>0</code> 不检测到位信号（无延时直接继续）/ <code>1</code> 强制等待开关检测信号</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>粗磨消空程使能</strong></td>
@@ -1062,8 +1062,8 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>三角/梯形/双圆弧扩展显示</strong></td>
-<td style="text-align:left"><code>SHAPE_MODEL[6/26/110]</code></td>
-<td style="text-align:left"><code>SHAPE_MODEL[7/27/111]</code></td>
+<td style="text-align:left"><code>SHAPE_MODEL[6]</code> / <code>SHAPE_MODEL[26]</code> / <code>SHAPE_MODEL[110]</code></td>
+<td style="text-align:left"><code>SHAPE_MODEL[7]</code> / <code>SHAPE_MODEL[27]</code> / <code>SHAPE_MODEL[111]</code></td>
 <td style="text-align:left">分别控制三角带凹槽选择、梯形扩展（偏梯形/戴帽梯形）、双圆弧扩展选项是否开放</td>
 </tr>
 <tr>
@@ -1116,7 +1116,7 @@
 <td style="text-align:left"><strong>首件对刀 C 起始角度</strong></td>
 <td style="text-align:left"><code>TOOL_SET[56]</code></td>
 <td style="text-align:left"><code>TOOL_SET[57]</code></td>
-<td style="text-align:left"><code>0</code> 以当前停留角度起算 / <code>1</code> 强制回到 C=<code>0°</code> 开始对刀</td>
+<td style="text-align:left"><code>0</code> 转至 <code>TOOL_SET[4]</code> 当前 C 起始角 / <code>1</code> 强制回到 <code>C=0°</code> 开始对刀</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>非首件 X 直移接触位</strong></td>
@@ -1143,34 +1143,34 @@
 <td style="text-align:left"><em>非磨削中心</em>：<code>0</code> 对完刀结束退刀等待确认 / <code>1</code> 对刀合格后直接衔接磨削循环</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>测量机构 1/2 伸出检测</strong></td>
+<td style="text-align:left"><strong>测头 1/2 汽缸无检测开关</strong></td>
 <td style="text-align:left"><code>INI[157]</code> / <code>INI[160]</code></td>
 <td style="text-align:left"><code>INI[158]</code> / <code>INI[161]</code></td>
-<td style="text-align:left"><code>0</code> 依赖汽缸伸出/缩回到位开关信号（<code>$A_DBB[7/8/20/21]</code>）/ <code>1</code> 无传感器开关</td>
+<td style="text-align:left"><code>0</code>（默认）有到位开关等待信号（<code>$A_DBB[7]</code> / <code>$A_DBB[8]</code><br></br><code>$A_DBB[20]</code> / <code>$A_DBB[21]</code>）/ <code>1</code> 无传感器开关，改按固定延时 <code>G4 F3</code>（3 秒）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>内螺纹测头测量位置</strong></td>
+<td style="text-align:left"><strong>--测量方向</strong></td>
 <td style="text-align:left"><code>TOOL_SET[43]</code></td>
 <td style="text-align:left"><code>TOOL_SET[44]</code></td>
-<td style="text-align:left"><em>内螺纹+自动对刀</em>：<code>1</code> 工件后侧方向 / <code>-1</code> 工件前侧方向</td>
+<td style="text-align:left"><em>内螺纹+自动对刀</em>：<code>1 向前测量</code>（测头在工件后侧）/ <code>-1 向后测量</code>（测头在工件前侧）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>内螺纹测量方式选择</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[158]</code></td>
 <td style="text-align:left"><code>TECHNOLOGY[159]</code></td>
-<td style="text-align:left"><em>内螺纹+自动对刀</em>：<code>0</code> 接近开关 / <code>1</code> 接触式测头</td>
+<td style="text-align:left"><em>内螺纹+自动对刀</em>：<code>0 内滚道</code>（接近开关）/ <code>1 反向孔</code>（接触式测头）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>可选右端面小台阶检测</strong></td>
+<td style="text-align:left"><strong>----可选测量右端小台阶/定位孔</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[128]</code></td>
 <td style="text-align:left"><code>TECHNOLOGY[129]</code></td>
-<td style="text-align:left"><code>0</code> 隐藏 / <code>1</code> 开放模式 1 选项</td>
+<td style="text-align:left"><code>0</code> 隐藏 / <code>1</code> 同步开放 <code>Mask24～Mask27</code> 全部 4 种测头对刀模式（不限于 Mode 1）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>测内滚道防碰退让</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[349]</code></td>
 <td style="text-align:left"><code>TECHNOLOGY[350]</code></td>
-<td style="text-align:left"><code>0</code> 否 / <code>1</code> 首次进入滚道如瞬间接触先退出再左右探测</td>
+<td style="text-align:left"><code>0</code> 否 / <code>1</code> 首次进入滚道如瞬间接触先退至 <code>TECHNOLOGY[176]</code> 再沿 Z 偏移 <code>+INI[4]/8</code> 重试（最多 6 次）</td>
 </tr>
 </tbody>
 </table>
@@ -1213,19 +1213,19 @@
 <td style="text-align:left"><strong>只磨内磨不回外磨Z</strong></td>
 <td style="text-align:left"><code>PROCESS[118]</code></td>
 <td style="text-align:left"><code>PROCESS[119]</code></td>
-<td style="text-align:left"><code>0</code> 结束后返回外圆安全 Z 位 / <code>1</code> 仅加工内螺纹时不执行外磨 Z 返回以节省节拍</td>
+<td style="text-align:left"><code>0</code> 启停均回外圆安全 Z 位 / <code>1</code> 仅加工内螺纹时启停两端均不回外磨 Z 以节省节拍</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>外磨液压修整器控制</strong></td>
 <td style="text-align:left"><code>PROCESS[50]</code></td>
 <td style="text-align:left"><code>PROCESS[51]</code></td>
-<td style="text-align:left"><code>0</code> 固定金刚笔 / <code>1</code> 液压伸缩式修整器（检查 <code>$A_DBB[26/27]</code>）</td>
+<td style="text-align:left"><code>0</code> 固定金刚笔 / <code>1</code> 液压伸缩式修整器（检查 <code>$A_DBB[26]</code> / <code>$A_DBB[27]</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>外磨修整头架固定角</strong></td>
 <td style="text-align:left"><code>DRESSER[54]</code></td>
 <td style="text-align:left"><code>DRESSER[55]</code></td>
-<td style="text-align:left"><code>0</code> 否 / <code>1</code> 修整外圆砂轮时令头架停转并定位到 <code>DRESSER[55]</code> 角度</td>
+<td style="text-align:left"><code>0</code> 否 / <code>1</code> 修整外圆砂轮时令头架停转并定位至 <code>DRESSER[55]</code>（该角度实际在外圆修整页 <code>Mask26</code> 中编辑）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>侧门关闭检测开关</strong></td>
@@ -1235,9 +1235,9 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>外圆在线测量显示与速度</strong></td>
-<td style="text-align:left"><code>INI[149]</code> / <code>INI[116..119]</code></td>
-<td style="text-align:left"><code>INI[150]</code> / <code>INI[117..120]</code></td>
-<td style="text-align:left">控制外圆量仪界面开启及 <code>FA</code>/<code>F3</code>/<code>F2</code> 阶段触发速度与延时</td>
+<td style="text-align:left"><code>INI[149]</code>、<code>INI[116]</code>～<code>INI[119]</code></td>
+<td style="text-align:left"><code>INI[150]</code>、<code>INI[117]</code>～<code>INI[120]</code></td>
+<td style="text-align:left">控制外圆量仪界面开启及 <code>FA</code>/<code>F3</code>/<code>F2</code> 阶段触发速度与光磨延时</td>
 </tr>
 </tbody>
 </table>
@@ -1265,7 +1265,7 @@
 <td style="text-align:left"><strong>加工统计界面</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[57]</code></td>
 <td style="text-align:left"><code>TECHNOLOGY[58]</code></td>
-<td style="text-align:left"><code>0</code> 隐藏 / <code>1</code> 在 <code>CUSTOM</code> 主页激活 <strong><code>VS5 加工统计</code></strong></td>
+<td style="text-align:left"><code>0</code> 隐藏 / <code>1</code> 在 <code>CUSTOM</code> 主页激活 <strong><code>VS5 加工统计</code></strong>（重置默认 <code>1</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>扩展界面</strong></td>
@@ -1300,14 +1300,14 @@
 <td style="text-align:left"><strong>反向孔倒角界面</strong></td>
 <td style="text-align:left"><code>INI[21]</code></td>
 <td style="text-align:left"><code>INI[22]</code></td>
-<td style="text-align:left"><em>仅内螺纹</em>：<code>0</code> 隐藏 / <code>1</code> 开启 <code>VS7 反向孔倒角</code>（<code>Mask54</code>）</td>
+<td style="text-align:left"><code>0</code> 隐藏 / <code>1</code> 开启 <code>VS7 反向孔倒角</code>（<code>Mask54</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>扩展界面</strong></td>
 <td style="text-align:left"><strong>倒角 X 向补偿参数显示</strong></td>
 <td style="text-align:left"><code>TECHNOLOGY[291]</code></td>
 <td style="text-align:left"><code>TECHNOLOGY[292]</code></td>
-<td style="text-align:left"><em>仅内螺纹</em>：<code>0</code> 隐藏 / <code>1</code> 在 <code>Mask54</code> 显示第 1～20 孔终磨 X 向补偿列</td>
+<td style="text-align:left"><code>0</code> 隐藏 / <code>1</code> 在 <code>Mask54</code> 显示第 1～20 孔 <code>倒角终点补偿.X</code> 列</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>扩展界面</strong></td>
@@ -1453,7 +1453,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"next":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"path":"5_custom_and_system/stats_and_life.md","ref":"5_custom_and_system/stats_and_life.md","articles":[]},"previous":{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"path":"5_custom_and_system/custom_home.md","ref":"5_custom_and_system/custom_home.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/machine_settings.md","mtime":"2026-12-01T01:05:18.154Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"next":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"path":"5_custom_and_system/stats_and_life.md","ref":"5_custom_and_system/stats_and_life.md","articles":[]},"previous":{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"path":"5_custom_and_system/custom_home.md","ref":"5_custom_and_system/custom_home.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/machine_settings.md","mtime":"2026-12-01T04:01:02.676Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

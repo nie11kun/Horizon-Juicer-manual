@@ -771,8 +771,10 @@
                                 
                                 <h1 id="81-外螺纹自动对刀标定与测量">8.1 外螺纹自动对刀标定与测量</h1>
 <p>外螺纹自动对刀画面对应 <code>a_auto.com</code> 中的 <strong><code>Mask22</code></strong>。系统依据生成时选定的测量硬件组合（仅接近开关、仅测头、或 <strong>开关 + 测头双机构并存</strong>）自动显示对应的标定坐标系字段。</p>
+<blockquote>
+<p><strong>下标换算提示</strong>：下文所列 <code>INI[...]</code>、<code>TOOL_SET[...]</code>、<code>PROCESS[...]</code> 均为 <code>.SPF</code> 与 <code>MGUD.DEF</code> 使用的 <strong>0-based NC 下标</strong>；若与 <code>a_auto.com</code> HMI 脚本对照，请执行 <strong>HMI 索引 = NC 索引 + 1</strong>。</p>
+</blockquote>
 <p><img src="../images/sinutrain/hmi_external_auto.png" alt="SinuTrain 外螺纹自动对刀标定界面实拍（Mask22）"></img></p>
-<p><img src="../images/diagrams/diag_probe_and_slot.png" alt="接近开关/接触式测头自动对刀探测位置与反向孔角度示意图"></img></p>
 <h2 id="1-界面参数与首次装配标定方法">1. 界面参数与首次装配标定方法</h2>
 <table>
 <thead>
@@ -791,16 +793,16 @@
 <td style="text-align:left">完成自动对刀后试磨一件，若仍存在轻微偏刀（一侧切深一侧切浅），直接在此增减修正量即可，<strong>无需破坏下面标定的物理零点基准</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>砂轮中心与接近开关重合 Z 坐标</strong></td>
+<td style="text-align:left"><strong>开关-砂轮重合位（砂轮中心与接近开关重合 Z 坐标）</strong></td>
 <td style="text-align:left"><code>INI[42]</code></td>
-<td style="text-align:left">配有接近开关（<code>TOOL_SET[31]=1</code>）</td>
+<td style="text-align:left">仅单接近开关配置（<code>TOOL_SET[49]=0</code>）</td>
 <td style="text-align:left">手动移动 <code>Z</code> 轴，使 <strong>接近开关检测中心</strong> 正好对准 <strong>砂轮齿顶中心线</strong>（或利用标准校对棒对照确认），读取记录此时 <code>Z</code> 轴机械坐标</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>砂轮中心与测头中心重合 Z 坐标</strong></td>
+<td style="text-align:left"><strong>测头-砂轮重合位（砂轮中心与测头中心重合 Z 坐标）</strong></td>
 <td style="text-align:left"><code>INI[42]</code></td>
-<td style="text-align:left">配有测头且无开关（<code>TOOL_SET[49]=1</code>）</td>
-<td style="text-align:left">手动移动 <code>Z</code> 轴，使 <strong>测头红宝石球中心</strong> 对准 <strong>砂轮齿顶中心线</strong>，记录 <code>Z</code> 轴坐标（或采用下文标准端面互算公式反推）</td>
+<td style="text-align:left">单测头或开关+测头双机构（<code>TOOL_SET[49]=1</code>）</td>
+<td style="text-align:left">手动移动 <code>Z</code> 轴，使 <strong>测头红宝石球中心</strong> 对准 <strong>砂轮齿顶中心线</strong>，记录 <code>Z</code> 轴坐标</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>测量 - 开关水平距</strong></td>
@@ -821,17 +823,19 @@
 </blockquote>
 <h2 id="2-外螺纹自动对刀标准作业步骤">2. 外螺纹自动对刀标准作业步骤</h2>
 <ol>
-<li><strong>完成首次基准标定</strong>：按上表填入 <code>重合 Z 坐标</code>（以及双机构下的 <code>测头-开关水平距</code>），并先将 <code>对刀结果调整</code> 设为 <code>0</code>；</li>
+<li><strong>完成首次基准标定</strong>：按上表填入 <code>重合 Z 坐标</code>（以及双机构下的 <code>测量-开关水平距</code>），并先将 <code>对刀结果调整</code> 设为 <code>0</code>；</li>
 <li><strong>设定磨削基础边界</strong>：进入 <strong>磨削参数</strong> 页，填好工件螺距、旋向、头数、左右端坐标，以及安全退刀位置；</li>
 <li><strong>选定对刀模式与动作</strong>：<ul>
 <li>点亮机床操作面板上的 <strong>自动对刀键</strong>（对应 <code>$A_DBB[5]</code>，此时注意关闭 <strong>修整键</strong> 与 <strong>手动对刀键</strong>）；</li>
 <li>如希望自动对刀完成后 <strong>自动紧接着直接开始磨削</strong>，确认 <strong>机床配置</strong> 中已将 <code>自动对刀后是否直接磨削</code>（<code>INI[90]</code>）设为 <strong><code>1</code>（是）</strong>；若为稳妥起见先仅对刀验证，将其保持为 <code>0</code>；</li>
 </ul>
 </li>
-<li><strong>切到 <code>AUTO</code> 启动</strong>：按绿色 <strong>循环启动</strong>：<ul>
+<li><strong>切到 <code>AUTO</code> 启动（探测时序）</strong>：按绿色 <strong>循环启动</strong>：<ul>
 <li>测量机构伸出（若配有开关信号则等待到位信号置 <code>1</code>）；</li>
-<li>Z/C 轴定位后按预设转速探触工件螺纹牙槽（提取波峰/波谷与第一个/第二个齿中心 C 角 <code>TOOL_SET[37..39]</code>）；</li>
-<li>算得准确 <code>C 轴起始角</code>（<code>TOOL_SET[4]</code>）后测量机构缩回；</li>
+<li>Z 轴定位于对刀测量位后 <strong>探测期间 Z 轴保持静止不移动</strong>，仅由 <strong>C 轴在 <code>±300°</code> 范围内摆扫探测螺纹槽壁</strong>；</li>
+<li>若伸入瞬间恰压中牙顶，系统自动退刀并执行 <strong><code>3 次 × 5°</code> 脱顶偏移</strong> 重试；双机构模式下先用接近开关粗扫定位、再切测头精扫；支持 <code>INI[159]=0</code> 的 <strong>快碰 + 慢回退二次触发</strong> 提升重复精度；</li>
+<li>若 C 轴扫满 <code>±300°</code> 仍未探测到牙侧壁，将触发 <strong>7 号报警（<code>测头距离工件过远,或检测位置太靠外侧!</code>）</strong>；</li>
+<li>算得准确 <strong><code>加工起始角.C</code>（<code>TOOL_SET[4]</code>）</strong> 后测量机构缩回，系统<strong>仅更新 <code>TOOL_SET[4]</code> 而不改写 <code>初始接触.X</code>（<code>PROCESS[13]</code>）</strong>，并将 <code>当前接触.X</code>（<code>PROCESS[4]</code>）与 <code>累计磨削量</code>（<code>PROCESS[14]</code>）复位准备磨削；</li>
 </ul>
 </li>
 <li><strong>收尾与偏刀微调</strong>：<ul>
@@ -882,7 +886,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"8.1 外螺纹自动对刀标定与测量","level":"4.3.1","depth":2,"next":{"title":"8.2 内螺纹与磨削中心自动对刀标定","level":"4.3.2","depth":2,"path":"8_auto_tool_setting/internal_auto_set.md","ref":"8_auto_tool_setting/internal_auto_set.md","articles":[]},"previous":{"title":"第 8 章 自动对刀系统","level":"4.3","depth":1,"path":"8_auto_tool_setting/README.md","ref":"8_auto_tool_setting/README.md","articles":[{"title":"8.1 外螺纹自动对刀标定与测量","level":"4.3.1","depth":2,"path":"8_auto_tool_setting/external_auto_set.md","ref":"8_auto_tool_setting/external_auto_set.md","articles":[]},{"title":"8.2 内螺纹与磨削中心自动对刀标定","level":"4.3.2","depth":2,"path":"8_auto_tool_setting/internal_auto_set.md","ref":"8_auto_tool_setting/internal_auto_set.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"8_auto_tool_setting/external_auto_set.md","mtime":"2026-12-01T01:05:18.155Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"8.1 外螺纹自动对刀标定与测量","level":"4.3.1","depth":2,"next":{"title":"8.2 内螺纹与磨削中心自动对刀标定","level":"4.3.2","depth":2,"path":"8_auto_tool_setting/internal_auto_set.md","ref":"8_auto_tool_setting/internal_auto_set.md","articles":[]},"previous":{"title":"第 8 章 自动对刀系统","level":"4.3","depth":1,"path":"8_auto_tool_setting/README.md","ref":"8_auto_tool_setting/README.md","articles":[{"title":"8.1 外螺纹自动对刀标定与测量","level":"4.3.1","depth":2,"path":"8_auto_tool_setting/external_auto_set.md","ref":"8_auto_tool_setting/external_auto_set.md","articles":[]},{"title":"8.2 内螺纹与磨削中心自动对刀标定","level":"4.3.2","depth":2,"path":"8_auto_tool_setting/internal_auto_set.md","ref":"8_auto_tool_setting/internal_auto_set.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"8_auto_tool_setting/external_auto_set.md","mtime":"2026-12-01T04:01:02.677Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

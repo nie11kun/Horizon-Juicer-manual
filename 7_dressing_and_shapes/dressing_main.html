@@ -777,21 +777,21 @@
 </ul>
 <p><img src="../images/sinutrain/hmi_external_dress.png" alt="SinuTrain V-W 单滚轮修整参数主界面实拍（Mask3）"></img></p>
 <blockquote>
-<p><strong>架构差异提示</strong>：插补式（<code>V-W</code> / <code>X-Z</code> / <code>U-W</code>）与成型滚压式（<code>V</code> / <code>X</code> / 液压摆缸）均在此界面顶部 <strong><code>修整器类型</code></strong> 下拉框切换；注意当切为 <strong><code>液压</code></strong>（<code>DRESSER[0]=3</code>）时，主界面右侧 <code>VS1</code>～<code>VS7</code> 会全部置灰，<strong>纯液压摆缸构型无法从修整主界面直接进入 <code>a_dressware.com</code> 的 <code>Mask15 摆缸</code> 页面</strong>（<code>VS8 摆缸</code> 仅保留在 <code>a_dressware.com</code> 滚轮子页内部）。</p>
+<p><strong>架构差异提示</strong>：插补式（<code>V-W</code> / <code>U-W</code> / <code>X-Z</code> / <code>X-W</code>）与成型滚压式（<code>成型V</code> / <code>成型U</code> / <code>成型X</code> / <code>液压</code> 摆缸）均在此界面顶部 <strong><code>修整器类型</code></strong> 下拉框切换；注意当切为 <strong><code>液压</code></strong>（<code>DRESSER[0]=3</code>）时，主界面右侧 <code>VS1</code>～<code>VS7</code> 会全部置灰，<strong>纯液压摆缸构型无法从修整主界面直接进入 <code>a_dressware.com</code> 的 <code>Mask15 摆缸</code> 页面</strong>（<code>VS8 摆缸</code> 仅保留在 <code>a_dressware.com</code> 滚轮子页内部）。</p>
 </blockquote>
 <h2 id="1-修整器类型与模式组合">1. 修整器类型与模式组合</h2>
 <p>界面最上方两个联动状态框自动匹配当前生成软件设定的硬件：</p>
 <ul>
 <li><strong>修整器类型（<code>DRESSER[0]</code>）</strong>：<ul>
-<li>插补模式：<strong><code>VW</code></strong>（外/内通用 V-W 两轴）、<strong><code>XZ</code></strong>（X-Z 插补，含 <code>X-W</code>）或 <strong><code>UW</code></strong>；</li>
-<li>成型滚压模式：<strong><code>V</code></strong>、<strong><code>X</code>（前/后，对应 <code>DRESSER[37]=0/1</code>）</strong> 或 <strong><code>液压</code></strong>（摆缸液压成型，对应 <code>DRESSER[0]=3</code>）；</li>
-<li>若设备同时配有滚压轮与单轴/双轴修整能力，可直接在 <strong><code>VW / V</code></strong> 或 <strong><code>XZ / X</code></strong> 之间自由切换。</li>
+<li>插补模式：<strong><code>V-W</code></strong>、<strong><code>U-W</code></strong>、<strong><code>X-Z</code></strong>、<strong><code>X-W</code></strong>；</li>
+<li>成型滚压模式：<strong><code>成型V</code></strong>、<strong><code>成型U</code></strong>、<strong><code>成型X</code></strong>（前/后，对应 <code>DRESSER[37]=0</code> / <code>DRESSER[37]=1</code>）或 <strong><code>液压</code></strong>（摆缸液压成型，对应 <code>DRESSER[0]=3</code>）；</li>
+<li>若设备同时配有滚压轮与两轴插补修整能力，可直接在 <strong><code>V-W / 成型V</code></strong> 或 <strong><code>X-Z / 成型X</code></strong> 等固定/可切换配置间选择。</li>
 </ul>
 </li>
-<li><strong>修整轮类型（<code>DRESSER[3]</code>）</strong>：<code>0</code> 单滚轮 / <code>1</code> 双滚轮 / <code>2</code> 方滚轮（选中 <code>V</code>/<code>X</code> 成型修整器时右侧自动切为 <code>VS7 滚压轮</code>，<code>a_dressware.com</code> 滚轮子页内部保留 <code>;ifIsVH</code> 条件编译的 <code>VS8 摆缸</code> 入口）。</li>
+<li><strong>修整轮类型（<code>DRESSER[3]</code>）</strong>：<code>0</code> 单滚轮 / <code>1</code> 双滚轮 / <code>2</code> 方滚轮（选中 <code>成型V</code>/<code>成型U</code>/<code>成型X</code> 修整器时右侧自动切为 <code>VS7 滚压轮</code>，<code>a_dressware.com</code> 滚轮子页内部保留 <code>;ifIsVH</code> 条件编译的 <code>VS8 摆缸</code> 入口）。</li>
 <li><strong>齿形选择（<code>DRESSER[4]</code>）</strong>：<ul>
 <li>基础齿形：<code>0</code> 三角 / <code>1</code> 梯形 / <code>2</code> 双圆弧；</li>
-<li><strong>行星齿</strong>（仅外螺纹全齿形且开启附加齿形）：点击主页右侧 <strong><code>VS8</code> 扩展菜单</strong> 进入 <code>MENU_2</code> 后点 <code>VS1</code> 切换；</li>
+<li><strong>行星齿</strong>（<code>3</code> 行星齿，仅外螺纹全齿形且开启附加齿形 <code>DRESSER[114]=1</code>）：在 <code>齿形</code> 下拉框选 <code>行星齿</code>，再点击右侧 <strong><code>VS8 扩展 → VS1 行星齿</code></strong> 进入其参数页（<code>ifIsOnlyArc</code> 或成型修整模式下隐藏）；</li>
 <li><strong>平面</strong>（<code>4</code> 平面）：在 <strong>机床配置 → 修整配置</strong> 开启 <code>平面修砂轮</code>（NC：<code>TECHNOLOGY[431] = 1</code> / HMI：<code>TECHNOLOGY[432]</code>）后自动追加（独立于 <code>DRESSER[114]</code>；关闭开关时载入自动回退为 <code>2 双圆弧</code>）。</li>
 </ul>
 </li>
@@ -823,15 +823,20 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>新砂轮轮廓单独参数</strong></td>
-<td style="text-align:left"><code>TECHNOLOGY[302..304]</code></td>
-<td style="text-align:left">当开启 <code>TECHNOLOGY[302]=1</code> 时，粗修框右侧弹出高亮副框（<code>LUNKUO_FEED</code> / <code>LUNKUO_SPEED</code>），专用于控制新砂轮第一次拉通型面的单刀进给量与修整速度</td>
+<td style="text-align:left"><code>TECHNOLOGY[302]</code>～<code>TECHNOLOGY[304]</code></td>
+<td style="text-align:left">开启 <code>TECHNOLOGY[302]=1</code> 时，粗修框右侧弹出高亮副框（<code>轮廓进给</code> / <code>轮廓速度</code>），专用于控制新砂轮第一次拉通型面的单刀进给量与修整速度（设为 <code>0</code> 时自动回退使用粗修参数）</td>
 </tr>
 </tbody>
 </table>
 <h2 id="3-粗修、精修与磨削中自动修整参数对照">3. 粗修、精修与磨削中自动修整参数对照</h2>
 <ul>
-<li><strong>纯修整（手动点亮修整键 <code>$A_DBB[0]</code> 启动）</strong>：顺序执行 <strong><code>粗修次数</code>（<code>DRESSER[25]</code>）× <code>粗修整量</code>（<code>DRESSER[27]</code>）/ <code>粗修速度</code>（<code>DRESSER[29]</code>）</strong> ＋ <strong><code>精修次数</code>（<code>DRESSER[26]</code>）× <code>精修整量</code>（<code>DRESSER[28]</code>）/ <code>精修速度</code>（<code>DRESSER[30]</code>）</strong>。</li>
-<li><strong>磨削中自动修整（工艺表 <code>修整设定</code> 或 <code>按件修整</code> 触发）</strong>：<strong>只调用此页面的 <code>精修次数</code>（<code>DRESSER[26]</code>）、<code>精修整量</code>（<code>DRESSER[28]</code>）、<code>精修速度</code>（<code>DRESSER[30]</code>）参数</strong>（<em>注：若系统开启了扩展工艺表 <code>Mask20/30</code>，则优先使用扩展工艺表内部各工序专设的精修进给/速度/转速！</em>）。</li>
+<li><strong>纯修整（手动点亮修整键 <code>$A_DBB[0]</code> 启动）</strong>：顺序执行 <strong><code>粗修次数</code>（<code>DRESSER[25]</code>，范围 <code>0～999</code>）× <code>粗修整量</code>（<code>DRESSER[27]</code>）/ <code>粗修速度</code>（<code>DRESSER[29]</code>）</strong> ＋ <strong><code>精修次数</code>（<code>DRESSER[26]</code>）× <code>精修整量</code>（<code>DRESSER[28]</code>）/ <code>精修速度</code>（<code>DRESSER[30]</code>）</strong>（其中修整进给量受机床配置 <strong><code>TOOL_SET[13]</code></strong> 下/上限钳位，默认 <code>0 ～ 0.1 mm</code>）。</li>
+<li><strong>磨削中自动修整（工艺表 <code>修整设定</code> 或 <code>按件修整</code> 触发）</strong>：<ul>
+<li><strong><code>按件修整</code>（每 N 件修整）与 <code>标准工艺</code></strong> 下<strong>始终使用本页的 <code>精修次数</code>、<code>精修整量</code> 与 <code>精修速度</code></strong>（即便开启了扩展工艺表，<code>按件修整</code> 仍调用 <code>a_dress.com</code> 精修参数）；</li>
+<li>仅 <strong><code>扩展工艺</code>（<code>Mask20</code> / <code>Mask30</code>）下由工序内 <code>修整设定</code> 触发的中途修整</strong>，才改用对应工序表内单独设定的修整参数；每触发一次磨削中修整后，对应阶段计数会自动清零并重新累计。</li>
+</ul>
+</li>
+<li><strong>常见不触发修整排查</strong>：检查当前工序 <code>修整设定</code> 与按件 <code>大/小砂轮修整设定</code> 是否为 <code>0</code>、<code>精修次数</code> 是否为 <code>0</code>、<code>已加工件数</code> 是否尚未达到设定值，或确认单件调整模式是否误关按次触发。</li>
 </ul>
 <h2 id="4-砂轮直径护栏、线速度与扩展显示参数">4. 砂轮直径护栏、线速度与扩展显示参数</h2>
 <table>
@@ -849,24 +854,24 @@
 <td style="text-align:left"><em>插补修整器必须准确测量录入</em>，直接决定左右退刀边沿位置与双侧面居中对称</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>新砂轮直径 / 当前直径</strong></td>
-<td style="text-align:left"><code>DRESSER[23]</code> / <code>DRESSER[24]</code></td>
-<td style="text-align:left">每次修整消耗的半径量自动扣减 <code>DRESSER[24]</code> 并累计到 <strong><code>累计修整量</code>（<code>DRESSER[9]</code>）</strong></td>
+<td style="text-align:left"><strong>新砂轮直径 / 当前直径 / 累计修整量</strong></td>
+<td style="text-align:left"><code>DRESSER[23]</code> / <code>DRESSER[24]</code> / <code>DRESSER[9]</code></td>
+<td style="text-align:left">每次修整消耗的半径量自动从 <code>DRESSER[24]</code> 扣减直径，并累计至 <strong><code>累计修整量</code></strong>（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>DRESSER</mtext><mo stretchy="false">[</mo><mn>9</mn><mo stretchy="false">]</mo><mo>=</mo><mtext>新砂轮直径</mtext><mo>−</mo><mtext>当前直径</mtext></mrow><annotation encoding="application/x-tex">\text{DRESSER}[9] = \text{新砂轮直径} - \text{当前直径}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">DRESSER</span></span><span class="mopen">[</span><span class="mord">9</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord text"><span class="mord cjk_fallback">新砂轮直径</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord text"><span class="mord cjk_fallback">当前直径</span></span></span></span></span> 或累计消耗量）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>砂轮线速度 / 转速</strong></td>
 <td style="text-align:left"><code>WHEEL_LINESPEED_DRESS[1]</code> / <code>DRESSER[36]</code></td>
-<td style="text-align:left">推荐先设 <code>22 m/s</code> 左右再结合材料调试；若系统开了 <code>INI[144]=1</code> 恒转速则开放 <code>DRESSER[36]</code> 直接输入 RPM</td>
+<td style="text-align:left">推荐先设 <code>22 m/s</code> 左右再结合材料调试；按 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>转速</mtext><mo>=</mo><mn>60000</mn><mo>⋅</mo><mi>v</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>π</mi><mo>⋅</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{转速} = 60000 \cdot v / (\pi \cdot d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord text"><span class="mord cjk_fallback">转速</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">60000</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span> 自动换算（受上限 <code>INI[150]</code> 钳位）；若开启 <code>INI[144]=1</code> 恒转速则开放 <code>DRESSER[36]</code> 直接输入 RPM</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>最小磨削直径</strong></td>
 <td style="text-align:left"><code>DRESSER[35]</code></td>
-<td style="text-align:left">根据砂轮法兰盘外径或内磨杆外径 + <code>2×齿高</code> 加上安全余量设定。当 <code>DRESSER[24] &lt; DRESSER[35]</code> 时触发 <strong>2 号报警“砂轮太小”</strong></td>
+<td style="text-align:left">根据砂轮法兰盘外径或内磨杆外径 + <code>2×齿高</code> 加上安全余量设定。<strong>前置校验</strong>：当前或本次预计修整后 <code>DRESSER[24] &lt; DRESSER[35]</code> 时触发 <strong>2 号报警“砂轮过小，请更换新砂轮!”</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>最大磨削直径</strong></td>
 <td style="text-align:left"><code>DRESSER[49]</code></td>
-<td style="text-align:left"><strong>主要针对内螺纹或限孔尺寸机型</strong>：限制砂轮能顺利进入工件内孔的最大直径；新砂轮修整时会自动将外径修小至此尺寸以下。若加工时当前砂轮直径仍大于此值则报警拦截</td>
+<td style="text-align:left"><em>内螺纹（<code>;ifIsInternal</code>）显示</em>：限制砂轮能顺利进入工件内孔的最大直径（<strong>须设 <code>&lt;= 新砂轮直径 - 0.2 mm</code></strong>）；加工前若当前直径大于此值则触发 <strong>3 号报警</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>修整角度（A 轴）</strong></td>
@@ -874,19 +879,19 @@
 <td style="text-align:left">需配 <code>A</code> 轴并开启 <code>INI[154]=1</code> 后在左上角出现，范围 <code>-90° ~ 90°</code>（默认 <code>0°</code>）；当磨削大导程/大螺旋升角需要消除干涉修整时设入该角度</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>加工中修整补偿 / 累计</strong></td>
+<td style="text-align:left"><strong>磨削中补偿 / 累计</strong></td>
 <td style="text-align:left"><code>DRESSER[70]</code> / <code>DRESSER[71]</code></td>
-<td style="text-align:left">开启 <code>DRESSER[58]=1</code> 后显示在左上区（<code>-0.5 ~ 0.5 mm</code>），用于消除热膨胀造成的批产尺寸单向漂移：<br></br>• <strong>叠加时机</strong>：仅在 <strong>磨削中自动修整</strong> 时生效（单独点亮修整键时不补偿）；<strong>每精修一刀</strong> 除正常砂轮半径补偿外，额外将 <code>PROCESS[13]</code> / <code>PROCESS[4]</code> 叠加 <code>DRESSER[70]</code>，累计总值只读显示在 <code>DRESSER[71]</code>；<br></br>• <strong>清零时机</strong>：新砂轮修整时程序会先从磨削位置扣除 <code>DRESSER[71]</code> 再清零，首件手动对刀后亦会自动清零</td>
+<td style="text-align:left">开启 <code>DRESSER[58]=1</code> 后显示在左上区（<code>-0.5 ~ 0.5 mm</code>），用于消除热膨胀造成的批产尺寸单向漂移：<br></br>• <strong>叠加时机与正负号</strong>：仅在 <strong>磨削中自动修整</strong> 时生效（单独修整键不补偿）；每精修一刀额外沿 <strong><code>+X</code> 方向</strong> 叠加 <code>DRESSER[70]</code> 到 <code>PROCESS[13]</code> / <code>PROCESS[4]</code>（<code>+X</code> 外退/少磨），累计值只读显示在 <code>DRESSER[71]</code>；<br></br>• <strong>清零时机</strong>：新砂轮修整时程序会先从磨削位置扣除 <code>DRESSER[71]</code> 再清零，首件手动对刀后亦会自动清零</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>外部齿形扩展栏</strong></td>
 <td style="text-align:left"><code>DRESSER[139]</code> / <code>SHAPE_MODEL[0]</code> / <code>STRING_ADDON[0]</code> / <code>SHAPE_EXTERNAL</code> / <code>PROCESS[123]</code> / <code>PROCESS[124]</code></td>
-<td style="text-align:left">开启 <code>DRESSER[110]=1</code> 后显现：分别设置 <code>齿型调用选择</code>（<code>0</code> 否 / <code>1</code> 左右分开 / <code>2</code> 连续轨迹）、<code>存储位置</code>、<code>外部程序目录</code>、<code>外部齿型程序名</code>、<code>连续曲线齿高</code>（<code>PROCESS[123]</code>）与 <code>抬刀高度</code>（<code>PROCESS[124]</code>，详见 <a href="shape_profiles.html">7.3 节</a>）</td>
+<td style="text-align:left">开启 <code>DRESSER[110]=1</code> 后显现：分别设置 <strong><code>外部程序选择</code></strong>（<code>0</code> 内部集成 / <code>1</code> 外部模式1 / <code>2</code> 外部模式2）、<strong><code>外部程序位置</code></strong>（<code>0</code> 内部SPF / <code>1</code> 后USB / <code>2</code> 前USB / <code>3</code> CF卡）、<code>外部程序目录</code>（<code>STRING_ADDON[0]</code>）、<code>外部程序名</code>、<code>齿高</code>（<code>PROCESS[123]</code>）与 <code>左右宽度</code>（<code>PROCESS[124]</code>，详见 <a href="shape_profiles.html">7.3 节</a>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>蜗杆专用扩展栏</strong></td>
 <td style="text-align:left"><code>WORM_SHAPE</code> / <code>INI[18]</code></td>
-<td style="text-align:left">配置 <code>;ifIsHasWorm</code> 时显现：设置蜗杆廓形子程序名 <code>WORM_SHAPE</code> 与 <code>蜗杆齿高</code>（NC：<code>INI[18]</code> / HMI：<code>INI[19]</code>）</td>
+<td style="text-align:left">配置 <code>;ifIsHasWorm</code> 且 <strong>蜗杆使能 <code>INI[86]=1</code></strong> 时显现：设置蜗杆廓形子程序名 <code>WORM_SHAPE</code> 与 <code>蜗杆齿高</code>（NC：<code>INI[18]</code> / HMI：<code>INI[19]</code>）</td>
 </tr>
 </tbody>
 </table>
@@ -902,7 +907,7 @@
 </li>
 <li><strong><code>平面锥度</code> 参数（NC：<code>DRESSER[141]</code> / HMI：<code>DRESSER[142]</code>，单位：<code>mm</code>，<code>ac4</code> 权限）</strong>：<ul>
 <li>仅当 <code>齿形</code> 选为 <strong><code>平面</code></strong> 时在主画面中上方动态显现（切换回三角/梯形/双圆弧时自动隐藏）；</li>
-<li><strong>正负号与斜角定义</strong>：<strong>正值表示修整后砂轮左大右小</strong>（沿砂轮全宽 <code>DRESSER[22]</code> 产生对应直径/半径锥度差），底层 <code>F_COMMON_SHAPE_10.SPF</code> 自动按 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi mathvariant="normal">atan2</mi><mo>⁡</mo><mo stretchy="false">(</mo><mtext>DRESSER</mtext><mo stretchy="false">[</mo><mn>141</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><mtext>&nbsp;DRESSER</mtext><mo stretchy="false">[</mo><mn>22</mn><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\theta = \operatorname{atan2}(\text{DRESSER}[141],\ \text{DRESSER}[22])</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">atan2</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">DRESSER</span></span><span class="mopen">[</span><span class="mord">141</span><span class="mclose">]</span><span class="mpunct">,</span><span class="mspace">&nbsp;</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord text"><span class="mord">DRESSER</span></span><span class="mopen">[</span><span class="mord">22</span><span class="mclose">])</span></span></span></span> 构造斜率平面轨迹，所有过渡圆角（<code>COMMON_RND</code>）与多线参数自动清零，无需进入独立齿形子页面。</li>
+<li><strong>正负号与斜角定义</strong>：为 <strong>单边半径方向落差</strong>（正值表示修整后砂轮左大右小，负值表示左小右大），底层 <code>F_COMMON_SHAPE_10.SPF</code> 自动按 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi mathvariant="normal">atan2</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>R</mi><mo separator="true">,</mo><mi>W</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\theta = \operatorname{atan2}(\Delta R, W)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">atan2</span></span><span class="mopen">(</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mclose">)</span></span></span></span> 构造全宽斜率平面轨迹（其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">\Delta R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> 为 <code>DRESSER[141]</code>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span></span></span></span> 为 <code>DRESSER[22]</code>），所有过渡圆角（<code>COMMON_RND</code>）与多线参数自动清零，无需进入独立齿形子页面。</li>
 </ul>
 </li>
 <li><strong>关键对刀起点规范（与标准齿形不同！）</strong>：<ul>
@@ -955,7 +960,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"7.1 砂轮修整主参数与新/旧砂轮策略","level":"4.2.1","depth":2,"next":{"title":"7.2 滚轮类型与修整中心校准方法","level":"4.2.2","depth":2,"path":"7_dressing_and_shapes/wheel_setup.md","ref":"7_dressing_and_shapes/wheel_setup.md","articles":[]},"previous":{"title":"第 7 章 砂轮修整、滚轮与齿形模型","level":"4.2","depth":1,"path":"7_dressing_and_shapes/README.md","ref":"7_dressing_and_shapes/README.md","articles":[{"title":"7.1 砂轮修整主参数与新/旧砂轮策略","level":"4.2.1","depth":2,"path":"7_dressing_and_shapes/dressing_main.md","ref":"7_dressing_and_shapes/dressing_main.md","articles":[]},{"title":"7.2 滚轮类型与修整中心校准方法","level":"4.2.2","depth":2,"path":"7_dressing_and_shapes/wheel_setup.md","ref":"7_dressing_and_shapes/wheel_setup.md","articles":[]},{"title":"7.3 齿形参数、通用齿形模型与多线/外部轨迹","level":"4.2.3","depth":2,"path":"7_dressing_and_shapes/shape_profiles.md","ref":"7_dressing_and_shapes/shape_profiles.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"7_dressing_and_shapes/dressing_main.md","mtime":"2026-12-01T01:05:18.155Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"7.1 砂轮修整主参数与新/旧砂轮策略","level":"4.2.1","depth":2,"next":{"title":"7.2 滚轮类型与修整中心校准方法","level":"4.2.2","depth":2,"path":"7_dressing_and_shapes/wheel_setup.md","ref":"7_dressing_and_shapes/wheel_setup.md","articles":[]},"previous":{"title":"第 7 章 砂轮修整、滚轮与齿形模型","level":"4.2","depth":1,"path":"7_dressing_and_shapes/README.md","ref":"7_dressing_and_shapes/README.md","articles":[{"title":"7.1 砂轮修整主参数与新/旧砂轮策略","level":"4.2.1","depth":2,"path":"7_dressing_and_shapes/dressing_main.md","ref":"7_dressing_and_shapes/dressing_main.md","articles":[]},{"title":"7.2 滚轮类型与修整中心校准方法","level":"4.2.2","depth":2,"path":"7_dressing_and_shapes/wheel_setup.md","ref":"7_dressing_and_shapes/wheel_setup.md","articles":[]},{"title":"7.3 齿形参数、通用齿形模型与多线/外部轨迹","level":"4.2.3","depth":2,"path":"7_dressing_and_shapes/shape_profiles.md","ref":"7_dressing_and_shapes/shape_profiles.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"7_dressing_and_shapes/dressing_main.md","mtime":"2026-12-01T04:01:02.676Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

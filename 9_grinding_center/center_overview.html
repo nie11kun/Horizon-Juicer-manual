@@ -770,7 +770,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="91-加工选择看板与多工序联合调度">9.1 加工选择看板与多工序联合调度</h1>
-<p><strong>磨削中心（Grinding Center）</strong> 是 <code>Horizon-Juicer</code> 面向高精度滚珠螺母、液压套筒及复合轴套类零件的旗舰功能集。仅一次装夹即可顺序完成 <strong>外圆磨削 → 右端面/左端面磨削 → 外圆台阶磨削 → 内螺纹（及自动对刀）</strong> 全部工序，消除二次装夹同轴度与垂直度误差。</p>
+<p><strong>磨削中心（Grinding Center）</strong> 是 <code>Horizon-Juicer</code> 面向高精度滚珠螺母、液压套筒及复合轴套类零件的旗舰功能集。仅一次装夹即可按顺序自动完成 <strong>（自动对刀 →）外圆磨削 → 右端面/左端面磨削 → 外圆台阶磨削 → 内螺纹磨削</strong> 全部工序，消除二次装夹同轴度与垂直度误差。</p>
 <h2 id="1-加工选择总看板布局（acentermaincom--mask23）">1. 加工选择总看板布局（<code>a_centermain.com</code> / <code>Mask23</code>）</h2>
 <p>在磨削中心机型下，按下 <strong><code>CUSTOM → 磨削界面</code></strong> 默认直接进入 <strong>加工选择总看板（<code>Mask23</code>）</strong>。画面将三大子系统信息高度浓缩在一张屏幕上：</p>
 <p><img src="../images/sinutrain/hmi_center_main.png" alt="SinuTrain 磨削中心加工选择总看板高清实拍（Mask23）"></img></p>
@@ -781,8 +781,8 @@
 </ul>
 </li>
 <li><strong>中栏：三大磨削单元状态总览（上/中/下三段）</strong><ul>
-<li><strong>上段（内螺纹）</strong>：显示已加工件数、单件/批量模式、<code>中径调整</code>/<code>偏刀调整</code>、<strong><code>头架初始角</code>（<code>TOOL_SET[4]</code>）</strong>、<strong><code>终尺寸 H</code>（<code>INI[123]</code>，开启三线测量显示时）</strong>、当前砂轮状态与直径、粗修次数，以及快捷入口 <strong><code>工艺界面</code></strong>、<strong><code>变螺距使能</code></strong>；</li>
-<li><strong>中段（外圆）</strong>：显示外圆加工模式、累计/设定总量、粗修次数及快捷入口 <strong><code>工艺界面</code></strong>（若开启外圆在线测量 <code>INI[149]=1</code> 还显示 <code>在线测量</code> 使能开关）；</li>
+<li><strong>上段（内螺纹）</strong>：显示已加工件数（<code>INI[73]</code>）、单件/批量模式（<code>INI[26]</code>）、<code>中径补偿</code>（<code>GRIND[4]</code>）/<code>偏刀补偿</code>（<code>TOOL_SET[42]</code>）、<strong><code>加工起始角.C</code>（<code>TOOL_SET[4]</code>）</strong>、<strong><code>累计/设定磨削总量</code>（<code>PROCESS[14]</code> / <code>PROCESS[12]</code>）</strong>、<strong><code>终尺寸 H</code>（<code>INI[123]</code>，开启三线测量显示时）</strong>、当前砂轮状态与直径、粗修次数，以及快捷入口 <strong><code>工艺界面</code></strong>、<strong><code>变螺距使能</code></strong>；</li>
+<li><strong>中段（外圆）</strong>：显示外圆加工模式（<code>INI[103]</code>）、累计/设定总量、粗修次数及快捷入口 <strong><code>工艺界面</code></strong>（若开启外圆在线测量 <code>INI[149]=1</code> 还显示 <code>在线测量</code> 使能开关 <code>TECHNOLOGY[295]</code>）；</li>
 <li><strong>下段（端面）</strong>：同屏显示左端面与右端面各自的累计/设定磨削总量、粗修次数及 <strong><code>工艺界面</code></strong>（以上三段 <strong><code>工艺界面</code></strong> 按钮在 <code>ac7</code> 权限下即可一键跳转对应工艺表）；</li>
 </ul>
 </li>
@@ -811,12 +811,16 @@
 <ol>
 <li><strong>安全门与侧门检校</strong>：若配置自动门则关闭（非手动对刀态）；若开启 <code>侧门检测</code>（<code>TOOL_SET[18]=1</code>）则强制等待 <code>$A_DBB[80]==1</code> 方才继续；</li>
 <li><strong>测量机构缩回与初始防碰停泊</strong>：确保在线测量退回且所有对刀探头/接近开关缩回，执行 <code>P_GRIND_CENTER_POS</code> 将各轴移动到安全初始停泊位；</li>
-<li><strong>自动对刀优先级抢占</strong>：若操作面板 <strong>手动/自动对刀键</strong> 点亮，先执行对刀流程；若为自动对刀测量结束，自动顺接下方的勾选工序（视配置而定）；</li>
-<li><strong>外磨工艺联合链（外圆 → 端面 → 外圆台阶）</strong>：<ul>
+<li><strong>对刀优先级抢占（<code>先对刀，再连续磨削</code>）</strong>：若操作面板点亮 <strong>手动/自动对刀键</strong>，最先执行对刀流程：<ul>
+<li><strong>手动对刀</strong> 结束后直接退出程序，<strong>不直接启动磨削</strong>；</li>
+<li><strong>自动对刀</strong>（<code>$A_DBB[5]==1</code>）测量合格后<strong>无条件直接继续执行下方勾选的绿色工序</strong>（不暂停等待人工二次确认）；</li>
+</ul>
+</li>
+<li><strong>外磨工艺联合链（外圆 → 右端面 → 左端面 → 外圆台阶）</strong>：<ul>
 <li>先运行 <code>H_GRINDING.SPF</code>（若勾选 <strong><code>外圆</code></strong>，如设置 <code>TECHNOLOGY[37]=1</code> 还可直接顺带靠磨左端清根）；</li>
-<li>接着运行 <code>L_GRINDING.SPF</code>（若勾选 <strong><code>左端面</code></strong> 或 <strong><code>右端面</code></strong>）；</li>
+<li>接着运行 <code>L_GRINDING.SPF</code>（若勾选 <strong><code>右端面</code></strong> 或 <strong><code>左端面</code></strong>，按<strong>先右端面、后左端面</strong>顺序执行）；</li>
 <li>再运行 <code>Q_GRINDING.SPF</code>（若勾选 <strong><code>外圆台阶</code></strong> 且内部开启了 <code>台阶一</code> 或 <code>台阶二</code>，非修整态）；</li>
-<li>以上外磨段结束时若 <code>INI[156]=1</code> 会自动慢速减速停止头架，并根据 <code>INI[92]</code> 设定决定外圆砂轮立刻停止或低速维持转动；</li>
+<li>以上外磨段结束时依据运行时状态标记 <code>INI[156]</code> 自动控制头架停止，并根据 <code>INI[92]</code> 设定决定外圆砂轮运行模式：<strong><code>0</code> 立刻停止 / <code>1</code> 低速旋转至本次程序结束 / <code>2</code> 低速持续不停</strong>；</li>
 </ul>
 </li>
 <li><strong>内螺纹工序段</strong>：最后执行 <strong><code>B_SCREW.SPF</code></strong> 完成内螺纹高精度磨削，并在结束后按 <code>PROCESS[118]</code> 决定若仅勾选了内螺纹是否跳过返回外磨 Z 安全位以压缩循环时间。</li>
@@ -867,7 +871,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"next":{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"path":"9_grinding_center/cylindrical_and_step.md","ref":"9_grinding_center/cylindrical_and_step.md","articles":[]},"previous":{"title":"第 9 章 磨削中心复合功能","level":"4.4","depth":1,"path":"9_grinding_center/README.md","ref":"9_grinding_center/README.md","articles":[{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"path":"9_grinding_center/center_overview.md","ref":"9_grinding_center/center_overview.md","articles":[]},{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"path":"9_grinding_center/cylindrical_and_step.md","ref":"9_grinding_center/cylindrical_and_step.md","articles":[]},{"title":"9.3 左右端面磨削、修整及交叉补偿","level":"4.4.3","depth":2,"path":"9_grinding_center/endface_grinding.md","ref":"9_grinding_center/endface_grinding.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"9_grinding_center/center_overview.md","mtime":"2026-12-01T01:05:18.155Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T01:05:22.588Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"next":{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"path":"9_grinding_center/cylindrical_and_step.md","ref":"9_grinding_center/cylindrical_and_step.md","articles":[]},"previous":{"title":"第 9 章 磨削中心复合功能","level":"4.4","depth":1,"path":"9_grinding_center/README.md","ref":"9_grinding_center/README.md","articles":[{"title":"9.1 加工选择看板与多工序联合调度","level":"4.4.1","depth":2,"path":"9_grinding_center/center_overview.md","ref":"9_grinding_center/center_overview.md","articles":[]},{"title":"9.2 外圆与外圆台阶磨削及修整","level":"4.4.2","depth":2,"path":"9_grinding_center/cylindrical_and_step.md","ref":"9_grinding_center/cylindrical_and_step.md","articles":[]},{"title":"9.3 左右端面磨削、修整及交叉补偿","level":"4.4.3","depth":2,"path":"9_grinding_center/endface_grinding.md","ref":"9_grinding_center/endface_grinding.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"9_grinding_center/center_overview.md","mtime":"2026-12-01T04:01:02.677Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T04:01:10.783Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
