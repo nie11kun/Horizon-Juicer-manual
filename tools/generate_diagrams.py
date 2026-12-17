@@ -678,7 +678,7 @@ def draw_tooth_profiles():
     dr.text((1628, 1084), "• 入口画面：a_dress.com Mask3「外部程序选择 = 2 外部模式2」，原点位于最左端", font=f_reg(22), fill=C_DARK)
     dr.text((1628, 1134), "• 刀补绑定：TOOL_INDEX=1, TOOL_EDGE_INDEX=1, TOOL_NAME=\"1\" ($TC_DP6[1,1]=DRESSER[32])", font=f_mono(20), fill=C_SLATE)
     dr.text((1628, 1184), "• 关键设定：通道须设 SD42480=0 防 EXTCALL+刀补报警（G41/G42 放子程序内）", font=f_reg(22), fill=C_DARK)
-    dr.text((1628, 1234), "• 齿廓尺寸：齿高 PROCESS[123]、左/右宽度 PROCESS[124]（与平面修 D_COMMON_SHAPE 区分）", font=f_reg(21), fill=C_SLATE)
+    dr.text((1628, 1234), "• 齿廓与安全参数：齿高 PROCESS[123]、抬刀高度 PROCESS[124]（0~50 mm，与平面修区分）", font=f_reg(21), fill=C_SLATE)
     dr.text((1628, 1294), "• 注意：仅单滚轮 DRESSER[3]=0 支持多线修整；参数切换后首轮务必空行程验证！", font=f_bold(22), fill=C_RED)
 
     save_downsampled(im, "diag_tooth_profiles.png")
@@ -699,7 +699,7 @@ def draw_probe_and_slot():
         (92, 570, "Mode 1 (Mask25): 测量右端小台阶（需 TECHNOLOGY[128]=1）", C_TEAL,
          "测头右端 Z 碰面 -> 退 0.5R 绕出 -> C 轴旋转探测右端小台阶侧壁锁定基准"),
         (92, 854, "Mode 2 (Mask26): 测量右端定位孔（需 TECHNOLOGY[128]=1）", C_PURPLE,
-         "探测工件右端面定位销孔确定起始角 C；借用 Mask24 的 3 项孔参数，测后 X 退回 INI[10]"),
+         "探测工件右端面定位销孔确定起始角 C；复用孔缺口深/反向孔角/距右端参数，测后回退 INI[10]"),
         (92, 1138, "Mode 3 (Mask27): 测量外圆直线及右端面内壁（需 TECHNOLOGY[128]=1）", C_AMBER,
          "C 轴 ±300° 摆扫外圆直线找平 + 探测右端面内壁，支持跳过外圆仅测内端反面"),
     ]
@@ -729,7 +729,7 @@ def draw_probe_and_slot():
             arrow(dr, bx + 210, by + 166, bx + 242, by + 166, C_RED, width=4)
             arrow(dr, bx + 270, by + 196, bx + 270, by + 132, C_BLUE, width=3)
             dr.text((bx + 280, by + 150), "X->INI[10]", font=f_bold(16), fill=C_BLUE)
-            dr.text((bx + 448, by + 122), "孔深/偏心距/孔宽借用 TOOL_SET[39]/TOOL_SET[7]/TOOL_SET[35]\n测后 X 安全退回工件中心 INI[10]", font=f_reg(18), fill=C_SLATE)
+            dr.text((bx + 448, by + 122), "复用孔缺口深 PROCESS[54]、反向孔角 INI[49]、距右端 INI[35]\nC 轴 ±40° 测孔壁，测后 X 安全退回工件中心 INI[10]", font=f_reg(18), fill=C_SLATE)
         else:
             # Flat straight on OD (C ±300° sweep) + inner endface wall Z/X
             dr.line([(bx + 90, by + 206), (bx + 130, by + 150), (285 + bx - 92, by + 150), (285 + bx - 92, by + 206)], fill=C_AMBER, width=5)

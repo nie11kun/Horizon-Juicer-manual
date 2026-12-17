@@ -21,7 +21,7 @@
 | **左/右齿根圆弧半径** | `SHAPE_MODEL[1]` / `SHAPE_MODEL[2]` | 砂轮两侧齿根圆弧半径 |
 | **齿高 / 锥度 / 延长线角度** | `SHAPE_MODEL[103]` / `SHAPE_MODEL[5]` / `SHAPE_MODEL[104]` | 总齿高、**锥度为单边斜率比值**及侧面外延角度 |
 
-- **扩展三角（带丝底凹槽，`Mask10`，`DRESSER[111] = 1` 且 `SHAPE_MODEL[6] = 1` 时）**：专用于带排屑凹槽或特殊顶角的三角螺纹，拆分为上下两段斜面独立定义（系统在齿底基础上**自动抬高凹槽所需齿高**）：
+- **扩展三角（带丝底凹槽，`Mask10`，`DRESSER[111] = 1` 且 `SHAPE_MODEL[6] = 1` 时）**：专用于带排屑凹槽或特殊顶角的三角螺纹，拆分为上下两段斜面独立定义（`F_COMMON_SHAPE_9.SPF` 会做下限校验：若 `总-齿高` `SHAPE_MODEL[103]` 小于 `上-齿高 + R` `SHAPE_MODEL[107] + DRESSER[32]`，则自动向上钳位至该最小总高，已足够时不再额外累加）：
   - **上段斜面**：**`上-左斜面角度`**（`SHAPE_MODEL[105]`）、**`上-右斜面角度`**（`SHAPE_MODEL[106]`）、**`上-齿高`**（`SHAPE_MODEL[107]`）；
   - **下段斜面**：**`下-左斜面角度`**（`SHAPE_MODEL[101]`）、**`下-右斜面角度`**（`SHAPE_MODEL[102]`）、**`总-齿高`**（`SHAPE_MODEL[103]`）。
 
@@ -57,7 +57,7 @@
 | **左/右水平偏心** | `SHAPE_MODEL[114]` / `SHAPE_MODEL[115]` | `SHAPE_MODEL[118]` / `SHAPE_MODEL[119]` | `SHAPE_MODEL[82]` / `SHAPE_MODEL[83]` | 圆弧中心相对于齿中心线的水平偏心距 $e$ |
 | **自动计算功能** | `DRESSER[39]`（`0` 否 / `1` 是） | `标准切换`（`DARC_CACL_REF`，NC `DRESSER[112]` / HMI `DRESSER[113]`，范围 `0.9~1.2`，默认 **`1.110`**；紧贴合滚珠滚道常用 **`1.07`**） | 输入 **`钢球直径`**（`SHAPE_MODEL[22]`）与 **`接触角`**（`SHAPE_MODEL[23]`） | 开启后自动按下面公式推算初始圆弧半径与水平偏心！ |
 
-- **附加角度参数**：**`圆弧角度`**（NC：`SHAPE_MODEL[88]` / HMI：`SHAPE_MODEL[89]`，范围 **`20° ~ 90°`**，决定圆弧段跨度，默认 `45°`）与 **`延长斜线角度`**（NC：`SHAPE_MODEL[111]` / HMI：`SHAPE_MODEL[112]`，范围 **`0° ~ 90°`**，决定侧面脱出斜率）。
+- **附加角度参数**：**`圆弧角度`**（NC：`SHAPE_MODEL[88]` / HMI：`SHAPE_MODEL[89]`，范围 **`20° ~ 90°`**，决定圆弧段跨度，若设为 `0` 时界面脚本自动将其设为 **`80°`**）与 **`延长斜线角度`**（NC：`SHAPE_MODEL[111]` / HMI：`SHAPE_MODEL[112]`，范围 **`0° ~ 90°`**，决定侧面脱出斜率）。
 
 **双圆弧自动计算官方公式**（源自 `Horizon-Juicer` 内部算法与用户帮助规范）：
 
@@ -91,7 +91,7 @@ $$e = \left( R - \frac{D_b}{2} \right) \cdot \sin\left( \frac{\alpha}{180} \cdot
 2. **外部自定义齿形轨迹（`DRESSER[139]` & `D_EXTERNE_SHAPE.SPF` / `D_LINE_TOOL_SHAPE.SPF`）**：
    - 当标准齿形无法满足异形螺杆时，在 **修整配置** 打开 **`外部齿形参数显示`（NC：`DRESSER[110]=1` / HMI：`DRESSER[111]`）**，即可在 **`a_dress.com` `Mask3`** 的 **`外部程序选择`** 切换外挂曲线：
      - **`D_EXTERNE_SHAPE.SPF`（`1 = 外部模式1`）**：左右分开修整，按 `DRESSER[56]` 设定的插补平面（`G17` / `G18` / `G19`）分别以 `DRESSER[44]=0`（右半边）与 `1`（左半边）分段切入，可选 `DRESSER[106]` 关闭外围延长部分；
-     - **`D_LINE_TOOL_SHAPE.SPF`（`2 = 外部模式2`）**：带刀具半径补偿的连续轨迹曲线（**程序原点位于轮廓最左端**），自动绑定刀具 `TOOL_INDEX=1` / `TOOL_EDGE_INDEX=1` / `TOOL_NAME="1"`（`$TC_DP6[1,1]=DRESSER[32]`、`T="1" D=1 M206`）与齿高 `PROCESS[123]`、左右宽度 `PROCESS[124]` 走通连续廓形；需注意通道设定 **`SD42480=0`**（建议将 `G41/G42` 置于子程序内以避免 `EXTCALL` 开启刀补报警）；
+     - **`D_LINE_TOOL_SHAPE.SPF`（`2 = 外部模式2`）**：带刀具半径补偿的连续轨迹曲线（**程序原点位于轮廓最左端**），自动绑定刀具 `TOOL_INDEX=1` / `TOOL_EDGE_INDEX=1` / `TOOL_NAME="1"`（`$TC_DP6[1,1]=DRESSER[32]`、`T="1" D=1 M206`）与 **`齿高`**（`PROCESS[123]`）、**`抬刀`**（`PROCESS[124]`，外部连续曲线轨迹抬刀高度 `0～50 mm`）走通连续廓形；需注意通道设定 **`SD42480=0`**（建议将 `G41/G42` 置于子程序内以避免 `EXTCALL` 开启刀补报警）；
      - 支持 `SHAPE_MODEL[0]`（HMI：`SHAPE_MODEL[1]`）指定存放位置：**`0 内部SPF`、`1 后USB（//DEV_3）`、`2 前USB`、`3 CF卡`**。
 3. **通用 10 线段积木模型原理（`Research/.../CommonShapeUserGuide`）**：
    - 底层 `D_COMMON_SHAPE.SPF` 将任意对称/非对称槽型以垂直中心线为准拆成 **左 5 段 + 右 5 段（共 10 段）**；每段由 **长度（`COMMON_LENGTH[i]`）、与垂直向下方向的夹角（`COMMON_ANG[i]`）、过渡圆角（`COMMON_RND[i]`）** 三个元素拼装，通过 `E_COMMON_DARC_ANG`、`E_COMMON_LINE_TO_ARC` 等积木子程序自动交点求取与滚轮半径补偿，极大简化非标牙型的定制开发；

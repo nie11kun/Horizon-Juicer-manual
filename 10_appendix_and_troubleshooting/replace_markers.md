@@ -15,7 +15,7 @@
 
 ## 2. 全量 66 项 `;ifIs...` 条件编译标记索引表
 
-> **驱动标记极性特别提醒**：在 `creatorwindow.ui` 中，`grindWheelType`、`exGrindWheelType`、`dressWheelType` 的下拉第 `0` 项为 **伺服**、第 `1` 项为 **变频器**。`generatepro.cpp` 在裁剪 `a_setting.com` 时：`0=伺服` 保留 `;ifIsNotSiFuIn...`（向 `INI[36]`/`INI[37]`/`INI[91]` 写入 `1`）；`1=变频器` 保留 `;ifIsSiFuIn...`（写入 `0`）。切勿仅凭英文名称字面误判。
+> **驱动标记裁剪极性提醒**：在 `creatorwindow.ui` 中，`grindWheelType`、`exGrindWheelType`、`dressWheelType` 的下拉第 `0` 项为 **伺服**、第 `1` 项为 **变频器**。`generatepro.cpp` 在裁剪 `a_setting.com` 时：`0=伺服` 删除 `;ifIsNotSiFuIn...`、**保留 `;ifIsSiFuIn...`**（`UP6` 向 `INI[36]` / `INI[37]` / `INI[91]` 写入 **`1` 伺服**）；`1=变频器` 删除 `;ifIsSiFuIn...`、**保留 `;ifIsNotSiFuIn...`**（写入 **`0` 模拟量/变频器**）。
 
 ### 2.1 语言与平台（4 项）
 
@@ -54,7 +54,7 @@
 | 条件编译标记（`ReplaceMarker.md`） | 源码中文含义 | 保留条件（`generatepro.cpp`） | 作用目录 / 备注 |
 | :--- | :--- | :--- | :--- |
 | `ifIsHasU` | 磨削中心有U轴 | `machineType == 1` 且 `ifCenter == 0` 且 `ifHasU == 0`（有 U 轴） | `CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
-| `ifIsNotHasU` | 磨削中心无U轴 | `machineType == 1` 且 `ifCenter == 0` 且 `ifHasU == 1`；或 `machineType == 0`（注意 `ifCenter==1` 时源码亦会删除 `ifIsNotHasU` 中的 `proj/lng/hlp`） | `CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
+| `ifIsNotHasU` | 磨削中心无U轴 | `machineType == 1` 且 `ifCenter == 0` 且 `ifHasU == 1`（`ifCenter == 1` 纯内螺纹会在 `CMA`/`HMI/proj`/`HMI/lng` 中删除；外螺纹不拷贝 `GRIND_CENTER`） | `CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
 | `ifIsNotHasUBack` | 磨削中心无U轴-外圆砂轮在后 | 内螺纹磨削中心、`ifHasU == 1`（无 U 轴）且 `ifNotHasUExternalPos == 0`（外磨后置） | `CMA`、`HMI/proj`、`HMI/hlp` |
 | `ifIsNotHasUFront` | 磨削中心无U轴-外圆砂轮在前 | 内螺纹磨削中心、`ifHasU == 1`（无 U 轴）且 `ifNotHasUExternalPos == 1`（外磨前置） | `CMA`、`HMI/proj`、`HMI/hlp` |
 
@@ -69,18 +69,18 @@
 | `ifIsKaiGuanCeLiang` | 开关测量 | `ifOperation == 0` 且 `measureMethord == 0`（仅开关测量） | `CMA`、`HMI/proj`、`HMI/hlp` |
 | `ifIsCeTouCeLiang` | 测头测量 | `ifOperation == 0` 且 `measureMethord == 1`（仅测头测量） | `CMA`、`HMI/proj`、`HMI/hlp` |
 | `ifIsKaiGuanAndCeTouCeLiang` | 开关和测头 | `ifOperation == 0` 且 `measureMethord == 2`（开关和测头同时配置） | `CMA`、`HMI/proj`、`HMI/hlp` |
-| `ifIsProbeFront` | 内螺纹测头前置 | `machineType == 1` 且 `ifOperation == 0` 且 `probePos == 0`（内螺纹自动对刀向前测量） | `a_setting.com` 专属初始赋值预设 |
-| `ifIsNotProbeFront` | 内螺纹测头后置 | `machineType == 1` 且 `ifOperation == 0` 且 `probePos == 1`（内螺纹自动对刀向后测量） | `a_setting.com` 专属初始赋值预设 |
+| `ifIsProbeFront` | 内螺纹测头前置 | `machineType == 1` 且 `ifOperation == 0` 且 `probePos == 1`（向后测量/测头位于工件前侧，向 `TOOL_SET[43]` 写入 `-1`） | `a_setting.com` 专属初始赋值预设 |
+| `ifIsNotProbeFront` | 内螺纹测头后置 | `machineType == 1` 且 `ifOperation == 0` 且 `probePos == 0`（向前测量/测头位于工件后侧，向 `TOOL_SET[43]` 写入 `1`） | `a_setting.com` 专属初始赋值预设 |
 
 ### 2.6 修整器构型组合（22 项）
 
 | 条件编译标记（`ReplaceMarker.md`） | 源码中文含义 | 保留条件（`generatepro.cpp`） | 作用目录 / 备注 |
 | :--- | :--- | :--- | :--- |
 | `ifIsXW` | 是XW修整器 | `wareType == 5`（XW 修整器） | `MPF`、`CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
-| `ifIsNotXW` | 不是XW修整器 | `wareType != 5`（非 XW 修整器） | `MPF`、`CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
+| `ifIsNotXW` | 不是XW修整器 | `wareType` 不等于 `5` 且不等于 `6`（`case 5 (XW)` 与 `case 6 (UW)` 均会删除此标记） | `MPF`、`CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
 | `ifIsUW` | 是UW修整器 | `wareType == 6`（UW 修整器，仅内螺纹） | `MPF`、`CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
 | `ifIsNotUW` | 不是UW修整器 | `wareType != 6`（非 UW 修整器） | `MPF`、`CMA`、`HMI/proj`、`HMI/lng`、`HMI/hlp` |
-| `ifIsDressWare1` | VW/V | `wareType in {0, 2, 5, 6}`（VW、XZ、XW、UW 两轴插补系） | `HMI/proj`、`HMI/hlp` |
+| `ifIsDressWare1` | VW/UW | `wareType in {0, 6}`（VW、UW；`case 2 (XZ)` 与 `case 5 (XW)` 会删除此标记） | `HMI/proj`、`HMI/hlp` |
 | `ifIsDressWare2` | V | `wareType == 1`（V 单轴成型） | `HMI/proj`、`HMI/hlp` |
 | `ifIsDressWare3` | X_Z/X | `wareType == 2` 或 `wareType == 5`（XZ / XW） | `HMI/proj`、`HMI/hlp` |
 | `ifIsDressWare4` | X_内后 | `wareType == 3`（X_Back 内后置成型） | `HMI/proj`、`HMI/hlp` |
@@ -89,15 +89,15 @@
 | `ifIsFrontDress` | x向前修整 | `wareType != 3`（非 X_Back 后置修整的常规前向修整） | `CMA`、`HMI/proj`、`HMI/hlp` |
 | `ifIsBackDress` | x向后修整 | `wareType == 3`（X_Back 后置修整） | `CMA`、`HMI/proj`、`HMI/hlp` |
 | `ifIsVW` | vw修整器 | `wareType in {0, 2, 3, 4, 5, 6}`（即非纯 `V` 成型）；当 `wareType == 1` 时删除 | `CMA`、`HMI/proj`、`HMI/hlp` |
-| `ifIsVWSR` | vw单方滚轮 | `wareType == 0` 且 `wheelType == 0`（VW 单/方滚轮） | `HMI/proj`、`HMI/hlp` |
-| `ifIsVWSide` | vw双滚轮 | `wareType == 0` 且 `wheelType == 1`（VW 双滚轮） | `HMI/proj`、`HMI/hlp` |
-| `ifIsV` | v修整器 | `wareType == 1`（V 单轴修整器） | `HMI/proj`、`HMI/hlp` |
+| `ifIsVWSR` | vw单方滚轮 | `wareType in {0, 6}` 且 `wheelType == 0`（VW / UW 单/方滚轮） | `HMI/proj`、`HMI/hlp` |
+| `ifIsVWSide` | vw双滚轮 | `wareType in {0, 6}` 且 `wheelType == 1`（VW / UW 双滚轮） | `HMI/proj`、`HMI/hlp` |
+| `ifIsV` | v修整器 | `wareType in {0, 1, 6}`（`case 2/3/4/5` 删除，主要服务于 `1=V` 单轴修整器） | `HMI/proj`、`HMI/hlp` |
 | `ifIsXWai` | x外螺纹修整 | `machineType == 0` 且 `wareType in {2, 5}`（外螺纹 X 轴向修整） | `HMI/proj`、`HMI/hlp` |
-| `ifIsXNeiFront` | x内螺纹向前 | `machineType == 1` 且 `wareType in {2, 5, 6}`（内螺纹前向修整） | `HMI/proj`、`HMI/hlp` |
+| `ifIsXNeiFront` | x内螺纹向前 | `machineType == 1` 且 `wareType in {2, 5}`（内螺纹前向修整；`case 6 (UW)` 会删除此标记） | `HMI/proj`、`HMI/hlp` |
 | `ifIsXNeiBack` | x内螺纹向后 | `wareType == 3`（内螺纹 X_Back 向后修整） | `HMI/proj`、`HMI/hlp` |
 | `ifIsVH` | 液压修整器 | `wareType == 4`（液压修整器） | `HMI/proj`、`HMI/hlp` |
-| `ifIsXZSR` | xz单方滚轮 | `wareType in {2, 5, 6}` 且 `wheelType == 0`（XZ/XW/UW 单/方滚轮） | `HMI/proj`、`HMI/hlp` |
-| `ifIsXZSide` | xz双滚轮 | `wareType in {2, 5, 6}` 且 `wheelType == 1`（XZ/XW/UW 双滚轮） | `HMI/proj`、`HMI/hlp` |
+| `ifIsXZSR` | xz单方滚轮 | `wareType in {2, 5}` 且 `wheelType == 0`（XZ / XW 单/方滚轮；`case 6 (UW)` 会删除此标记） | `HMI/proj`、`HMI/hlp` |
+| `ifIsXZSide` | xz双滚轮 | `wareType in {2, 5}` 且 `wheelType == 1`（XZ / XW 双滚轮；`case 6 (UW)` 会删除此标记） | `HMI/proj`、`HMI/hlp` |
 
 ### 2.7 滚轮与齿形细分（6 项）
 
@@ -108,7 +108,7 @@
 | `ifIsAllShape` | 全套齿形 | `wareType in {0, 2, 5, 6}` 且 `shapeType == 0`（全套齿形） | `HMI/proj`、`HMI/hlp` |
 | `ifIsArc` | 有双圆弧 | `wareType in {0, 2, 5, 6}` 且 `shapeType in {0, 1}`（含双圆弧） | `HMI/proj`、`HMI/hlp` |
 | `ifIsOnlyArc` | 只有双圆弧 | `wareType in {0, 2, 5, 6}` 且 `shapeType == 1`（仅双圆弧） | `HMI/proj`、`HMI/hlp` |
-| `ifIsHasOtherCommonShape` | 有其他通用齿形 | `wareType in {0, 2, 5, 6}` 且 `shapeType == 0`（含通用扩展齿形） | `HMI/proj`、`HMI/hlp` |
+| `ifIsHasOtherCommonShape` | 有其他通用齿形 | 预留历史标记：在当前 `generatepro.cpp` 中，`shapeType` 各分支及 `wareType in {1, 3}` 均在 `HMI/proj` 中统一删除此标记 | `HMI/proj` |
 
 ### 2.8 A 轴与电主轴驱动（8 项）
 
@@ -116,12 +116,12 @@
 | :--- | :--- | :--- | :--- |
 | `ifIsHasA` | 有A轴 | `ifHasA == 0`（有机床 A 轴） | `a_setting.com`（可见开关与预设） |
 | `ifIsNotHasA` | 没有A轴 | `ifHasA == 1`（无机床 A 轴） | `a_setting.com`（隐藏清零预设） |
-| `ifIsSiFuInGrindWheel` | 砂轮电机是伺服 | `grindWheelType == 1`（**注意**：源码内 `0=伺服 / 1=变频`，此处实控写入 `INI[36]=0` 模拟量/变频分支） | `a_setting.com` `SUB(UP6)` |
-| `ifIsNotSiFuInGrindWheel` | 砂轮电机是变频 | `grindWheelType == 0`（写入 `INI[36]=1` 西门子伺服分支） | `a_setting.com` `SUB(UP6)` |
-| `ifIsSiFuInExGrindWheel` | 外磨电机是伺服 | `machineType == 1 && ifCenter == 0 && exGrindWheelType == 1`（写入 `INI[91]=0` 模拟量/变频分支） | `a_setting.com` `SUB(UP6)` |
-| `ifIsNotSiFuInExGrindWheel` | 外磨电机是变频 | `machineType == 1 && ifCenter == 0 && exGrindWheelType == 0`（写入 `INI[91]=1` 西门子伺服分支） | `a_setting.com` `SUB(UP6)` |
-| `ifIsSiFuInDressWheel` | 修整电机是伺服 | `dressWheelType == 1`（写入 `INI[37]=0` 模拟量/变频分支） | `a_setting.com` `SUB(UP6)` |
-| `ifIsNotSiFuInDressWheel` | 修整电机是变频 | `dressWheelType == 0`（写入 `INI[37]=1` 西门子伺服分支） | `a_setting.com` `SUB(UP6)` |
+| `ifIsSiFuInGrindWheel` | 砂轮电机是伺服 | `grindWheelType == 0`（伺服，向 `INI[36]` 写入 `1`） | `a_setting.com` `SUB(UP6)` |
+| `ifIsNotSiFuInGrindWheel` | 砂轮电机是变频 | `grindWheelType == 1`（变频器，向 `INI[36]` 写入 `0`） | `a_setting.com` `SUB(UP6)` |
+| `ifIsSiFuInExGrindWheel` | 外磨电机是伺服 | `machineType == 1 && ifCenter == 0 && exGrindWheelType == 0`（伺服，向 `INI[91]` 写入 `1`） | `a_setting.com` `SUB(UP6)` |
+| `ifIsNotSiFuInExGrindWheel` | 外磨电机是变频 | `machineType == 1 && ifCenter == 0 && exGrindWheelType == 1`（变频器，向 `INI[91]` 写入 `0`） | `a_setting.com` `SUB(UP6)` |
+| `ifIsSiFuInDressWheel` | 修整电机是伺服 | `dressWheelType == 0`（伺服，向 `INI[37]` 写入 `1`） | `a_setting.com` `SUB(UP6)` |
+| `ifIsNotSiFuInDressWheel` | 修整电机是变频 | `dressWheelType == 1`（变频器，向 `INI[37]` 写入 `0`） | `a_setting.com` `SUB(UP6)` |
 
 ## 3. 项目元数据占位符与自动文本替换规则（12 项）
 
@@ -136,7 +136,7 @@
 | `specificationInfo` | 替换字符串 | 配置规格编码数字串（由 `machineType`..`ifHasNoneTradeMark` 依次拼接） | `INFO_INIT.MPF` |
 | `passwordSource` | 替换字符串 | 6 位随机模板占位符（由 `a_setting.com` 动态口令机制接管） | `a_setting.com`（旧版占位兼容） |
 | `chs.png` | 替换为 `eng.png` | 当 `lng == 1` 多语言模式时自动替换图标文件名引用 | `HMI/proj/*.com`、`HMI/cfg/*.ini` |
-| `["\\图标.png",` / `],ac` | 兼容剥离 | 当 `hmiMode == 1`（兼容模式）时剥离图标引用与 `,ac` 修饰符 | `HMI/proj/*.com` |
+| `["\*.png",` / `],ac` | 兼容剥离与权限保留 | 当 `hmiMode == 1`（兼容模式）时删除 `["*.png",` 图标引用与 `,pa0`，并将 `],ac` 替换为 `,ac`（**完整保留 `,ac` 访问权限等级**） | `HMI/proj/*.com` |
 | `;...` 行末/单行注释 | 正则删除为 `;` | 当 `ifRemoveComments == 0` 时保留 `;*` 与 `;"`、删除普通注释 | `.com` / `.spf` / `.mpf` |
 | 文件名 `INFO_INIT.MPF` | 重命名主程序 | 重命名为 `<规范化 machineName>.MPF`（`×`/`*` → `x`、`/` → `_`） | `NC-Data/MPF/` |
 

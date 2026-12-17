@@ -32,8 +32,8 @@
 
 ## 3. 自定义工序（`USER_DIY.MPF`）、C 轴手摇（`B_C_MOV.SPF`）与机械手联动
 
-- **自定义单道/专用程序入口（`USER_DIY.MPF`）**：`USER_DIY.MPF` 是供用户在 `AUTO` 模式下直接运行的**独立主程序**（内部配合 `DIY[0]`～`DIY[5]` 定制参数并置位 `PROCESS[0]=1` 调用 `A_GRINDING`），方便在不改动标准四道工艺逻辑下扩展特殊零件节拍。
-- **C 轴点动/自动旋转测试（`B_C_MOV.SPF`）**：配合 MCP C 轴功能键（<code>&#36;A_DBB[6]==1</code>）与 `MD35000 $MA_SPIND_ASSIGN_TO_MACHAX[C]` 实现找正、校表时的连续或定量转动。
+- **自定义单道/专用程序入口（`USER_DIY.MPF`）**：`Source_Library/MPF/USER_DIY.MPF` 不随 `HorizonJuicerCreator` 默认配置包自动拷贝（生成器仅拷贝重命名后的 `INFO_INIT.MPF`），且文件本身**不会自动置位 `PROCESS[0]=1`**。如需脱离标准四道工艺表格执行 `DIY[0]`～`DIY[5]` 定制工序，需手动部署 `USER_DIY.MPF` 并在其中（或 NC GUD 中）显式置位 `PROCESS[0]=1` 后再调用 `A_GRINDING`（否则 `B_SCREW.SPF` 会将 `DIY[1]` 清零并按标准界面工艺表执行）。
+- **C 轴连续旋转程序（`B_C_MOV.SPF`）**：配合 MCP C 轴功能键（<code>&#36;A_DBB[6]==1</code>）与 `MD35000 $MA_SPIND_ASSIGN_TO_MACHAX[C]` 实现联动测试。**安全注意**：执行该程序时会同步调用 `F_GRINDWHEEL_RUN(INI[81])` 启动磨削砂轮并令 C 轴在 `G4 F999999` 无限延时中连续转动直至按下 `RESET`（无定量分度模式，严禁用于装卸夹具或人工盘车找正）。
 - **自动上下料机械手联动（`A_JXS_MAIN.SPF` / `B_JXS_ZJ.SPF` / `B_JXS_TEST.SPF`）**：当设备选配机械手（`;ifIsHasLoadingArm`）并在机床配置开启 **`机械手按钮开启`**（NC：`TOOL_SET[16]=1` / HMI：`TOOL_SET[17]`）后：
   - 通过加工画面 **`VS1 用机械手`**（NC：`INI[85]` / HMI：`INI[86]`，`0` 否 / `1` 是）控制是否进入自动上下料流程；
   - 通过 **`VS2 模拟测试`**（NC：`GRIND[8]` / HMI：`GRIND[9]`，`0` 否 / `1` 是）启用单步/模拟联锁测试程序 `B_JXS_TEST.SPF`；

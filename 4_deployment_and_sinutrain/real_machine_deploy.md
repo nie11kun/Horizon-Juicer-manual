@@ -51,7 +51,7 @@
 
 ### 底层原因（`a_setting.com` `SUB(UP6)`）
 新建立的 `MGUD` 变量默认全为 `0`；`HorizonJuicerCreator` 已将选配结果编译写入 `SUB(UP6)`，重置时自动初始化以下关键基线：
-- **砂轮与修整轮驱动类型**：内/外磨砂轮（`INI[36]`）、修整轮（`INI[37]`）、磨削中心外圆砂轮（`INI[91]`），决定 `F_GRINDWHEEL_RUN.SPF` 发送伺服指令 `M1=3 S1=` 还是变频模拟量 `R299+M13`；
+- **砂轮与修整轮驱动类型**：内/外磨主砂轮（`INI[36]`，由 `F_GRINDWHEEL_RUN.SPF` 读取：`1` 伺服 `M1=3 S1=` / `0` 变频 `R299+M13`）、修整轮（`INI[37]`，由 `F_DRESSWHEEL_RUN.SPF` 读取：`1` 伺服 / `0` 变频 `R297+M63`）、磨削中心外圆砂轮（`INI[91]`，由 `J_LINESPEED_GRIND.SPF` / `O_LINESPEED_GRIND.SPF` / `S_LINESPEED_GRIND.SPF` 读取：`1` 伺服 `M1=3 S1=` / `0` 变频 `R298+M23`）；
 - **辅助轴与自动对刀基准**：A 轴使能（`INI[16]`）、自动对刀开关（`INI[69]`）及测量方向（`±1`）；
 - **默认限值与权限锁**：默认安全转速（外/内磨砂轮低速 `1000` / `5000 rpm`，修整轮与磨削中心外圆砂轮低速 `800 rpm`）、内螺纹安全 Z 最小距（`TECHNOLOGY[387]=30`）、出厂编号绑定（`INI[130]=machineIndex`）、统计与按键复位开关（`TECHNOLOGY[57]=1`、`INI[70]=1`）以及 `UP1`～`UP5`、`UP7`、`UP9` 界面输入框读写权限锁（详见 [5.2 机床系统配置与安全解锁](../5_custom_and_system/machine_settings.md)）。
 

@@ -81,8 +81,8 @@
 | `M72` | Horizon-Juicer 定制 | 液压尾架松开 | — |
 | `M73` | Horizon-Juicer 定制 | 液压启动 | — |
 | `M74` | Horizon-Juicer 定制 | 液压停止 | — |
-| `M75` | Horizon-Juicer 定制 | 液压卡盘夹紧 | 与 `M76` 成对使用 |
-| `M76` | Horizon-Juicer 定制 | 液压卡盘松开 | — |
+| `M75` | 复用定制（卡盘 / Y 轴） | 液压卡盘夹紧；Y 轴锁紧松开 | `M-sympol_Index.md` 定义卡盘夹紧；带 Y 轴机型（`TECHNOLOGY[352]=1`）在 `C_MOVE_Y.SPF` 中复用 `M75` 松开 Y 轴锁紧并等待 <code>&#36;A_DBB[17]==1</code> |
+| `M76` | 复用定制（卡盘 / Y 轴） | 液压卡盘松开；Y 轴夹紧 | `M-sympol_Index.md` 定义卡盘松开；`C_MOVE_Y.SPF` 在 Y 轴到位后调用 `M76` 夹紧 Y 轴 |
 | `M77` | Horizon-Juicer 定制 | 自动测量：测量失败，触发报警信号 | — |
 | `M78` | Horizon-Juicer 定制 | 修整按键灯关闭 | — |
 | `M79` | Horizon-Juicer 定制 | Z1力矩电机测试前进后退按钮关闭 | — |
@@ -107,7 +107,7 @@
 | `M98` | 未分配 / 预留 | 未分配 / 预留（源码 `M-sympol_Index.md` 未定义） | — |
 | `M99` | Horizon-Juicer 定制 | 复位程序 | — |
 
-> **源码扩展 M 代码补充**（`M0`～`M99` 之外）：<br>• **`M206`**：外部连续轨迹曲线修整子程序 `D_LINE_TOOL_SHAPE.SPF` 中用于执行带刀补刀具调用（`T=TOOL_NAME D=TOOL_EDGE_INDEX M206`）；<br>• **`M03` / `M04`**：与 `M3` / `M4` 等效的主轴顺/逆时针旋转指令（见于 `E_DOUBLE_ARC_DRESS.SPF` 与 `C_CYCLE_CENTER.SPF`）。
+> **源码扩展 M 代码补充**（`M0`～`M99` 之外）：<br>• **`M206`**：外部连续轨迹曲线修整子程序 `D_LINE_TOOL_SHAPE.SPF` 中用于执行带刀补刀具调用（`T=TOOL_NAME D=TOOL_EDGE_INDEX M206`）；<br>• **`M03` / `M04`**：与 `M3` / `M4` 等效的主轴顺/逆时针旋转指令（见于 `B_C_MOV.SPF`、`JIAJU_PART/G_JIAJU_GRIND_HORI.SPF` 与 `JiXieShouRelative/B_JXS_ZJ.SPF`）。
 
 ## 2. 桁架机械手专控握手 M 代码速查（`M80` ～ `M97`）
 
