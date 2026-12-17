@@ -803,7 +803,7 @@
 <tr>
 <td style="text-align:left"><strong>是否磨蜗杆</strong></td>
 <td style="text-align:left"><code>ifHasWorm</code>：<code>0</code> 否 / <code>1</code> 是</td>
-<td style="text-align:left"><strong>仅当外螺纹且修整器为 <code>0=VW</code>、<code>2=XZ</code>、<code>5=XW</code>、<code>6=UW</code> 时显示</strong>。选 <strong><code>1</code> 是</strong> 后开放蜗杆模数、压力角、<code>WORM_SHAPE</code> 专用修整与 M 代码安全互锁逻辑。</td>
+<td style="text-align:left">界面在<strong>外螺纹且修整器为 <code>0=VW</code>、<code>2=XZ</code>、<code>5=XW</code></strong> 时显示；而 <code>generatepro.cpp</code> 实际仅在 <code>machineType=0</code> 且 <code>wareType</code> 为 <strong><code>0=VW</code> 或 <code>2=XZ</code></strong> 时拷贝 <code>Worm</code> 目录并保留 <code>;ifIsHasWorm</code> 代码分支（开放蜗杆轴向模数与 <code>WORM_SHAPE</code> 专用修整）。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>二次对刀</strong></td>
@@ -816,16 +816,16 @@
 <ol>
 <li><strong>U 轴（<code>ifHasU</code>）</strong>：<ul>
 <li><strong><code>0</code> 有</strong>：设备配有独立 <code>U</code> 轴承载外圆砂轮架（外圆/端面切入使用 <code>U</code> 轴）。</li>
-<li><strong><code>1</code> 无</strong>：无独立 <code>U</code> 轴，外圆砂轮与内磨共用 <code>X</code> 轴，此时界面动态展开 <strong>外圆砂轮位置（<code>ifNotHasUExternalPos</code>）</strong>：<strong><code>0</code> 后置 / <code>1</code> 前置</strong>，决定外圆共用轴切入方向及 <code>PROCESS[56/57]</code> 符号。</li>
+<li><strong><code>1</code> 无</strong>：无独立 <code>U</code> 轴，外圆砂轮与内磨共用 <code>X</code> 轴，此时界面动态展开 <strong>外磨位置（<code>ifNotHasUExternalPos</code>）</strong>：<strong><code>0</code> 后置 / <code>1</code> 前置</strong>，决定外圆共用轴切入方向与符号标志 <code>PROCESS[57]</code>（后置 <code>+1</code> / 前置 <code>-1</code>）。</li>
 </ul>
 </li>
 <li><strong>外磨砂轮驱动（<code>exGrindWheelType</code>）</strong>：<ul>
-<li><strong><code>0</code> 伺服 / <code>1</code> 变频器</strong>：控制 <code>a_setting.com</code> <code>SUB(UP6)</code> 中外圆砂轮驱动标记，决定 <code>F_GRINDWHEEL_RUN</code> 系列子程序输出伺服指令（<code>S.. M..</code>）或变频模拟量参数；与是否选 U 轴同步受 <code>ifCenter==0</code> 联动显隐。</li>
+<li><strong><code>0</code> 伺服 / <code>1</code> 变频器</strong>：控制 <code>a_setting.com</code> <code>SUB(UP6)</code> 中外圆砂轮驱动标记 <code>INI[91]</code>（HMI：<code>INI[92]</code>），决定磨削中心 <code>J_LINESPEED_GRIND.SPF</code> / <code>O_LINESPEED_GRIND.SPF</code> / <code>S_LINESPEED_GRIND.SPF</code> 输出西门子伺服指令（<code>M1=3 S1=</code>）或变频模拟量参数（<code>R298</code> + <code>M23</code>）；与是否选 U 轴同步受 <code>ifCenter==0</code> 联动显隐。</li>
 </ul>
 </li>
 </ol>
 <h2 id="3-修整器架构与滚轮齿形组合联动">3. 修整器架构与滚轮/齿形组合联动</h2>
-<p>不同机型搭载的修整器轴系（<code>wareType</code> 共 7 项索引 <code>0..6</code>）受 <strong>机床类型</strong> 动态过滤（外螺纹隐藏 <code>5=XW</code> 与 <code>6=UW</code>）：</p>
+<p>不同机型搭载的修整器轴系（<code>wareType</code> 共 7 项索引 <code>0..6</code>）受 <strong>机床类型</strong> 动态过滤（外螺纹隐藏 <code>3=X_Back</code> 与 <code>6=UW</code>；内螺纹隐藏 <code>0=VW</code>、<code>1=V</code> 与 <code>4=液压</code>）：</p>
 <table>
 <thead>
 <tr>
@@ -839,14 +839,14 @@
 <tr>
 <td style="text-align:center"><code>0</code></td>
 <td style="text-align:left"><strong>VW</strong>（V/W 两轴插补）</td>
-<td style="text-align:left">外/内螺纹</td>
+<td style="text-align:left"><strong>仅外螺纹</strong></td>
 <td style="text-align:left">当 <code>wareType</code> 属于插补系（<strong><code>0=VW</code> / <code>2=XZ</code> / <code>5=XW</code> / <code>6=UW</code></strong>）时：<br></br>• 显示 <strong>修整轮类型</strong>：<code>0</code> 单/方滚轮、<code>1</code> 双滚轮；<br></br>• 显示 <strong>齿形选择</strong>：<code>0</code> 全套齿形（三角/梯形/双圆弧 + 行星齿）、<code>1</code> 双圆弧；<br></br>• 选 <strong><code>6=UW</code></strong> 时会在工艺 <code>Mask5</code> 及修整画面额外开放 <code>U/W</code> 轴与力矩夹紧挡块控制。</td>
 </tr>
 <tr>
 <td style="text-align:center"><code>1</code></td>
 <td style="text-align:left"><strong>V</strong>（单 V 轴成型）</td>
-<td style="text-align:left">外/内螺纹</td>
-<td style="text-align:left">纯成型/液压修整器：自动隐藏 <strong>是否磨蜗杆</strong>、<strong>修整轮类型</strong> 与 <strong>齿形选择</strong> 下拉框。</td>
+<td style="text-align:left"><strong>仅外螺纹</strong></td>
+<td style="text-align:left">纯成型修整器：自动隐藏 <strong>是否磨蜗杆</strong>、<strong>修整轮类型</strong> 与 <strong>齿形选择</strong> 下拉框。</td>
 </tr>
 <tr>
 <td style="text-align:center"><code>2</code></td>
@@ -857,20 +857,20 @@
 <tr>
 <td style="text-align:center"><code>3</code></td>
 <td style="text-align:left"><strong>X_Back</strong>（单 X 后置成型）</td>
-<td style="text-align:left">外/内螺纹</td>
+<td style="text-align:left"><strong>仅内螺纹</strong></td>
 <td style="text-align:left">自动隐藏插补滚轮与齿形选择。</td>
 </tr>
 <tr>
 <td style="text-align:center"><code>4</code></td>
 <td style="text-align:left"><strong>液压</strong>（液压摆缸成型）</td>
-<td style="text-align:left">外/内螺纹</td>
+<td style="text-align:left"><strong>仅外螺纹</strong></td>
 <td style="text-align:left">自动隐藏插补滚轮与齿形选择。</td>
 </tr>
 <tr>
 <td style="text-align:center"><code>5</code></td>
 <td style="text-align:left"><strong>XW</strong>（X/W 两轴插补）</td>
-<td style="text-align:left"><strong>仅内螺纹</strong></td>
-<td style="text-align:left">同 <code>0=VW</code> 插补规则；后置靠修配置须配合源码内方向参数核查。</td>
+<td style="text-align:left">外/内螺纹</td>
+<td style="text-align:left">同 <code>0=VW</code> 插补规则；外螺纹下同时可见 <code>ifHasWorm</code>（实际生成仅 <code>VW</code>/<code>XZ</code> 拷贝 <code>Worm</code>）。</td>
 </tr>
 <tr>
 <td style="text-align:center"><code>6</code></td>
@@ -893,13 +893,13 @@
 </ul>
 </li>
 <li><strong>磨削砂轮驱动（<code>grindWheelType</code> / <code>exGrindWheelType</code>）与修整轮驱动（<code>dressWheelType</code>）</strong>：<ul>
-<li>三者均提供 <strong><code>0</code> 伺服 / <code>1</code> 变频器</strong> 两项枚举；注意在 <code>generatepro.cpp</code> 与 <code>a_setting.com</code> <code>SUB(UP6)</code> 中：<code>0=伺服</code> 编译 <code>;ifIsNotSiFuIn...</code>（输出如 <code>M1=3 S1=SPEED</code> 指令），<code>1=变频器</code> 编译 <code>;ifIsSiFuIn...</code>（通过模拟量变量 <code>R299=SPEED</code> + <code>M13</code>/<code>M23</code>/<code>M63</code> 启停），因此在真机首次部署后 <strong>必须执行一次 <code>VS3 → Mask2</code> 配置重置</strong> 才能使该标志写入 NC！</li>
+<li>三者均提供 <strong><code>0</code> 伺服 / <code>1</code> 变频器</strong> 两项枚举；注意 <code>generatepro.cpp</code> 采用“删除未选中分支、保留目标分支”的条件裁剪：<code>0=伺服</code> 会保留 <code>;ifIsSiFuIn...</code>（<code>UP6</code> 向 <code>INI[36]</code> / <code>INI[91]</code> / <code>INI[37]</code> 写入 <strong><code>1</code> 伺服</strong>，输出 <code>M1=3 S1=</code> 等指令），<code>1=变频器</code> 会保留 <code>;ifIsNotSiFuIn...</code>（<code>UP6</code> 写入 <strong><code>0</code> 模拟量/变频器</strong>，通过 <code>R299</code>+<code>M13</code>、<code>R298</code>+<code>M23</code>、<code>R297</code>+<code>M63</code> 启停），因此在真机首次部署后 <strong>必须执行一次 <code>VS3 重置数据 → Mask2 VS8 确认</code></strong> 才能使该标志写入 NC！</li>
 </ul>
 </li>
 </ol>
 <h2 id="5-保存配置与触发生成">5. 保存配置与触发生成</h2>
 <ul>
-<li>点击底部的 <strong>保存配置</strong>：仅将当前面板所有选项写入 <code>~/HorizonJuicerCreator.json</code>，不触发代码生成。</li>
+<li>点击底部的 <strong>保存设置</strong>：仅将当前面板所有选项写入 <code>~/HorizonJuicerCreator.json</code>，不触发代码生成。</li>
 <li>点击右下角 <strong>程序生成</strong>：先自动校验 <code>源仓库目录</code>、<code>程序生成目录</code> 及必填表单项，随后立即保存 JSON 并在后台工作线程执行条件裁剪、拷贝与跨平台替换。生成期间界面进度指示激活，完成后在目标目录产生完整程序包。</li>
 </ul>
 
@@ -945,7 +945,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"2.2 机床结构、修整器与硬件选配联动","level":"2.2.2","depth":2,"next":{"title":"2.3 生成目录结构与规格编码解析","level":"2.2.3","depth":2,"path":"2_creator_machine_config/output_structure.md","ref":"2_creator_machine_config/output_structure.md","articles":[]},"previous":{"title":"2.1 机床信息、系统平台与安全选项","level":"2.2.1","depth":2,"path":"2_creator_machine_config/machine_and_system_info.md","ref":"2_creator_machine_config/machine_and_system_info.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"2_creator_machine_config/structure_options.md","mtime":"2026-12-01T07:20:44.619Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T07:20:48.018Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"2.2 机床结构、修整器与硬件选配联动","level":"2.2.2","depth":2,"next":{"title":"2.3 生成目录结构与规格编码解析","level":"2.2.3","depth":2,"path":"2_creator_machine_config/output_structure.md","ref":"2_creator_machine_config/output_structure.md","articles":[]},"previous":{"title":"2.1 机床信息、系统平台与安全选项","level":"2.2.1","depth":2,"path":"2_creator_machine_config/machine_and_system_info.md","ref":"2_creator_machine_config/machine_and_system_info.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"2_creator_machine_config/structure_options.md","mtime":"2026-12-17T08:33:33.470Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-17T08:33:37.372Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

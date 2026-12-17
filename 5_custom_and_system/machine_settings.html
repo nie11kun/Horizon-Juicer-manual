@@ -1028,7 +1028,7 @@
 <td style="text-align:left"><strong>修整轮反向旋转</strong></td>
 <td style="text-align:left"><code>INI[155]</code></td>
 <td style="text-align:left"><code>INI[156]</code></td>
-<td style="text-align:left"><code>0</code> 不反 / <code>1</code> 反向旋转（切换滚轮 M 指令正反转方向）</td>
+<td style="text-align:left"><code>0</code> 不反 / <code>1</code> 反向旋转（在 <code>C_LINESPEED_DRESS.SPF</code> 中对计算转速取反 <code>DWHEEL_RPM = -DWHEEL_RPM</code> 令伺服滚轮反转，不切换 M 代码）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>外部齿形参数显示</strong></td>
@@ -1225,7 +1225,7 @@
 <td style="text-align:left"><strong>外磨修整头架固定角</strong></td>
 <td style="text-align:left"><code>DRESSER[54]</code></td>
 <td style="text-align:left"><code>DRESSER[55]</code></td>
-<td style="text-align:left"><code>0</code> 否 / <code>1</code> 修整外圆砂轮时令头架停转并定位至 <code>DRESSER[55]</code>（该角度实际在外圆修整页 <code>Mask26</code> 中编辑）</td>
+<td style="text-align:left"><code>0</code> 否 / <code>1</code> 修整外圆砂轮时令头架停转并定位至固定角度 <code>DRESSER[55]</code>（HMI：<code>DRESSER[56]</code>，在外圆修整页 <code>a_centerwaiyuan.com</code> <code>Mask26</code> 中编辑）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>侧门关闭检测开关</strong></td>
@@ -1453,7 +1453,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"next":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"path":"5_custom_and_system/stats_and_life.md","ref":"5_custom_and_system/stats_and_life.md","articles":[]},"previous":{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"path":"5_custom_and_system/custom_home.md","ref":"5_custom_and_system/custom_home.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/machine_settings.md","mtime":"2026-12-01T07:20:44.620Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T07:20:48.018Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.2 机床系统配置与安全解锁","level":"3.2.2","depth":2,"next":{"title":"5.3 加工统计、砂轮记录与配件寿命管理","level":"3.2.3","depth":2,"path":"5_custom_and_system/stats_and_life.md","ref":"5_custom_and_system/stats_and_life.md","articles":[]},"previous":{"title":"5.1 CUSTOM 主页导航与设备编号信息","level":"3.2.1","depth":2,"path":"5_custom_and_system/custom_home.md","ref":"5_custom_and_system/custom_home.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"5_custom_and_system/machine_settings.md","mtime":"2026-12-17T08:33:33.471Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-17T08:33:37.372Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

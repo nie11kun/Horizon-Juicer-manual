@@ -771,7 +771,7 @@
                                 
                                 <h1 id="11-主工作台、菜单栏与版本历史">1.1 主工作台、菜单栏与版本历史</h1>
 <h2 id="1-启动软件与主工作台布局">1. 启动软件与主工作台布局</h2>
-<p>双击运行安装目录下的 <code>HorizonJuicerCreator.exe</code>（当前手册基于 <code>V3.29.0</code> 版本编写），首先进入软件主工作台界面。主界面采用深色工程风格设计，顶部为功能菜单栏，中央为三大核心功能入口卡片，左下角标注当前软件版本号 <code>V3.29.0</code>。</p>
+<p>双击运行安装目录下的 <code>HorizonJuicerCreator.exe</code>（当前手册基于 <code>V3.29.0</code> 版本编写），首先进入软件主工作台界面。主界面采用深色工程风格设计，顶部为功能菜单栏，中央为三大核心功能入口卡片，底部状态栏标注版权与官网链接（具体版本号可在 <strong>帮助 → 关于软件</strong> 或 <strong>版本更新日志</strong> 查看）。</p>
 <p><img src="../images/creator_main_workbench.png" alt="HorizonJuicerCreator 主工作台界面"></img></p>
 <p>三大功能卡片分工如下：</p>
 <table>
@@ -801,7 +801,7 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>提示</strong>：进入任一子功能页后，界面左上角均提供 <strong>返回</strong> 按钮，可随时切回主工作台，各页输入状态在单次会话内自动保留。</p>
+<p><strong>提示</strong>：进入任一子功能页后，均提供 <strong>返回主菜单</strong> 按钮（配置页位于底部工具栏左下角，口令与注释工具页位于左上角）可随时切回主工作台；每次进入子功能页均会新建窗口实例并重新从本地配置加载，因此未点击 <strong>保存设置</strong> 的临时改动在返回主菜单后不会保留。</p>
 </blockquote>
 <h2 id="2-顶部菜单栏说明">2. 顶部菜单栏说明</h2>
 <p>主工作台顶部菜单栏包含两个下拉菜单：</p>
@@ -811,7 +811,7 @@
 </ul>
 </li>
 <li><strong>帮助（Help）</strong>：<ul>
-<li><strong>关于软件</strong>：展示软件版本、编译日期、作者与工程版权信息。</li>
+<li><strong>关于软件</strong>：展示当前软件版本号及项目简介与版权说明。</li>
 <li><strong>版本更新日志</strong>：打开滚动日志窗口，记录从早期版本至当前版本的功能新增与关键修复明细。</li>
 </ul>
 </li>
@@ -826,7 +826,7 @@
 <li>上一次使用的全部机床配置字段（如 <code>machineName</code>、<code>machineIndex</code>、<code>customInfo</code>、<code>systemMode</code>、<code>machineType</code> 等 20 余项选项）；</li>
 <li>上一次设置的路径对象 <code>programDir</code>（包含 <code>sourceDir</code> 与 <code>destDir</code>）。</li>
 </ul>
-<p>当工程师点击配置页的 <strong>保存配置</strong> 或触发 <strong>程序生成</strong>，或修改 <strong>参数设置</strong> 对话框并点击保存时，软件均会将最新状态回写到 <code>HorizonJuicerCreator.json</code>。</p>
+<p>当工程师点击配置页底部的 <strong>保存设置</strong> 或触发 <strong>程序生成</strong>，或修改 <strong>参数设置</strong> 对话框并点击 <strong>保存配置</strong> 时，软件均会将最新状态回写到 <code>HorizonJuicerCreator.json</code>。</p>
 <blockquote>
 <p><strong>注意</strong>：若多台工程师电脑需要统一标准模板，或需要将某型号机床配置固定为团队基线，可直接备份或分发该 <code>HorizonJuicerCreator.json</code> 文件（分发后请在目标电脑的 <strong>参数设置</strong> 中重新确认 <code>源仓库目录</code> 和 <code>程序生成目录</code> 是否存在）。</p>
 </blockquote>
@@ -873,7 +873,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"1.1 主工作台、菜单栏与版本历史","level":"2.1.1","depth":2,"next":{"title":"1.2 源仓库与输出目录设置","level":"2.1.2","depth":2,"path":"1_creator_getting_started/path_settings.md","ref":"1_creator_getting_started/path_settings.md","articles":[]},"previous":{"title":"第 1 章 软件入门与路径配置","level":"2.1","depth":1,"path":"1_creator_getting_started/README.md","ref":"1_creator_getting_started/README.md","articles":[{"title":"1.1 主工作台、菜单栏与版本历史","level":"2.1.1","depth":2,"path":"1_creator_getting_started/ui_overview.md","ref":"1_creator_getting_started/ui_overview.md","articles":[]},{"title":"1.2 源仓库与输出目录设置","level":"2.1.2","depth":2,"path":"1_creator_getting_started/path_settings.md","ref":"1_creator_getting_started/path_settings.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"1_creator_getting_started/ui_overview.md","mtime":"2026-12-01T07:20:44.619Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T07:20:48.018Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"1.1 主工作台、菜单栏与版本历史","level":"2.1.1","depth":2,"next":{"title":"1.2 源仓库与输出目录设置","level":"2.1.2","depth":2,"path":"1_creator_getting_started/path_settings.md","ref":"1_creator_getting_started/path_settings.md","articles":[]},"previous":{"title":"第 1 章 软件入门与路径配置","level":"2.1","depth":1,"path":"1_creator_getting_started/README.md","ref":"1_creator_getting_started/README.md","articles":[{"title":"1.1 主工作台、菜单栏与版本历史","level":"2.1.1","depth":2,"path":"1_creator_getting_started/ui_overview.md","ref":"1_creator_getting_started/ui_overview.md","articles":[]},{"title":"1.2 源仓库与输出目录设置","level":"2.1.2","depth":2,"path":"1_creator_getting_started/path_settings.md","ref":"1_creator_getting_started/path_settings.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"1_creator_getting_started/ui_overview.md","mtime":"2026-12-17T08:33:33.470Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-17T08:33:37.372Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

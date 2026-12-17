@@ -809,7 +809,7 @@
 </table>
 <h2 id="2-全量-66-项-ifis-条件编译标记索引表">2. 全量 66 项 <code>;ifIs...</code> 条件编译标记索引表</h2>
 <blockquote>
-<p><strong>驱动标记极性特别提醒</strong>：在 <code>creatorwindow.ui</code> 中，<code>grindWheelType</code>、<code>exGrindWheelType</code>、<code>dressWheelType</code> 的下拉第 <code>0</code> 项为 <strong>伺服</strong>、第 <code>1</code> 项为 <strong>变频器</strong>。<code>generatepro.cpp</code> 在裁剪 <code>a_setting.com</code> 时：<code>0=伺服</code> 保留 <code>;ifIsNotSiFuIn...</code>（向 <code>INI[36]</code>/<code>INI[37]</code>/<code>INI[91]</code> 写入 <code>1</code>）；<code>1=变频器</code> 保留 <code>;ifIsSiFuIn...</code>（写入 <code>0</code>）。切勿仅凭英文名称字面误判。</p>
+<p><strong>驱动标记裁剪极性提醒</strong>：在 <code>creatorwindow.ui</code> 中，<code>grindWheelType</code>、<code>exGrindWheelType</code>、<code>dressWheelType</code> 的下拉第 <code>0</code> 项为 <strong>伺服</strong>、第 <code>1</code> 项为 <strong>变频器</strong>。<code>generatepro.cpp</code> 在裁剪 <code>a_setting.com</code> 时：<code>0=伺服</code> 删除 <code>;ifIsNotSiFuIn...</code>、<strong>保留 <code>;ifIsSiFuIn...</code></strong>（<code>UP6</code> 向 <code>INI[36]</code> / <code>INI[37]</code> / <code>INI[91]</code> 写入 <strong><code>1</code> 伺服</strong>）；<code>1=变频器</code> 删除 <code>;ifIsSiFuIn...</code>、<strong>保留 <code>;ifIsNotSiFuIn...</code></strong>（写入 <strong><code>0</code> 模拟量/变频器</strong>）。</p>
 </blockquote>
 <h3 id="21-语言与平台（4-项）">2.1 语言与平台（4 项）</h3>
 <table>
@@ -972,7 +972,7 @@
 <tr>
 <td style="text-align:left"><code>ifIsNotHasU</code></td>
 <td style="text-align:left">磨削中心无U轴</td>
-<td style="text-align:left"><code>machineType == 1</code> 且 <code>ifCenter == 0</code> 且 <code>ifHasU == 1</code>；或 <code>machineType == 0</code>（注意 <code>ifCenter==1</code> 时源码亦会删除 <code>ifIsNotHasU</code> 中的 <code>proj/lng/hlp</code>）</td>
+<td style="text-align:left"><code>machineType == 1</code> 且 <code>ifCenter == 0</code> 且 <code>ifHasU == 1</code>（<code>ifCenter == 1</code> 纯内螺纹会在 <code>CMA</code>/<code>HMI/proj</code>/<code>HMI/lng</code> 中删除；外螺纹不拷贝 <code>GRIND_CENTER</code>）</td>
 <td style="text-align:left"><code>CMA</code>、<code>HMI/proj</code>、<code>HMI/lng</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
@@ -1045,13 +1045,13 @@
 <tr>
 <td style="text-align:left"><code>ifIsProbeFront</code></td>
 <td style="text-align:left">内螺纹测头前置</td>
-<td style="text-align:left"><code>machineType == 1</code> 且 <code>ifOperation == 0</code> 且 <code>probePos == 0</code>（内螺纹自动对刀向前测量）</td>
+<td style="text-align:left"><code>machineType == 1</code> 且 <code>ifOperation == 0</code> 且 <code>probePos == 1</code>（向后测量/测头位于工件前侧，向 <code>TOOL_SET[43]</code> 写入 <code>-1</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> 专属初始赋值预设</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsNotProbeFront</code></td>
 <td style="text-align:left">内螺纹测头后置</td>
-<td style="text-align:left"><code>machineType == 1</code> 且 <code>ifOperation == 0</code> 且 <code>probePos == 1</code>（内螺纹自动对刀向后测量）</td>
+<td style="text-align:left"><code>machineType == 1</code> 且 <code>ifOperation == 0</code> 且 <code>probePos == 0</code>（向前测量/测头位于工件后侧，向 <code>TOOL_SET[43]</code> 写入 <code>1</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> 专属初始赋值预设</td>
 </tr>
 </tbody>
@@ -1076,7 +1076,7 @@
 <tr>
 <td style="text-align:left"><code>ifIsNotXW</code></td>
 <td style="text-align:left">不是XW修整器</td>
-<td style="text-align:left"><code>wareType != 5</code>（非 XW 修整器）</td>
+<td style="text-align:left"><code>wareType</code> 不等于 <code>5</code> 且不等于 <code>6</code>（<code>case 5 (XW)</code> 与 <code>case 6 (UW)</code> 均会删除此标记）</td>
 <td style="text-align:left"><code>MPF</code>、<code>CMA</code>、<code>HMI/proj</code>、<code>HMI/lng</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
@@ -1093,8 +1093,8 @@
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsDressWare1</code></td>
-<td style="text-align:left">VW/V</td>
-<td style="text-align:left"><code>wareType in {0, 2, 5, 6}</code>（VW、XZ、XW、UW 两轴插补系）</td>
+<td style="text-align:left">VW/UW</td>
+<td style="text-align:left"><code>wareType in {0, 6}</code>（VW、UW；<code>case 2 (XZ)</code> 与 <code>case 5 (XW)</code> 会删除此标记）</td>
 <td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
@@ -1148,19 +1148,19 @@
 <tr>
 <td style="text-align:left"><code>ifIsVWSR</code></td>
 <td style="text-align:left">vw单方滚轮</td>
-<td style="text-align:left"><code>wareType == 0</code> 且 <code>wheelType == 0</code>（VW 单/方滚轮）</td>
+<td style="text-align:left"><code>wareType in {0, 6}</code> 且 <code>wheelType == 0</code>（VW / UW 单/方滚轮）</td>
 <td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsVWSide</code></td>
 <td style="text-align:left">vw双滚轮</td>
-<td style="text-align:left"><code>wareType == 0</code> 且 <code>wheelType == 1</code>（VW 双滚轮）</td>
+<td style="text-align:left"><code>wareType in {0, 6}</code> 且 <code>wheelType == 1</code>（VW / UW 双滚轮）</td>
 <td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsV</code></td>
 <td style="text-align:left">v修整器</td>
-<td style="text-align:left"><code>wareType == 1</code>（V 单轴修整器）</td>
+<td style="text-align:left"><code>wareType in {0, 1, 6}</code>（<code>case 2/3/4/5</code> 删除，主要服务于 <code>1=V</code> 单轴修整器）</td>
 <td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
@@ -1172,7 +1172,7 @@
 <tr>
 <td style="text-align:left"><code>ifIsXNeiFront</code></td>
 <td style="text-align:left">x内螺纹向前</td>
-<td style="text-align:left"><code>machineType == 1</code> 且 <code>wareType in {2, 5, 6}</code>（内螺纹前向修整）</td>
+<td style="text-align:left"><code>machineType == 1</code> 且 <code>wareType in {2, 5}</code>（内螺纹前向修整；<code>case 6 (UW)</code> 会删除此标记）</td>
 <td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
@@ -1190,13 +1190,13 @@
 <tr>
 <td style="text-align:left"><code>ifIsXZSR</code></td>
 <td style="text-align:left">xz单方滚轮</td>
-<td style="text-align:left"><code>wareType in {2, 5, 6}</code> 且 <code>wheelType == 0</code>（XZ/XW/UW 单/方滚轮）</td>
+<td style="text-align:left"><code>wareType in {2, 5}</code> 且 <code>wheelType == 0</code>（XZ / XW 单/方滚轮；<code>case 6 (UW)</code> 会删除此标记）</td>
 <td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsXZSide</code></td>
 <td style="text-align:left">xz双滚轮</td>
-<td style="text-align:left"><code>wareType in {2, 5, 6}</code> 且 <code>wheelType == 1</code>（XZ/XW/UW 双滚轮）</td>
+<td style="text-align:left"><code>wareType in {2, 5}</code> 且 <code>wheelType == 1</code>（XZ / XW 双滚轮；<code>case 6 (UW)</code> 会删除此标记）</td>
 <td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
 </tr>
 </tbody>
@@ -1245,8 +1245,8 @@
 <tr>
 <td style="text-align:left"><code>ifIsHasOtherCommonShape</code></td>
 <td style="text-align:left">有其他通用齿形</td>
-<td style="text-align:left"><code>wareType in {0, 2, 5, 6}</code> 且 <code>shapeType == 0</code>（含通用扩展齿形）</td>
-<td style="text-align:left"><code>HMI/proj</code>、<code>HMI/hlp</code></td>
+<td style="text-align:left">预留历史标记：在当前 <code>generatepro.cpp</code> 中，<code>shapeType</code> 各分支及 <code>wareType in {1, 3}</code> 均在 <code>HMI/proj</code> 中统一删除此标记</td>
+<td style="text-align:left"><code>HMI/proj</code></td>
 </tr>
 </tbody>
 </table>
@@ -1276,37 +1276,37 @@
 <tr>
 <td style="text-align:left"><code>ifIsSiFuInGrindWheel</code></td>
 <td style="text-align:left">砂轮电机是伺服</td>
-<td style="text-align:left"><code>grindWheelType == 1</code>（<strong>注意</strong>：源码内 <code>0=伺服 / 1=变频</code>，此处实控写入 <code>INI[36]=0</code> 模拟量/变频分支）</td>
+<td style="text-align:left"><code>grindWheelType == 0</code>（伺服，向 <code>INI[36]</code> 写入 <code>1</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> <code>SUB(UP6)</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsNotSiFuInGrindWheel</code></td>
 <td style="text-align:left">砂轮电机是变频</td>
-<td style="text-align:left"><code>grindWheelType == 0</code>（写入 <code>INI[36]=1</code> 西门子伺服分支）</td>
+<td style="text-align:left"><code>grindWheelType == 1</code>（变频器，向 <code>INI[36]</code> 写入 <code>0</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> <code>SUB(UP6)</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsSiFuInExGrindWheel</code></td>
 <td style="text-align:left">外磨电机是伺服</td>
-<td style="text-align:left"><code>machineType == 1 &amp;&amp; ifCenter == 0 &amp;&amp; exGrindWheelType == 1</code>（写入 <code>INI[91]=0</code> 模拟量/变频分支）</td>
+<td style="text-align:left"><code>machineType == 1 &amp;&amp; ifCenter == 0 &amp;&amp; exGrindWheelType == 0</code>（伺服，向 <code>INI[91]</code> 写入 <code>1</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> <code>SUB(UP6)</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsNotSiFuInExGrindWheel</code></td>
 <td style="text-align:left">外磨电机是变频</td>
-<td style="text-align:left"><code>machineType == 1 &amp;&amp; ifCenter == 0 &amp;&amp; exGrindWheelType == 0</code>（写入 <code>INI[91]=1</code> 西门子伺服分支）</td>
+<td style="text-align:left"><code>machineType == 1 &amp;&amp; ifCenter == 0 &amp;&amp; exGrindWheelType == 1</code>（变频器，向 <code>INI[91]</code> 写入 <code>0</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> <code>SUB(UP6)</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsSiFuInDressWheel</code></td>
 <td style="text-align:left">修整电机是伺服</td>
-<td style="text-align:left"><code>dressWheelType == 1</code>（写入 <code>INI[37]=0</code> 模拟量/变频分支）</td>
+<td style="text-align:left"><code>dressWheelType == 0</code>（伺服，向 <code>INI[37]</code> 写入 <code>1</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> <code>SUB(UP6)</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><code>ifIsNotSiFuInDressWheel</code></td>
 <td style="text-align:left">修整电机是变频</td>
-<td style="text-align:left"><code>dressWheelType == 0</code>（写入 <code>INI[37]=1</code> 西门子伺服分支）</td>
+<td style="text-align:left"><code>dressWheelType == 1</code>（变频器，向 <code>INI[37]</code> 写入 <code>0</code>）</td>
 <td style="text-align:left"><code>a_setting.com</code> <code>SUB(UP6)</code></td>
 </tr>
 </tbody>
@@ -1377,9 +1377,9 @@
 <td style="text-align:left"><code>HMI/proj/*.com</code>、<code>HMI/cfg/*.ini</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>["\\图标.png",</code> / <code>],ac</code></td>
-<td style="text-align:left">兼容剥离</td>
-<td style="text-align:left">当 <code>hmiMode == 1</code>（兼容模式）时剥离图标引用与 <code>,ac</code> 修饰符</td>
+<td style="text-align:left"><code>["\*.png",</code> / <code>],ac</code></td>
+<td style="text-align:left">兼容剥离与权限保留</td>
+<td style="text-align:left">当 <code>hmiMode == 1</code>（兼容模式）时删除 <code>["*.png",</code> 图标引用与 <code>,pa0</code>，并将 <code>],ac</code> 替换为 <code>,ac</code>（<strong>完整保留 <code>,ac</code> 访问权限等级</strong>）</td>
 <td style="text-align:left"><code>HMI/proj/*.com</code></td>
 </tr>
 <tr>
@@ -1731,7 +1731,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"10.5 条件编译与字符替换标记全表","level":"5.1.5","depth":2,"previous":{"title":"10.4 全量全局变量与 R 参数索引表","level":"5.1.4","depth":2,"path":"10_appendix_and_troubleshooting/full_variable_index.md","ref":"10_appendix_and_troubleshooting/full_variable_index.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"10_appendix_and_troubleshooting/replace_markers.md","mtime":"2026-12-01T07:20:44.619Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T07:20:48.018Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"10.5 条件编译与字符替换标记全表","level":"5.1.5","depth":2,"previous":{"title":"10.4 全量全局变量与 R 参数索引表","level":"5.1.4","depth":2,"path":"10_appendix_and_troubleshooting/full_variable_index.md","ref":"10_appendix_and_troubleshooting/full_variable_index.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"10_appendix_and_troubleshooting/replace_markers.md","mtime":"2026-12-17T08:33:33.469Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-17T08:33:37.372Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

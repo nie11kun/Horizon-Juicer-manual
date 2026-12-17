@@ -785,35 +785,39 @@
 │   ├── MPF/
 │   │   └── SKR7620B.MPF         # 由 INFO_INIT.MPF 自动重命名而来的设备初始化主程序
 │   └── CMA/                     # 裁剪后的有效子程序集（*.SPF）
-│       ├── A_GRINDING.SPF       # 线程磨削总入口
+│       ├── A_GRINDING.SPF       # 螺纹磨削总入口
 │       ├── A_GRIND_CENTER.SPF   # 磨削中心总入口（仅磨削中心保留）
 │       ├── B_SCREW.SPF          # 螺纹磨削主流程
 │       ├── B_DRESS.SPF          # 砂轮修整主流程
 │       ├── B_OPERATION.SPF      # 对刀主流程
 │       └── ...                  # 仅包含当前勾选结构所需的全部 C_/D_/E_/F_/... 子程序
 └── System-CF-Card/              # 需覆盖导入机床 CF 卡 / SinuTrain hmi 目录的文件
-    ├── oem/                     # 新版 828D / Sinumerik ONE 的主要载体，含 extdev.ini、slhlp 等
-    ├── siemens/                 # 老版 828D / 840D sl（SinuTrain）核心界面运行目录（新版 828D 无此目录）
+    ├── oem/
     │   └── sinumerik/
-    │       ├── hmi/
-    │       │   ├── cfg/         # custom.ini、easyscreen.ini、slamconfig.ini、machine_sec.ini 等
-    │       │   ├── hlp/         # chs/eng/rus 三语嵌入式帮助网页与 UserGuide/resources/img 实机截图包（54 张）
-    │       │   ├── ico/         # 按系统类型精选的 ico800 / ico1024 图标资源
-    │       │   ├── lng/         # almc_chs.txt / almc_eng.txt / almc_rus.txt 多语言文本库
-    │       │   └── proj/        # 经条件编译与兼容处理后的 *.com 界面文件
+    │       ├── extdev.ini / slhlp / ...
+    │       └── hmi/             # cfg、hlp、ico、lng 统一输出至此；新版 828D / ONE 的 proj 也在此
+    │           ├── cfg/         # custom.ini、easyscreen.ini、slamconfig.ini、machine_sec.ini 等
+    │           ├── hlp/         # 嵌入式帮助网页与 UserGuide/resources/img 实机截图包
+    │           ├── ico/         # ico800（老版 828D）或动态缩放生成的 ico1024（新版 828D / ONE）
+    │           ├── lng/         # almc_chs.txt / almc_eng.txt / almc_rus.txt 多语言文本库
+    │           └── proj/        # 新版 828D / Sinumerik ONE 经条件编译后的 *.com 界面文件
+    ├── siemens/                 # 仅老版 828D 模式生成此目录（新版 828D / ONE 无此目录）
+    │   └── sinumerik/
+    │       └── hmi/
+    │           └── proj/        # 老版 828D 专属 *.com 界面文件存放位置
     └── user/                    # 用户级覆盖与个性化配置目录
 </code></pre>
 <blockquote>
-<p><strong>提示</strong>：细心的工程师会发现，<strong><code>828D 新版</code> 生成包的 <code>System-CF-Card/</code> 下只有 <code>oem/</code> 与 <code>user/</code>，而不包含 <code>siemens/</code></strong>；而 <strong><code>828D 老版</code> 则包含 <code>oem/</code>、<code>siemens/</code>、<code>user/</code> 三个子目录</strong>。这是 <code>HorizonJuicerCreator</code> 依据目标系统授权与目录优先级的精确设计，部署时只需将 <code>System-CF-Card</code> 下的全部子目录整体并入目标机对应根目录即可。</p>
+<p><strong>提示</strong>：三种系统模式下，<code>cfg/</code>、<code>hlp/</code>、<code>ico/</code>、<code>lng/</code> 资源均固定写入 <code>System-CF-Card/oem/sinumerik/hmi/</code>；只有 <code>*.com</code> 界面脚本（<code>proj/</code>）按版本分流——<strong>老版 828D</strong> 将 <code>proj/</code> 放在 <code>siemens/sinumerik/hmi/proj/</code> 下，而 <strong>新版 828D / Sinumerik ONE</strong> 则将 <code>proj/</code> 放在 <code>oem/sinumerik/hmi/proj/</code> 下（且不生成 <code>siemens/</code> 目录），同时把 <code>ico800</code> 动态缩放转换为 <code>ico1024</code> 供高分辨率面板使用。部署时只需将 <code>System-CF-Card</code> 下的全部子目录整体并入目标机对应根目录即可。</p>
 </blockquote>
 <h2 id="2-规格编码字符串（specificationinfo）变长拼接规则">2. 规格编码字符串（specificationInfo）变长拼接规则</h2>
-<p>在 <code>generatepro.cpp</code> 构建过程中，软件会按界面当前显示分支动态拼接一条 <strong>变长位置数字串 <code>specificationInfo</code></strong>（仅包含当前机型有效选项，并非定长字符串！），并打印在内部生成日志及配置文件追溯记录中。拼接顺序严格如下：</p>
+<p>在 <code>generatepro.cpp</code> 构建过程中，软件会按界面当前显示分支动态拼接一条 <strong>变长位置数字串 <code>specificationInfo</code></strong>（仅包含当前机型有效选项，并非定长字符串！），写入生成的 <code>INFO_INIT.MPF</code>（即 <code>&lt;机床型号&gt;.MPF</code> 的 <code>;*配置代码:</code> 注释头）并输出至内部生成日志，用于工程追溯。拼接顺序严格如下：</p>
 <ol>
 <li><strong>固定首位</strong>：<code>machineType</code>（<code>0</code> 外螺纹 / <code>1</code> 内螺纹）</li>
 <li><strong>外螺纹前缀（仅 <code>machineType=0</code>）</strong>：<code>ifHasScrewTap</code>（<code>0</code> 是 / <code>1</code> 否）</li>
 <li><strong>修整器架构</strong>：<code>wareType</code>（<code>0=VW, 1=V, 2=XZ, 3=X_Back, 4=液压, 5=XW, 6=UW</code>）</li>
 <li><strong>蜗杆与滚轮/齿形插补分支</strong>：<ul>
-<li>若 <code>machineType=0</code> 且 <code>wareType</code> 属于 <code>0/2/5/6</code>：追加 <code>ifHasWorm</code>（<code>0/1</code>）；</li>
+<li>若 <code>machineType=0</code> 且 <code>wareType</code> 为 <strong><code>0=VW</code> 或 <code>2=XZ</code></strong>：追加 <code>ifHasWorm</code>（<code>0</code> / <code>1</code>）；</li>
 <li>若 <code>wareType</code> 属于插补型（<code>0/2/5/6</code>）：依次追加 <code>wheelType</code>（<code>0/1</code>）+ <code>shapeType</code>（<code>0/1</code>）；</li>
 </ul>
 </li>
@@ -837,13 +841,13 @@
 <p><strong>编码解码示例</strong>：对照 <code>2.2</code> 示例图（<code>SKR7620B</code> 内螺纹磨削中心：内螺纹 <code>1</code> + XZ <code>2</code> + 单/方滚轮 <code>0</code> + 全套齿形 <code>0</code> + 有对刀 <code>0</code> + 测头 <code>1</code> + 向前 <code>0</code> + 磨削中心 <code>0</code> + 有U轴 <code>0</code> + 有A轴 <code>0</code> + 三伺服 <code>000</code> + 不删注释 <code>1</code> + 无机械手 <code>0</code> + 不加密 <code>0</code> + 保留商标 <code>0</code>），生成的 <code>specificationInfo</code> 即为 <strong><code>12000100000001000</code></strong>。</p>
 </blockquote>
 <ul>
-<li>点击 <code>HorizonJuicerCreator</code> 生成过程中，软件还会自动执行两项底层工程处理：通过 <code>image_compress.cpp</code> 对输出到 <code>System-CF-Card/ico/</code> 中的 PNG 界面图标进行轻量有损优化压缩（缩减 HMI CF 卡空间占用），并通过 <code>convertcode.cpp</code> 根据目标 SINUMERIK 固件需求完成源码 <code>GBK</code> / <code>UTF-8</code> 字符编码适配。</li>
+<li>点击 <strong>程序生成</strong> 后，若目标系统选择 <strong><code>1 新版 828D</code></strong> 或 <strong><code>2 Sinumerik ONE</code></strong>，<code>image_compress.cpp</code> 会将 <code>ico800</code> 中的 PNG 图标与面板图自动缩放至高分辨率尺寸（<code>custom.png</code> 51×51、<code>logo.png</code> 126×30、<code>S_*</code> 40×40、面板底图 1150×622 或 1170×600 等）并转换为 <code>ico1024</code>；同时 <code>convertcode.cpp</code> 负责将客户名 <code>customInfo</code> 从 UTF-8 转为 GBK（<code>customInfoGBK</code>）以保障中文输出文件夹名在 Windows 下正确创建（NC/HMI 源码文件保持原生编码，不重新转码）。</li>
 </ul>
 <h2 id="3-交付前自检清单">3. 交付前自检清单</h2>
-<p>在将生成的程序包拷贝前往调试现场之前，建议按以下 4 步快速复核：</p>
+<p>在将生成的程序包拷贝前往调试现场之前，建议按以下 5 步快速复核：</p>
 <ol>
 <li>检查 <code>NC-Data/MPF/</code> 下主初始化文件是否已成功命名为 <code>&lt;机床型号&gt;.MPF</code>（且文件名不含特殊非法字符）；</li>
-<li>用文本编辑器打开 <code>NC-Data/MPF/&lt;机床型号&gt;.MPF</code>，预先根据机床丝杠行程、电机特性调整轴快速/慢速及主轴等待延时默认值（如 <code>INI[54]</code>～<code>INI[71]</code>）；</li>
+<li>用文本编辑器打开 <code>NC-Data/MPF/&lt;机床型号&gt;.MPF</code>，预先根据机床丝杠行程、电机特性调整轴快速/慢速与延时等默认参数（主要位于 <code>INI[54]</code>～<code>INI[65]</code> 及 <code>INI[112]</code>～<code>INI[115]</code>，其中 <code>INI[66]</code>～<code>INI[71]</code> 为功能标志，非速度延时参数）；</li>
 <li>核对 <code>NC-Data/CMA/</code> 下是否包含当前配置应有的关键入口（例如勾选了 <strong>磨削中心</strong> 则必有 <code>A_GRIND_CENTER.SPF</code>、<code>H_GRINDING.SPF</code>、<code>L_GRINDING.SPF</code>、<code>Q_GRINDING.SPF</code>）；</li>
 <li>若客户机床使用了 <code>Sinumerik ONE</code>，抽查一个 <code>NC-Data/CMA/</code> 子程序确认 <code>$A_DBB[...]</code> 是否已正确按 <code>oneReplace.json</code> 转换为 <code>$A_IN[...]</code> 等目标语句；</li>
 <li>导入实机后务必在 <code>CUSTOM → 扩展菜单 → 机床配置</code> 解锁后执行一次 <strong><code>VS3 → Mask2</code> 配置重置</strong>（详见 <a href="../4_deployment_and_sinutrain/real_machine_deploy.html">4.1 节</a>）。</li>
@@ -891,7 +895,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"2.3 生成目录结构与规格编码解析","level":"2.2.3","depth":2,"next":{"title":"第 3 章 辅助工具箱","level":"2.3","depth":1,"path":"3_creator_tools/README.md","ref":"3_creator_tools/README.md","articles":[{"title":"3.1 系统动态解锁口令计算器","level":"2.3.1","depth":2,"path":"3_creator_tools/password_calculator.md","ref":"3_creator_tools/password_calculator.md","articles":[]},{"title":"3.2 批量删除程序注释工具","level":"2.3.2","depth":2,"path":"3_creator_tools/remove_comments.md","ref":"3_creator_tools/remove_comments.md","articles":[]}]},"previous":{"title":"2.2 机床结构、修整器与硬件选配联动","level":"2.2.2","depth":2,"path":"2_creator_machine_config/structure_options.md","ref":"2_creator_machine_config/structure_options.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"2_creator_machine_config/output_structure.md","mtime":"2026-12-01T07:20:44.619Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-01T07:20:48.018Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"2.3 生成目录结构与规格编码解析","level":"2.2.3","depth":2,"next":{"title":"第 3 章 辅助工具箱","level":"2.3","depth":1,"path":"3_creator_tools/README.md","ref":"3_creator_tools/README.md","articles":[{"title":"3.1 系统动态解锁口令计算器","level":"2.3.1","depth":2,"path":"3_creator_tools/password_calculator.md","ref":"3_creator_tools/password_calculator.md","articles":[]},{"title":"3.2 批量删除程序注释工具","level":"2.3.2","depth":2,"path":"3_creator_tools/remove_comments.md","ref":"3_creator_tools/remove_comments.md","articles":[]}]},"previous":{"title":"2.2 机床结构、修整器与硬件选配联动","level":"2.2.2","depth":2,"path":"2_creator_machine_config/structure_options.md","ref":"2_creator_machine_config/structure_options.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"2_creator_machine_config/output_structure.md","mtime":"2026-12-17T08:33:33.470Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-17T08:33:37.372Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
