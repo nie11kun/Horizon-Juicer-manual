@@ -6,6 +6,10 @@ blocks:
   - img:
       src: center_od_grind.png
       h: 300
+  - img:
+      src: center_od_grind_online.png
+      h: 300
+      cap: "With the external online measurement module enabled in the machine configuration, the online meas switch appears at the top"
   - params:
     - id: S26D1
       marks:
@@ -272,6 +276,10 @@ blocks:
   - img:
       src: center_od_dress.png
       h: 300
+  - img:
+      src: center_od_dress_opts.png
+      h: 300
+      cap: "Expanded view: Grind Compensation (during grinding) at top left, Head Stop Ang at bottom left"
   - params:
     - id: S26D18
       name: Total Amount (accumulated dressing amount)

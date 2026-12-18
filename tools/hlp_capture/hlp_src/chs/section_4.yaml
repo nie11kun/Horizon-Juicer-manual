@@ -480,6 +480,18 @@ blocks:
       text: '机床配置开启"成型轮修整完成进行左右靠磨"后显示：成型修整结束后，修整轮先后退一段距离，再向左右侧移靠磨齿面，修光两侧
 
         '
+  - img:
+      src: roller_form_side_ext.png
+      h: 300
+      cap: 展开状态（外螺纹）：下方显示靠磨-后退距离与靠磨-侧进距离
+    marks:
+    - ifIsExternal
+  - img:
+      src: roller_form_side_int.png
+      h: 300
+      cap: 展开状态（内螺纹）：下方显示靠磨-后退距离与靠磨-侧进距离
+    marks:
+    - ifIsInternal
 - h3: 修整轮转速
   body:
   - params:

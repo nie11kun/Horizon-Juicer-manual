@@ -19,7 +19,9 @@ blocks:
           - Move X by hand back to a safe position without collision and record the X coordinate in [Safe Pos.X](section_1.html#S1D14)
           - Move Z to the left and right ends of the thread and record them in [Grinding Left.Z](section_1.html#S1D10) and [Grinding Right.Z](section_1.html#S1D11)
           - "?ifIsInternal: Set [Safe Pos.Z](section_1.html#S1D30) (wheel completely outside the workpiece)"
-          - "?ifIsExternal: Select the [Measure Position](section_1.html#S1D6) (Starting / Middle / Random)"
+          - t: "?ifIsExternal: Select the [Measure Position](section_1.html#S1D6) (Starting / Middle / Random); pick **Random** to avoid missing teeth or shoulders and record the desired Z coordinate in [Pos](section_1.html#S1D7)"
+            img: {src: grind_main_ext_opts.png, h: 300, cap: "Expanded Measure Position = Random with Pos field (plus tool setting type, Helix Angle ON, Safe pos.Z and robot softkeys)"}
+            marks: [ifIsExternal]
           - Light the **Manual tool setting** key on the operator panel and press **CYCLE START**
           - Light the **DRF** (handwheel) key, select a suitable handwheel increment (×1 / ×10 / ×100) and turn the feed override to minimum
           - "?ifIsExternal: The program first moves Z to the selected tool setting position, X to the tool setting start position and turns the headstock to the start angle"

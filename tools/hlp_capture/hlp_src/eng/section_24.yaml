@@ -6,6 +6,7 @@ blocks:
   - h3: Process selection
     body:
       - img: {src: center_select.png, h: 300}
+      - img: {src: center_select_opts.png, h: 300, cap: "Expanded view: Final-H, pitch conversion, online meas switch and Auto Pair / Test softkeys"}
       - p: |
           On the right of the **main** (process selection) screen light the operations to be machined this time (External, Left Face, Right Face, Stair, Start = internal thread); after CYCLE START they are machined one after another
   - h3: External cylinder grinding
@@ -42,3 +43,10 @@ blocks:
           - t: Open **Stair 1 / Stair 2** on the right of the external parameter screen, switch Enable on and set the distance to the left face, step length and process
             img: {src: center_step.png, h: 300}
           - The initial grinding position of a step is taken from the external current contact (or initial contact), so machine the external cylinder first
+  - h3: External cylinder grinding with online measurement
+    body:
+      - img: {src: center_od_grind_online.png, h: 300}
+      - p: After enabling the external circle online measurement module in the machine configuration, turn on [online meas](section_26.html#S26D51) on the process selection or external grinding screen
+      - steps:
+          - Switch on **online meas** and confirm that gauge calibration and speed-stage thresholds/delays are set in the machine configuration
+          - When the cylinder is longer than the wheel width, use hold mode with **hold segments** to plunge-grind in steps; during grinding the in-process gauge measures the outer diameter in real time, switches feed stages automatically, and retracts once the target diameter is reached

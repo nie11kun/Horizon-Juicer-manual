@@ -6,6 +6,10 @@ blocks:
   - img:
       src: center_od_grind.png
       h: 300
+  - img:
+      src: center_od_grind_online.png
+      h: 300
+      cap: "При включении модуля измерения наружного диаметра в процессе в конфигурации станка вверху появляется переключатель Онлайн-измерение"
   - params:
     - id: S26D1
       marks:
@@ -272,6 +276,10 @@ blocks:
   - img:
       src: center_od_dress.png
       h: 300
+  - img:
+      src: center_od_dress_opts.png
+      h: 300
+      cap: "Расширенный вид: слева вверху Компенсация обрезки во время обработки, слева внизу Угол рамы головы"
   - params:
     - id: S26D18
       name: Совокупная сумма обрезки

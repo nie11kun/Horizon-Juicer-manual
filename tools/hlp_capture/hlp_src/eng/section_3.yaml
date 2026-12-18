@@ -198,7 +198,11 @@ blocks:
       unit: mm
       var: DRESSER[142]
       ac: 4
-      text: 'Available when the profile **plane** is selected; used to dress the wheel to a plain surface (e.g. wheels for bore grinding)
+      imgs:
+      - src: dress_main_flat.png
+        h: 300
+        cap: "When Shape Type is set to **Plane**, Planar taper appears below"
+      text: 'Shown after planar wheel dressing is enabled in the machine configuration so that **Plane** appears in the Shape Type list; used to dress the wheel to a plain surface (e.g. wheels for bore grinding)
 
         The value is the radius difference (one-sided drop, not the diameter difference) between the left and right ends over the wheel width; a positive value makes the left side larger than the right, 0 gives a cylinder
 
@@ -241,6 +245,10 @@ blocks:
         '
 - h3: Dressing passes and amounts
   body:
+  - img:
+      src: dress_main_opts.png
+      h: 300
+      cap: "Expanded view: top left shows Dress Ang, Comp during grinding and Comp accumulation; right of Rough shows new wheel profile feed/speed; next to New W. shows Nomal/Figured (internal); bottom left shows shape mode choice"
   - params:
     - id: S3D7
       name: Rough Times (rough dressing passes)
@@ -441,6 +449,10 @@ blocks:
         '
 - h3: External profile and worm profile
   body:
+  - img:
+      src: dress_main_ext_shape.png
+      h: 300
+      cap: "With shape mode choice = external mode2, ext program path, ext program dir, external shape name, Tooth height and Raise the Wheel are shown"
   - params:
     - id: S3D27
       name: shape mode choice (profile source)
@@ -484,6 +496,10 @@ blocks:
       unit: mm
       var: INI[19]、WORM_SHAPE
       ac: 4
+      imgs:
+      - src: dress_main_worm.png
+        h: 300
+        cap: "In worm mode the bottom left shows the active worm profile name and Worm tooth height"
       text: 'Only on machines with the worm function, shown when worm enable is set to Worm on the grinding screen: the upper line shows the worm profile program being called, the lower field is the worm tooth height
 
         '

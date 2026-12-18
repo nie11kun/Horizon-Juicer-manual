@@ -103,3 +103,42 @@ blocks:
       In Mass mode, with "Batch grinding - Starting process selection function" enabled in the machine configuration, the step and pass to continue from can be selected in the upper right corner of the process screen; the infeed of the previous steps is taken into account automatically
 
       '
+- h3: Process screen extended options (Starts dressing count, resume, three-wire and pressure)
+  body:
+  - img:
+      src: process_batch_opts.png
+      h: 300
+  - note: 'These items appear on the process screen when enabled individually in the machine configuration:
+
+      **Dress Set** ([Cycle / Starts](section_2.html#S2D12)): for multi-start threads, **Starts** increments the dressing counter after each start, carries the count across steps, and ignores the **fine grind after dress** softkey
+
+      **Select starting process / loop** ([resume grinding](section_2.html#S2D14)): resume Mass production from a specific step and pass after an interruption (current step shown above); infeeds of earlier steps are included automatically
+
+      **Three-wire measurement** ([Final-H calculation](section_2.html#S2D19)): enter outer Dia, Measure and ball Dia at bottom left to compute Final-H
+
+      **Headstock Press. / System Press.** ([pressure monitor](section_2.html#S2D20)): shown at bottom left when enabled in the machine configuration (shares the same screen area as three-wire measurement)
+
+      '
+- h3: Addon settings (gradient infeed and per-start compensation)
+  body:
+  - img:
+      src: process_addon.png
+      h: 300
+  - steps:
+    - t: Enable the **Addon Settings** screen in the machine configuration, then press **Addon Settings** on the right of the process screen
+    - t: "**Gradient infeed**: switch on [Gradient.Rough Part / Gradient.Med fine Part](section_2.html#S2D21) and enter [Variation Range](section_2.html#S2D22); takes effect when passes > 1 and variation range ≤ 2 × set infeed, linearly decreasing each pass infeed while preserving the total step stock"
+    - t: "**Per-start position compensation**: switch on [thread Compensate](section_2.html#S2D23) when individual starts differ in pitch diameter or indexing, and enter infeed.X, angle.C and taper.X for [thread No.1 ~ No.6](section_2.html#S2D24)"
+- h3: Y axis compensation settings
+  body:
+  - img:
+      src: process_yaxis.png
+      h: 300
+      cap: "Auto Calculate ON (compensates Y axis automatically as A axis swivels)"
+  - img:
+      src: process_yaxis_manual.png
+      h: 300
+      cap: "Auto Calculate OFF (hides centre distances and A0 references; enter Grinding Actual.Y and Dressing Actual.Y directly)"
+  - steps:
+    - t: On machines with Y and A axes, enable Y Axis Settings in the machine configuration, open **Y Axis Settings** on the right of the process screen, and turn on [Has Y Axis](section_2.html#S2D25)
+    - t: "**Auto Calculate ON**: enter [Wheel/A Axis Center Distance](section_2.html#S2D27) (spindle face to A-axis centre, quill length, wheel dressing centre to quill face) and [A0 Grinding / Dressing Reference.Y](section_2.html#S2D28); the program computes the Y compensation from the helix angle and unclamps before moving / clamps in position"
+    - t: "**Auto Calculate OFF**: enter [Grinding Actual.Y / Dressing Actual.Y](section_2.html#S2D29) directly by hand"

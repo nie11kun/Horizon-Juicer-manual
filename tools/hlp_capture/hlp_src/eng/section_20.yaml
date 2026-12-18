@@ -23,6 +23,9 @@ blocks:
           Used wheel dressing: set the rough and fine passes, light the dressing key and start
           Dressing during grinding uses only the fine passes
           If dressing does not start, check whether the dressing start/end points are suitable and whether the diamond extension detection works
+          With **Display of grinding position compensation parameters after dressing** enabled in the machine configuration, [Grind Compensation](section_26.html#S26D41) appears at top left to offset size drift per dressing in a batch
+          With fixed headstock angle during external wheel dressing enabled in the machine configuration, [Head Stop Ang](section_26.html#S26D53) appears at bottom left; the headstock stops and indexes to that angle before dressing to avoid collision
+      - img: {src: center_od_dress_opts.png, h: 300, cap: "External wheel dressing expanded: Grind Compensation at top left, Head Stop Ang at bottom left"}
   - h3: End face wheel dressing
     body:
       - steps:
@@ -38,3 +41,5 @@ blocks:
       - note: |
           After changing a wheel the dressing positions must always be calibrated again
           Each dressing of the external wheel moves the external grinding start and end points accordingly; dressing start/end points that become unsuitable because of this are also adjusted automatically
+          With **Display of grinding position compensation parameters after dressing** enabled in the machine configuration, [Grind Compensation](section_27.html#S27D37) appears at top left on the face dressing page to compensate the face contact per dressing during grinding
+      - img: {src: center_face_dress_opts.png, h: 300, cap: "Face wheel dressing expanded: Grind Compensation shown at top left"}

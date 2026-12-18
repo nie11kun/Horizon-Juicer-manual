@@ -15,6 +15,10 @@ blocks:
   - img:
       src: shape_tri_int.png
       h: 300
+  - img:
+      src: shape_tri_ext.png
+      h: 300
+      cap: "Extended mode + Multi Tooth dressing: upper/lower flank angles (Clear-/Flank-) at top, Multi Tooth fields at bottom left"
   - note: 'For ordinary V threads (metric, inch, etc.). After **Triangular - tooth profile dressing mode selection** is enabled in the machine configuration, **Nomal** or **Extended** can be selected in the upper left corner:
 
       **Nomal**: one flank angle per side + tooth height
@@ -101,6 +105,14 @@ blocks:
   - img:
       src: shape_trap_int.png
       h: 300
+  - img:
+      src: shape_trap_ext.png
+      h: 300
+      cap: "Extended trapezoid + Multi Tooth dressing: pitch-diameter width/height and tooth Top (Horizon/Taper) with Multi Tooth fields at bottom left"
+  - img:
+      src: shape_trap_cap.png
+      h: 300
+      cap: "Hat trapezoid + Multi Tooth dressing: upper/lower flank angles with Multi Tooth fields at bottom left"
   - note: 'For trapezoidal threads, worms and other flat-bottom profiles. After **Trapezoidal - tooth profile dressing mode selection** is enabled in the machine configuration, the upper left corner offers:
 
       **Nomal**: trapezoid with one flank section per side
@@ -212,6 +224,10 @@ blocks:
   - img:
       src: shape_arc_int.png
       h: 300
+  - img:
+      src: shape_arc_ext.png
+      h: 300
+      cap: "Chamfer Mode = Fillet shows Fillet Radius; Double-arc extended mode shows Multi Tooth fields at bottom right"
   - note: 'For gothic-arch (double arc) raceways of ball screws and ball nuts. Each item of the table has three columns **init / fix / curt**:
 
       **init**: standard value (from the drawing or calculated from the ball diameter)
@@ -396,6 +412,10 @@ blocks:
   - img:
       src: shape_planet.png
       h: 300
+  - img:
+      src: shape_planet_flat.png
+      h: 300
+      cap: "Tip transition = flat top reveals pitch diameter, minor diameter and pitch contact angle"
   - note: 'For planetary roller screws and similar profiles; additional profiles must be enabled in the machine configuration (**Open additional tooth profile**). Click the more-menu softkey on the right of the dressing screen and select **planet gear**
 
       The init / fix / curt columns have the same meaning as for the arc profile

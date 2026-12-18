@@ -480,6 +480,18 @@ blocks:
       text: 'Shown after **Profile wheel dressed: left/right finish grind** is enabled in the machine configuration: after form dressing the roller first retracts by the back distance, then moves sideways to the left and right to finish both flanks
 
         '
+  - img:
+      src: roller_form_side_ext.png
+      h: 300
+      cap: "Expanded view (external thread): Approach Back Dist and Approach Side Dist shown at the bottom"
+    marks:
+    - ifIsExternal
+  - img:
+      src: roller_form_side_int.png
+      h: 300
+      cap: "Expanded view (internal thread): Approach Back Dist and Approach Side Dist shown at the bottom"
+    marks:
+    - ifIsInternal
 - h3: Dressing wheel speed
   body:
   - params:

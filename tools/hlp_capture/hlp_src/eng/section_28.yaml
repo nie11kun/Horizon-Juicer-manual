@@ -6,6 +6,10 @@ blocks:
   - img:
       src: center_select.png
       h: 300
+  - img:
+      src: center_select_opts.png
+      h: 300
+      cap: "Expanded view: shows Final-H, pitch conversion, online meas switch, and Auto Pair / Test softkeys on the right"
   - note: 'The grinding center can grind the external cylinder, left/right end faces, external steps and the internal thread one after another in one clamping. This page summarises machining mode, grinding amounts and contact positions of each operation
 
       The softkeys **External / Left Face / Right Face / Stair / Int Thread** on the right select the operations included in this run when lit; click again to deselect.

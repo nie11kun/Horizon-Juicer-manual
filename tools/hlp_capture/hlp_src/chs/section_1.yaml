@@ -14,8 +14,20 @@ blocks:
     marks:
     - ifIsExternal
   - img:
+      src: grind_main_ext_opts.png
+      h: 300
+      cap: 展开状态（外螺纹）：显示磨削类型（螺纹/环形槽）、对刀位置（任意点及位置输入）、螺旋升角=开→工件中径、上料位置.Z 及右侧用机械手/模拟测试软键
+    marks:
+    - ifIsExternal
+  - img:
       src: grind_main_int.png
       h: 300
+    marks:
+    - ifIsInternal
+  - img:
+      src: grind_main_int_opts.png
+      h: 300
+      cap: 展开状态（内螺纹）：显示磨削类型（螺纹/环形槽）及螺旋升角=开→工件中径
     marks:
     - ifIsInternal
   - note: '界面左上角实时显示 X/Z 轴机床坐标及 DRF（手轮偏移）值，用于手动测量记录各位置坐标
@@ -23,6 +35,8 @@ blocks:
       程序运行中（循环启动指示有效）时，工件与位置类参数自动变为只读，停止后恢复可编辑
 
       底部绿色区域（加工起始角.C/当前接触.X/初始接触.X）为对刀结果，默认锁定只读
+
+      ?ifIsHasLoadingArm: 配有机械手的机床在机床配置开启机械手选项后，右侧显示 **用机械手** 和 **模拟测试** 软键
 
       '
   - params:
@@ -103,6 +117,10 @@ blocks:
       unit: mm
       var: INI[40]
       ac: 4
+      imgs:
+      - src: grind_main_worm.png
+        h: 300
+        cap: 蜗杆使能选择 **蜗杆** 后：显示蜗杆模数（螺距按 π × 模数 自动换算）与分度圆直径
       text: '仅带蜗杆功能的机床显示，蜗杆模式下打开螺旋升角自动计算时输入，用于计算升角：升角 = arctan(头数 × 螺距 / (π × 分度圆直径))
 
         '
@@ -878,6 +896,16 @@ blocks:
   - img:
       src: grind_chamfer.png
       h: 300
+  - img:
+      src: grind_chamfer_single.png
+      h: 300
+      cap: 展开状态（自动计算 + 单滚道 + 倒角 X 向补偿）：显示补偿.X、单滚道下各孔倒角间距.Z 列及倒角终点补偿.X 列
+  - img:
+      src: grind_chamfer_probe.png
+      h: 300
+      cap: 自动探测模式展开（需配自动对刀）：显示测量基准孔-右侧与位置补偿.Z
+    marks:
+    - ifIsAuto
   - note: '用于滚珠螺母类内螺纹：螺纹与反向器孔相交处磨削时按设定位置让刀，形成倒角，避免锐边。在机床配置中开启后磨削主界面出现 **反向孔倒角** 软键
 
       每个倒角：X 轴在倒入过渡角.C 范围内斜向退出到倒角深度.X，保持平移角度.C 后再斜向回到螺纹
@@ -1097,6 +1125,10 @@ blocks:
   - img:
       src: grind_diachange.png
       h: 300
+  - img:
+      src: grind_diachange_only.png
+      h: 300
+      cap: 磨削模式选为 **单独变径** 时下方展开变径磨削次数
   - note: '用于螺纹两端需要逐渐减小牙深（收尾）的工件：两端按设定角度范围让刀，形成过渡。在机床配置中开启后磨削主界面出现 **变径磨削** 软键
 
       每端依次为 无效牙段 → 过渡段（逐渐进刀到正常深度）→ 正常螺纹段

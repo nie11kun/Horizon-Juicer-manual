@@ -7,6 +7,14 @@ blocks:
   - img:
       src: backup_restore.png
       h: 300
+  - img:
+      src: backup_restore_backup.png
+      h: 300
+      cap: 模式选择=备份、备份模式=自定义变量时展开全部备份及变量列表参数
+  - img:
+      src: backup_restore_restore.png
+      h: 300
+      cap: 模式选择=恢复时展开恢复路径、恢复目录与文件名称
   - params:
     - id: S31D1
       name: 模式选择

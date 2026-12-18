@@ -294,6 +294,10 @@ blocks:
   - img:
       src: center_face_dress.png
       h: 300
+  - img:
+      src: center_face_dress_opts.png
+      h: 300
+      cap: "Expanded view: Grind Compensation (during grinding) shown at top left"
   - params:
     - id: S27D20
       name: Total Amount (accumulated dressing amount)

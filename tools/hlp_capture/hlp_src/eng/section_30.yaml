@@ -13,15 +13,15 @@ blocks:
     body:
       - steps:
           - Open the backup/restore screen and set Mode Choice to **Backup**
-          - Set the backup location, backup folder and file name
-          - Select the backup type as required (all variables or a custom variable list)
-          - For custom variables also define the list folder, list name and line count
+          - t: Set the backup location, folder, file name, and backup type (All Vars or Custom Vars; for Custom Vars also enter list folder, list file name and line count)
+            img: {src: backup_restore_backup.png, h: 300}
           - Press CYCLE START to run the backup; afterwards set Mode Choice back to **Grind**
   - h3: Restoring parameters
     body:
       - steps:
           - Open the backup/restore screen and set Mode Choice to **Restore**
-          - Set the restore location, restore folder and file name
+          - t: Set the restore location, folder and file name
+            img: {src: backup_restore_restore.png, h: 300}
           - Press CYCLE START to run the restore; afterwards set Mode Choice back to **Grind**
       - note: |
           To restore a file from the rear USB port, the logical drive must first be configured in the control with the name //DEV_3

@@ -294,6 +294,10 @@ blocks:
   - img:
       src: center_face_dress.png
       h: 300
+  - img:
+      src: center_face_dress_opts.png
+      h: 300
+      cap: "Расширенный вид: слева вверху показана Компенсация обрезки во время обработки"
   - params:
     - id: S27D20
       name: Совокупная сумма обрезки

@@ -14,8 +14,20 @@ blocks:
     marks:
     - ifIsExternal
   - img:
+      src: grind_main_ext_opts.png
+      h: 300
+      cap: "Expanded view (external thread): shows Type (Thread / Ring), Measure Position (Random and Pos field), Helix Angle ON -> Pitch dia, Safe pos.Z (loading position), and Auto Pair / Test softkeys"
+    marks:
+    - ifIsExternal
+  - img:
       src: grind_main_int.png
       h: 300
+    marks:
+    - ifIsInternal
+  - img:
+      src: grind_main_int_opts.png
+      h: 300
+      cap: "Expanded view (internal thread): shows Type (Thread / Ring) and Helix Angle ON -> Pitch dia"
     marks:
     - ifIsInternal
   - note: 'The upper left corner shows the X/Z machine coordinates and the DRF (handwheel offset) values in real time, used to read positions when measuring by hand
@@ -23,6 +35,8 @@ blocks:
       While the program is running (cycle start active), workpiece and position parameters become read-only; they can be edited again after the program stops
 
       The green area at the bottom (Init Pos.C / Current Pos.X / Initial Pos.X) holds the tool setting result and is locked (read-only) by default
+
+      ?ifIsHasLoadingArm: On machines equipped with a loading robot, when the loading robot option is enabled in the machine configuration, **Auto Pair** and **Test** softkeys appear on the right
 
       '
   - params:
@@ -103,6 +117,10 @@ blocks:
       unit: mm
       var: INI[40]
       ac: 4
+      imgs:
+      - src: grind_main_worm.png
+        h: 300
+        cap: "When worm enable is set to **Worm**: Module (pitch converted as π × module) and Pitch Circle appear"
       text: 'Shown only on machines with the worm function; entered in worm mode when the automatic helix angle is switched on, and used to calculate it: helix angle = arctan(starts × pitch / (π × pitch circle diameter))
 
         '
@@ -882,6 +900,16 @@ blocks:
   - img:
       src: grind_chamfer.png
       h: 300
+  - img:
+      src: grind_chamfer_single.png
+      h: 300
+      cap: "Expanded view (Auto calc + Single raceway + X compensation): shows compensate.X, Chamfer spacing.Z column, and Chamfer end point compensation.X column"
+  - img:
+      src: grind_chamfer_probe.png
+      h: 300
+      cap: "auto detect mode expanded (requires automatic tool setting): shows Meas ref hole-Right and position compen.Z"
+    marks:
+    - ifIsAuto
   - note: 'For ball-nut type internal threads: where the thread meets a return (deflector) hole, the wheel backs off at the set positions to form a chamfer and avoid sharp edges. After it is enabled in the machine configuration, a **Reverse hole chamfer** softkey appears on the main grinding screen
 
       For each chamfer: within the pour-in transition angle C the X axis backs off obliquely to the chamfer depth X, stays there for the translation angle C, then returns obliquely to the thread
@@ -1101,6 +1129,10 @@ blocks:
   - img:
       src: grind_diachange.png
       h: 300
+  - img:
+      src: grind_diachange_only.png
+      h: 300
+      cap: "When Grind Mode is set to **Alone Change Dia**, Change Dia Times appears below"
   - note: 'For threads whose depth must decrease gradually at both ends (run-out): the wheel backs off over the set angle range at both ends to form a transition. After it is enabled in the machine configuration, a **Change Dia** softkey appears on the main grinding screen
 
       Each end consists of: blank (invalid) thread section → transition section (gradually feeding to the normal depth) → normal thread

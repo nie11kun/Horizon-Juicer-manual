@@ -41,7 +41,12 @@ blocks:
           - t: Click **Reverse hole chamfer** on the right of the grinding screen and switch on chamfer enable
             img: {src: grind_chamfer.png, h: 300}
           - Set pour-in transition angle, chamfer depth, translation angle and the pre-chamfers at both ends
-          - "Select the mode: enter the Z coordinate of every chamfer by hand, or enter the first chamfer position and let the others be calculated"
+          - t: "Select the mode: manual Z coordinates or Auto calc (Dual raceway equal spacing, or Single raceway entering [Chamfer spacing.Z](section_1.html#S1D93) per hole up to 24)"
+            img: {src: grind_chamfer_single.png, h: 300, cap: "Auto calc + Single raceway + X compensation expanded"}
+          - t: "?ifIsAuto: When **auto detect** is selected, set [Meas ref hole-Right / position compen.Z](section_1.html#S1D91) so the probe detects the reference hole and calculates all chamfers"
+            img: {src: grind_chamfer_probe.png, h: 300, cap: "auto detect mode expanded (requires automatic tool setting)"}
+            marks: [ifIsAuto]
+          - With chamfer X compensation enabled in the machine configuration, choose [compensate.X](section_1.html#S1D82) (**direct** immediately after chamfer or **Gradient** blended to next chamfer) and enter [Chamfer end point compensation.X](section_1.html#S1D94)
           - After grinding check chamfer positions and depth; fine-tune with the position compensation and chamfer end point compensation if necessary
   - h3: Variable diameter grinding
     body:
@@ -50,7 +55,8 @@ blocks:
           - t: Click **Change Dia** on the right of the grinding screen and switch on variable diameter grinding
             img: {src: grind_diachange.png, h: 300}
           - Set the blank thread angles, changed values and transition angles at both ends
-          - "Select the grinding mode: thread + variable diameter in every pass, or the variable diameter sections separately after the thread is finished"
+          - t: "Select [Grind Mode](section_1.html#S1D116): **Thread+Change Dia** in every pass, or **Alone Change Dia** to grind the variable diameter ends separately for [Change Dia Times](section_1.html#S1D117) after the normal thread finishes"
+            img: {src: grind_diachange_only.png, h: 300, cap: "Change Dia Times shown when Grind Mode is set to Alone Change Dia"}
   - h3: Segment compensation
     body:
       - p: Can only be used after **Segmental comp. dia./lead** is enabled in the machine configuration
@@ -76,3 +82,21 @@ blocks:
             img: {src: grind_fixture.png, h: 300}
           - Set left and right end, contact position, passes, infeed and speed for fixture grinding, and the fixture dressing parameters
           - Press CYCLE START to grind the fixture; always switch Refine clamp off afterwards
+  - h3: Worm grinding
+    marks: [ifIsExternal, ifIsHasWorm]
+    body:
+      - img: {src: grind_main_worm.png, h: 300}
+      - p: Only on machines with the worm function; switch worm enable to Worm on the grinding screen to grind directly by worm module and pitch circle diameter
+      - steps:
+          - t: Set [worm enable](section_1.html#S1D53) to **Worm** on the grinding screen
+          - t: Enter the [Module](section_1.html#S1D54) from the drawing; Pitch is converted automatically as `π × module`
+          - t: Turn on the **Helix Angle** automatic calculation switch and enter [Pitch Circle](section_1.html#S1D55) to compute the helix angle
+          - t: Dress with the worm profile on the dressing screen, then proceed with normal tool setting and grinding
+  - h3: Loading robot automatic loading/unloading
+    marks: [ifIsHasLoadingArm]
+    body:
+      - p: On machines with a loading robot, enabling the loading robot option in the machine configuration displays **Auto Pair** and **Test** softkeys on the right of the grinding or process selection screen
+      - steps:
+          - "?ifIsExternal: Set [Safe pos.Z](section_1.html#S1D52) (loading position) on the grinding screen so the robot picks and places the workpiece without collision"
+          - After initial setup or fixture changes, light **Test** to dry-run the robot loading/unloading cycle without workpieces; switch **Test** off when done
+          - For production runs, light **Auto Pair** and select **Mass** mode, then press CYCLE START for automatic robot loading/unloading between parts

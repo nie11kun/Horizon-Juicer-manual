@@ -19,7 +19,9 @@ blocks:
           - 手动将 X 轴退到不会干涉的安全位置，记录 X 坐标到 [安全位置.X](section_1.html#S1D14)
           - 移动 Z 轴分别对准螺纹左右两端，记录到 [工件左端.Z](section_1.html#S1D10) 和 [工件右端.Z](section_1.html#S1D11)
           - "?ifIsInternal: 设置 [安全位置.Z](section_1.html#S1D30)（砂轮完全在工件外）"
-          - "?ifIsExternal: 选择 [对刀位置](section_1.html#S1D6)（起点/中点/任意点）"
+          - t: "?ifIsExternal: 选择 [对刀位置](section_1.html#S1D6)（起点对刀/中点对刀/任意点）；需要避开缺牙或台阶时选 **任意点**，再手动移动砂轮到期望位置记录坐标到 [位置](section_1.html#S1D7)"
+            img: {src: grind_main_ext_opts.png, h: 300, cap: "展开对刀位置=任意点与位置坐标（以及对刀类型、螺旋升角=开、上料位置.Z 与机械手软键）"}
+            marks: [ifIsExternal]
           - 点亮操作面板上的 **手动对刀** 键，按 **循环启动**
           - 点亮 **DRF**（手轮）键，选择合适的手轮倍率（×1 / ×10 / ×100），并将进给倍率调到最小
           - "?ifIsExternal: 程序先将 Z 轴移到所选对刀位置，X 轴移到对刀起始位，头架转到加工起始角"

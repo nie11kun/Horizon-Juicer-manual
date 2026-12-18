@@ -265,6 +265,14 @@ blocks:
         '
 - h3: Three-wire measurement and pressure display
   body:
+  - img:
+      src: process_batch_opts.png
+      h: 300
+      cap: "Expanded view: top bar shows Dress Set (Cycle / Starts), current step and Select starting process / loop; bottom left shows the 4 three-wire measurement fields; right bar shows Addon Settings and Y Axis Settings"
+  - img:
+      src: process_batch_pressure.png
+      h: 300
+      cap: "When pressure display is enabled in the machine configuration, Headstock Press. and System Press. appear at the bottom left (shares the same area as three-wire measurement; enable separately)"
   - params:
     - id: S2D19
       name: outer Dia / Measure (three-wire) / ball Dia / Final-H
@@ -337,6 +345,11 @@ blocks:
   - img:
       src: process_yaxis.png
       h: 300
+      cap: "Auto Calculate ON: enter Wheel/A Axis Center Distance and A0 references; Current Actual.Y is read-only"
+  - img:
+      src: process_yaxis_manual.png
+      h: 300
+      cap: "Auto Calculate OFF: centre distance and A0 references are hidden; enter Grinding Actual.Y and Dressing Actual.Y by hand"
   - note: 'For machines with a Y axis (wheel head movable in Y). After it is enabled in the machine configuration, a **Y Axis Settings** softkey appears on the right of the process screen
 
       When the A axis swivels to the helix angle, the wheel centre moves off; the program calculates the Y compensation position from the centre distances so that the grinding point and the dressing point stay centred

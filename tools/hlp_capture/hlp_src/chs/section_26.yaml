@@ -6,6 +6,10 @@ blocks:
   - img:
       src: center_od_grind.png
       h: 300
+  - img:
+      src: center_od_grind_online.png
+      h: 300
+      cap: 机床配置开启外圆在线测量模块后上方显示在线测量开关
   - params:
     - id: S26D1
       marks:
@@ -272,6 +276,10 @@ blocks:
   - img:
       src: center_od_dress.png
       h: 300
+  - img:
+      src: center_od_dress_opts.png
+      h: 300
+      cap: 展开状态：左上显示加工中修整补偿，左下显示头架角度
   - params:
     - id: S26D18
       name: 累计修整量
