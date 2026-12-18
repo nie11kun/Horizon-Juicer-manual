@@ -72,6 +72,8 @@ $$e = \left( R - \frac{D_b}{2} \right) \cdot \sin\left( \frac{\alpha}{180} \cdot
   2. **`右侧高低微调`（`SHAPE_MODEL[89]`，`±0.2 mm`）**：不改圆弧半径的前提下单独上下偏置右半侧（**正值右抬高，负值右降低**）；
   3. **`倒角模式`**（`SHAPE_MODEL[27]`）：选 `0 斜角` 配 **`过渡 1 斜线角度`**（`SHAPE_MODEL[84]`）与 **`过渡 2 斜线长度`**（`SHAPE_MODEL[87]`），或 `1 圆角` 配 **`齿底圆角半径`**（`SHAPE_MODEL[28]`，注意圆角半径需大于滚轮尖端圆弧半径）。
 
+![SinuTrain 双圆弧齿底圆角模式与多线修整扩展栏实拍（Mask9）](../images/sinutrain/hmi_shape_darc_ext.png)
+
 ### 1.4 外磨行星齿与四大标准齿形对照（`Mask2`）
 
 ![SinuTrain 外磨行星齿三列圆弧及偏心参数界面实拍（Mask2）](../images/sinutrain/hmi_shape_planet.png)
@@ -87,7 +89,7 @@ $$e = \left( R - \frac{D_b}{2} \right) \cdot \sin\left( \frac{\alpha}{180} \cdot
 1. **多线（多牙）一体修整**：**仅单滚轮（`DRESSER[3]=0`）支持多线修整**；可一次性在宽砂轮上同时修出 `N` 个等螺距牙槽。在 **机床配置** 将 **`SHAPE_MODEL[6]` / `SHAPE_MODEL[26]` / `SHAPE_MODEL[110]` 置 `1`** 即可分别开放三角/梯形/双圆弧的扩展选项，支持 **`间隔螺距`** 与 **`齿高补偿`**（正值令左侧齿逐个变矮作渐进切入牙；**`牙数` 为只读自动计算值**，超过当前砂轮宽度时将触发报警）。三类齿形的扩展栏变量（`开关 / 齿数 / 间隔螺距 / 齿高补偿`）对应如下：
    - **三角**：`SHAPE_MODEL[8]` / `SHAPE_MODEL[9]` / `SHAPE_MODEL[29]` / `SHAPE_MODEL[73]`；
    - **梯形**：`SHAPE_MODEL[74]` / `SHAPE_MODEL[66]` / `SHAPE_MODEL[75]` / `SHAPE_MODEL[76]`；
-   - **双圆弧**：`SHAPE_MODEL[77]` / `SHAPE_MODEL[67]` / `SHAPE_MODEL[78]` / `SHAPE_MODEL[79]`。
+   - **双圆弧**：`SHAPE_MODEL[77]` / `SHAPE_MODEL[67]` / `SHAPE_MODEL[78]` / `SHAPE_MODEL[79]`（扩展栏界面分布见上方 `Mask9` 实拍图）。
 2. **外部自定义齿形轨迹（`DRESSER[139]` & `D_EXTERNE_SHAPE.SPF` / `D_LINE_TOOL_SHAPE.SPF`）**：
    - 当标准齿形无法满足异形螺杆时，在 **修整配置** 打开 **`外部齿形参数显示`（NC：`DRESSER[110]=1` / HMI：`DRESSER[111]`）**，即可在 **`a_dress.com` `Mask3`** 的 **`外部程序选择`** 切换外挂曲线：
      - **`D_EXTERNE_SHAPE.SPF`（`1 = 外部模式1`）**：左右分开修整，按 `DRESSER[56]` 设定的插补平面（`G17` / `G18` / `G19`）分别以 `DRESSER[44]=0`（右半边）与 `1`（左半边）分段切入，可选 `DRESSER[106]` 关闭外围延长部分；

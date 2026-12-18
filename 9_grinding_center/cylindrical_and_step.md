@@ -39,6 +39,8 @@
 - **`偏转补偿角`（`DRESSER[59]`）**：默认 `0°`（外磨砂轮外圆和侧面均定期修整保持垂直 `90°` 夹角）。若设备采用斜置砂轮且从始至终 **不修端面仅修外圆**，必须填入实际倾斜装配角度，让系统每修一次外圆自动折算补偿左右端面 Z 初始接触坐标；
 - **`外磨修整头架固定角`（开关 `DRESSER[54]` / 角度 `DRESSER[55]`）**：开启 `DRESSER[54]=1` 时，修整外圆砂轮前令头架停转并定向至 `Mask26` 中设置的 **`DRESSER[55]`** 躲避角。
 
+![SinuTrain 外圆金刚笔修整隐藏项实拍：加工中修整补偿与头架固定角（Mask26）](../images/sinutrain/hmi_center_cyl_dress_hidden.png)
+
 ## 4. 外圆台阶一 & 台阶二加工（`Mask33` / `Mask34` & `S_PAR_INI.SPF`）
 
 ![SinuTrain 外圆台阶一独立使能与工艺参数实拍（Mask33）](../images/sinutrain/hmi_center_step1.png)
@@ -58,6 +60,8 @@
 ## 5. 外圆在线量仪闭环控制（`J_GRIND_ONLINE.SPF`）
 
 当设备配有外圆主动量仪，需同时满足 **机床配置开启 `INI[149] = 1`（HMI `INI[150]`）**、**加工选择看板开启 `在线测量`（`TECHNOLOGY[295] = 1` / HMI `TECHNOLOGY[296]`）**，且进入 **半精磨及以上工序阶段（`PROCESS[18] >= 1`，粗磨阶段不使用在线量仪）** 时，由 `J_GRIND_ONLINE.SPF` 执行三段闭环分级进给与退刀：
+
+![SinuTrain 外圆磨削参数页在线测量使能开关实拍（Mask31）](../images/sinutrain/hmi_center_cyl_hidden.png)
 
 1. **快速 IO 参数门槛**：控制器需配合西门子高速输入/输出分配参数 **`MD21220`** / **`MD21230`** 响应量仪微米级到达信号；
 2. **三段分级进给与光磨延时（`INI[116]`～`INI[119]` / HMI：`INI[117]`～`INI[120]`）**：

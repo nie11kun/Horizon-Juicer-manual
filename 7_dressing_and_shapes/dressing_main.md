@@ -22,6 +22,8 @@
   - **行星齿**（`3` 行星齿，仅外螺纹全齿形且开启附加齿形 `DRESSER[114]=1`）：在 `齿形` 下拉框选 `行星齿`，再点击右侧 **`VS8 扩展 → VS1 行星齿`** 进入其参数页（`ifIsOnlyArc` 或成型修整模式下隐藏）；
   - **平面**（`4` 平面）：在 **机床配置 → 修整配置** 开启 `平面修砂轮`（NC：`TECHNOLOGY[431] = 1` / HMI：`TECHNOLOGY[432]`）后自动追加（独立于 `DRESSER[114]`；关闭开关时载入自动回退为 `2 双圆弧`）。
 
+![SinuTrain 外螺纹行星齿选项与 VS8 扩展入口实拍（Mask3）](../images/sinutrain/hmi_dress_ext_planet_vs8.png)
+
 ## 2. 新砂轮 vs 旧砂轮 & 新砂轮插补模式
 
 | 界面参数 | NC 变量 | 工作机理与操作建议 |
@@ -52,6 +54,8 @@
 | **磨削中补偿 / 累计** | `DRESSER[70]` / `DRESSER[71]` | 开启 `DRESSER[58]=1` 后显示在左上区（`-0.5 ~ 0.5 mm`），用于消除热膨胀造成的批产尺寸单向漂移：<br>• **叠加时机与正负号**：仅在 **磨削中自动修整** 时生效（单独修整键不补偿）；每精修一刀直接向 `PROCESS[13]` / `PROCESS[4]` **不带 `GRIND_DIR` 符号地直接相加 `+DRESSER[70]`**（故外螺纹与内螺纹 `-X` 进刀 `WORK[7]=0` 时 `+DRESSER[70]` 表示外退少磨，而内螺纹 `+X` 进刀 `WORK[7]=1` 时 `+DRESSER[70]` 表示多进刀深磨），累计值只读显示在 `DRESSER[71]`；<br>• **清零时机**：新砂轮修整时程序会先从磨削位置扣除 `DRESSER[71]` 再清零，首件手动对刀后亦会自动清零 |
 | **外部齿形扩展栏** | `DRESSER[139]` / `SHAPE_MODEL[0]` / `STRING_ADDON[0]` / `SHAPE_EXTERNAL` / `PROCESS[123]` / `PROCESS[124]` | 开启 `DRESSER[110]=1` 后显现：分别设置 **`外部程序选择`**（`0` 内部集成 / `1` 外部模式1 / `2` 外部模式2）、**`外部程序位置`**（`0` 内部SPF / `1` 后USB / `2` 前USB / `3` CF卡）、`外部程序目录`（`STRING_ADDON[0]`）、`外部程序名`、`齿高`（`PROCESS[123]`）与 **`抬刀`（`PROCESS[124]`，外部连续曲线轨迹抬刀高度 `0～50 mm`）**（详见 [7.3 节](shape_profiles.md)） |
 | **蜗杆专用扩展栏** | `WORM_SHAPE` / `INI[18]` | 配置 `;ifIsHasWorm` 且 **蜗杆使能 `INI[86]=1`** 时显现：设置蜗杆廓形子程序名 `WORM_SHAPE` 与 `蜗杆齿高`（NC：`INI[18]` / HMI：`INI[19]`） |
+
+![SinuTrain 修整参数隐藏扩展项实拍：A 轴修整角、磨削中补偿、成型砂轮与轮廓单独参数（Mask3）](../images/sinutrain/hmi_dress_hidden_params.png)
 
 ![SinuTrain 外部齿形程序扩展栏界面实拍（Mask3，连续轨迹曲线模式）](../images/sinutrain/hmi_dress_external_curve.png)
 
