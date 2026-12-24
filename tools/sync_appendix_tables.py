@@ -4,7 +4,7 @@
 - 10.2 m_codes_and_signals.md (M0~M99 全量 M 代码 + PLC-NC 46 项 + 快速 I/O 14 项)
 - 10.3 config_ui_variables.md (a_setting.com 93+1+9 项 + SUB(UP1..UP9) + Creator 31 项 JSON)
 - 10.4 full_variable_index.md (MGUD.DEF 60 项 + Parameter_Index.md 1,561 项 + 补充 22 项)
-- 10.5 replace_markers.md (66 项 ifIs 条件编译标记 + 占位/文本替换规则 + oneReplace.json 47 项)
+- 10.5 replace_markers.md (66 项 ifIs 条件编译标记 + 占位/文本替换规则 + oneReplace.json 5 项)
 """
 
 import json
@@ -236,7 +236,7 @@ def build_m_codes_and_signals():
     out.append("")
     out.append("## 3. PLC-NC 交换变量全量表（<code>&#36;A_DBB</code> ↔ `DB4900`，共 46 项）")
     out.append("")
-    out.append("> **Sinumerik ONE 跨平台说明**：当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，生成器依据 `oneReplace.json` 自动将老式 <code>&#36;A_DBB[...]</code>、`aDbb[...]` 与 `DB2700` 信号替换为 ONE 平台的 <code>&#36;A_IN[...]</code>、`digitInpVal[...]` 与 `DB10.DBX107.0` / `DB10.DBX107.1`，全量映射对照表见 [10.5 条件编译与字符替换标记全表](replace_markers.md)。")
+    out.append("> **Sinumerik ONE 跨平台说明**：当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，现行 `oneReplace.json`（5 项）已取消常规 <code>&#36;A_DBB[...]</code> / `aDbb[...]` 到 <code>&#36;A_IN[...]</code> / `digitInpVal[...]` 的批量替换，主要将测头接口 `DB2700.DBX1.0` / `DB2700.DBX1.1` 替换为 `DB10.DBX107.0` / `DB10.DBX107.1`（并保留 <code>&#36;A_DBB[200]</code>、`aDbb[200]` 与 CF 卡模板占位项），全量映射对照表见 [10.5 条件编译与字符替换标记全表](replace_markers.md)。")
     out.append("")
     out.append("### 3.1 常规机床互锁与状态交换信号（33 项）")
     out.append("")
@@ -962,7 +962,7 @@ def build_replace_markers():
     out = []
     out.append("# 10.5 条件编译与字符替换标记全表")
     out.append("")
-    out.append("本节对照 `Source_Library/ReplaceMarker.md`、`HorizonJuicerCreator/generatepro.cpp` 与 `oneReplace.json`，完整列出代码生成器执行的全部 **66 项条件编译标记（`;ifIs...`）**、**4 种源码书写语法**、**12 项文本占位/剥离规则** 以及 **47 项 Sinumerik ONE 跨平台替换映射**。")
+    out.append(f"本节对照 `Source_Library/ReplaceMarker.md`、`HorizonJuicerCreator/generatepro.cpp` 与 `oneReplace.json`，完整列出代码生成器执行的全部 **66 项条件编译标记（`;ifIs...`）**、**4 种源码书写语法**、**12 项文本占位/剥离规则** 以及 **{len(one_json)} 项 Sinumerik ONE 跨平台替换映射**。")
     out.append("")
     out.append("## 1. 替换标记编写规范（4 种语法形式）")
     out.append("")
@@ -1001,9 +1001,9 @@ def build_replace_markers():
         out.append(f"| {tgt} | {act} | {val} | {scope} |")
 
     out.append("")
-    out.append("## 4. Sinumerik ONE 跨平台信号替换全表（`oneReplace.json`，共 47 项）")
+    out.append(f"## 4. Sinumerik ONE 跨平台信号替换全表（`oneReplace.json`，共 {len(one_json)} 项）")
     out.append("")
-    out.append("当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，系统自动遍历 `MPF`、`CMA`、`HMI/proj` 与 `System-CF-Card/user`，执行下列 47 项精准文本替换（`CF 卡序列号` 模板测试项已做脱敏处理）：")
+    out.append(f"当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，系统自动遍历 `MPF`、`CMA`、`HMI/proj` 与 `System-CF-Card/user`，执行下列 {len(one_json)} 项精准文本替换（现行版本已取消 <code>&#36;A_DBB[0]</code>～<code>&#36;A_DBB[41]</code> 到 <code>&#36;A_IN[...]</code> 及 `aDbb[0]`～`aDbb[41]` 到 `digitInpVal[...]` 的批量替换，`CF 卡序列号` 模板测试项已做脱敏处理）：")
     out.append("")
     out.append("| 类别 | 原 828D / 840D sl 符号 | 替换为 Sinumerik ONE 符号 | 说明 |")
     out.append("| :--- | :--- | :--- | :--- |")

@@ -52,7 +52,7 @@ blocks:
       name: Operate setting related
       range: see table
       ac: 3
-      text: 'Manual tool setting mode (interpolation / static), manual tool setting angle, non-first part moving directly to initial contact, automatic tool setting device and measuring mode, probe cylinder detection switch, measuring direction, internal thread automatic tool setting mode, etc.
+      text: 'Manual tool setting mode (interpolation / static), manual tool setting angle, non-first part moving directly to initial contact, automatic tool setting device and measuring mode, probe cylinder detection switch, measuring direction, internal thread automatic tool setting mode, external thread rotating directly without retracting on contact, etc.
 
         '
     - id: S7D5

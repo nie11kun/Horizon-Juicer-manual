@@ -78,5 +78,5 @@ SKR7620B(#02-DemoCenter)/
 1. 检查 `NC-Data/MPF/` 下主初始化文件是否已成功命名为 `<机床型号>.MPF`（且文件名不含特殊非法字符）；
 2. 用文本编辑器打开 `NC-Data/MPF/<机床型号>.MPF`，预先根据机床丝杠行程、电机特性调整轴快速/慢速与延时等默认参数（主要位于 `INI[54]`～`INI[65]` 及 `INI[112]`～`INI[115]`，其中 `INI[66]`～`INI[71]` 为功能标志，非速度延时参数）；
 3. 核对 `NC-Data/CMA/` 下是否包含当前配置应有的关键入口（例如勾选了 **磨削中心** 则必有 `A_GRIND_CENTER.SPF`、`H_GRINDING.SPF`、`L_GRINDING.SPF`、`Q_GRINDING.SPF`）；
-4. 若客户机床使用了 `Sinumerik ONE`，抽查一个 `NC-Data/CMA/` 子程序确认 <code>&#36;A_DBB[...]</code> 是否已正确按 `oneReplace.json` 转换为 <code>&#36;A_IN[...]</code> 等目标语句；
+4. 若客户机床使用了 `Sinumerik ONE`，抽查 `System-CF-Card/oem/sinumerik/hmi/proj/a_auto.com` 等文件确认测头地址 `DB2700.DBX1.0` / `DB2700.DBX1.1` 是否已按 `oneReplace.json` 转换为 `DB10.DBX107.0` / `DB10.DBX107.1`；
 5. 导入实机后务必在 `CUSTOM → 扩展菜单 → 机床配置` 解锁后执行一次 **`VS3 → Mask2` 配置重置**（详见 [4.1 节](../4_deployment_and_sinutrain/real_machine_deploy.md)）。

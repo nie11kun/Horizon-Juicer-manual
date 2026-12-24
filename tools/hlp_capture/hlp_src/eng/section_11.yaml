@@ -67,7 +67,7 @@ blocks:
       - table:
           - [Message, Cause and remedy]
           - ["?ifIsExternal: it is to far from measuring head to workpiece!", "No flank detected within 300° forward and backward: check the coincidence position, whether the device is fully extended and whether the part is mounted"]
-          - ["?ifIsExternal: Probe back error,check needed", "The switch sits on a crest and has not left it after 3 forward steps of 5°: check switch position and workpiece"]
+          - ["?ifIsExternal: Probe back error,check needed", "With \"Extend, contact workpiece, rotate directly without retracting\" enabled, the switch sits on a crest and has not left it after 3 forward steps of 10°, or the device fails to move off a flank after 3 backoff attempts: check switch/probe position and workpiece"]
           - ["?ifIsInternal: Error in setting to measuring pisition!", "Inner raceway: no flank found on either side along Z; check that the measuring position Z is inside the groove and measure pos.X goes beyond the bore wall"]
           - ["?ifIsInternal: Measuring failed, check measuring position settings!", "Inner raceway: the switch hits a crest repeatedly (after 5 shifts): check that the measuring position Z is aligned with the thread groove"]
           - ["?ifIsInternal: Error in setting to outer diameter, check again!", "The probe does not find the right face, hole wall or step at the expected position: check work Dia, ball in center.X, ball R and hole Pos.Z"]

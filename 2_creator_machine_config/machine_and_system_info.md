@@ -22,7 +22,7 @@
 | **机床语言** | `lng`：`0` 中文 / `1` 多语言 | `HMI/lng`（`almc_chs.txt` / `almc_eng.txt` / `almc_rus.txt`）在两种模式下均完整拷贝；`lng=0` 仅拷贝 `hlp/chs` 与 `ico800/default/chs` 并移除 `;ifIsENG` 分支；`lng=1` 拷贝完整 `hlp/` 与 `ico800/default/eng`、将 `chs.png` 替换为 `eng.png` 并移除 `;ifIsCHS`，便于现场切换三语显示。 |
 | **数控系统** | `systemMode`：`0` 老版 828D | 将 `cfg/`、`hlp/`、`ico/`（含 `800×600` 的 `ico800`）、`lng/` 写入 `System-CF-Card/oem/sinumerik/hmi/`，而将 `proj/*.com` 写入 `System-CF-Card/siemens/sinumerik/hmi/proj/`（同时配套 `user` 目录）。在 **SinuTrain 4.8 SP4** 中预览测试时**必须选择此模式**。 |
 | | `1` 新版 828D | `proj/*.com` 与 `cfg/`、`hlp/`、`ico/`、`lng/` 全部输出至 `System-CF-Card/oem/sinumerik/hmi/`（不生成 `siemens` 目录，同时配套 `user`），并将 `ico800` 动态缩放转换为 `ico1024`（`1024×768` 体系，其中面板底图按 `1150×622` 等尺寸适配）。 |
-| | `2` Sinumerik ONE | 同样全部输出到 `oem` + `user`，将 `ico800` 动态缩放重命名为 `ico1024`（面板底图适配 `1170×600` 宽屏），并额外执行 `oneReplace.json` 跨平台映射表：<br>① 把传统 <code>&#36;A_DBB[...]</code>、`DB4900` 等信号批量替换为 ONE 的高速输入/输出符号（如 <code>&#36;A_IN[...]</code>、`digitInpVal[...]`）；<br>② 适配 `DB10.DBX107.0` / `DB10.DBX107.1` 系统信号。 |
+| | `2` Sinumerik ONE | 同样全部输出到 `oem` + `user`，将 `ico800` 动态缩放重命名为 `ico1024`（面板底图适配 `1170×600` 宽屏），并额外执行 `oneReplace.json` 平台替换（核心将测头信号 `DB2700.DBX1.0` / `DB2700.DBX1.1` 适配为 `DB10.DBX107.0` / `DB10.DBX107.1`，并保留测试模板与 <code>&#36;A_DBB[200]</code> 占位项；常规 <code>&#36;A_DBB[...]</code> 保持不变，不再批量替换为 <code>&#36;A_IN[...]</code>）。 |
 | **界面模式** | `hmiMode`：`0` 标准 / `1` 兼容 | `0 标准`：保留图标文件引用（如 `\S_003.png`）与完整软键属性（`,pa0`、`],ac`）；<br>`1 兼容`：剥离 `["\*.png",` 图标引用与 `,pa0` 修饰属性，并将 `],ac` 替换为 `,ac`（**仍完整保留 `,ac` 访问权限等级**），用于兼容部分老固件 EasyScreen 解析器。 |
 
 ## 3. 代码处理与扩展功能开关

@@ -327,7 +327,7 @@ def build_option_tree():
             "• 数控系统：",
             "  ├─ 老版 828D：proj->siemens, ico800",
             "  ├─ 新版 828D：proj->oem, ico1024",
-            "  └─ Sinumerik ONE：oneReplace 替换+$A_IN",
+            "  └─ Sinumerik ONE：proj->oem, oneReplace(DB10)",
             "• 附加项：机械手、后期加密、删除厂商标识图",
         ],
         border="#7c3aed", header_fill="#6d28d9", title_size=18, body_size=16,

@@ -18,7 +18,7 @@
 - **支持的目标数控系统**：
   - **SINUMERIK 828D（老版）**：使用 `siemens` 系统层级目录与 `ico800` 图标集，兼容 SinuTrain `840D sl 4.8 SP4` 仿真预览。
   - **SINUMERIK 828D（新版）**：使用 `oem` 系统层级目录与 `ico1024`（`1024×768` / `1280×768`）高清界面图标集。
-  - **SINUMERIK ONE**：自动启用 `oneReplace.json` 规则集，将老架构 <code>&#36;A_DBB[...]</code> 信号映射为 <code>&#36;A_IN[...]</code> / `digitInpVal` 等新平台接口，并适配 `DB10.DBX107.0/1` 及 `1170×600` 宽屏 `ico1024` 图示资源。
+  - **SINUMERIK ONE**：自动启用 `oneReplace.json` 规则集（主要完成测头接口 `DB2700.DBX1.0/1` → `DB10.DBX107.0/1` 等平台替换，已取消常规 <code>&#36;A_DBB[...]</code> 到 <code>&#36;A_IN[...]</code> 的批量映射）并适配 `1170×600` 宽屏 `ico1024` 图示资源。
   - **SINUMERIK 840D sl / SinuTrain 4.8 SP4 仿真环境**：支持将生成包内 `System-CF-Card` 目录直接导入仿真 `hmi` 目录，实现真机同款界面联动预览与调试。
 
 ## 3. 全书结构总览

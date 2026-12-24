@@ -1,15 +1,15 @@
 # 10.4 全量全局变量与 R 参数索引表
 
-本节汇集 `MGUD.DEF` 全部 60 条自定义全局变量声明、`Parameter_Index.md` 全部 30 个分类共 1,554 条变量明细（对应 `Parameter_Index.md` 全部 1,562 个非空表格行中的 8 个子分组标题与 1,554 个独立条目），以及 `Parameter_Index.md` 未展开的 22 项系统/备份统计变量。
+本节汇集 `MGUD.DEF` 全部 60 条自定义全局变量声明、`Parameter_Index.md` 全部 30 个分类共 1,555 条变量明细（对应 `Parameter_Index.md` 全部 1,563 个非空表格行中的 8 个子分组标题与 1,555 个独立条目），以及 `Parameter_Index.md` 未展开的 22 项系统/备份统计变量。
 
 > **0-based（NC）与 1-based（HMI ACX）下标偏移铁律**：<br>• `.SPF` / `.MPF` 子程序、`MGUD.DEF` 与 `Parameter_Index.md` 使用 **0-based** 下标（例如 `DRESSER[0]`、`INI[36]`）；<br>• EasyScreen `.com` 界面脚本（`/NC/_N_NC_GD2_ACX/...`）使用 **1-based** 下标（**HMI 下标 = NC 下标 + 1**，例如 `DRESSER[1]`、`INI[37]`）；<br>• `MGUD.DEF` 自定义变量名超过 60 个，激活前必须确保通用机床数据 **`MD18120 >= 70`**。若将早期 `TECHNOLOGY[420]` 控制器升级至 `TECHNOLOGY[500]` 新版 `MGUD.DEF`，激活前务必先备份原 GUD 数据，激活后执行 `VS3 重置数据` 并恢复业务参数。
 
 ### 快速分类导航目录
 
 - [1. `MGUD.DEF` 全局变量声明总表（60 项）](#mgud-def-list)
-- **2. `Parameter_Index.md` 全量明细（30 类 / 1,554 项）**：
+- **2. `Parameter_Index.md` 全量明细（30 类 / 1,555 项）**：
   - **信号与 I/O**：[PLC_NC交换变量（33 项）](#pi-sec-1) · [与桁架机器人交互相关的信号（13 项）](#pi-sec-2) · [快速输入输出信号（8 项）](#pi-sec-3) · [自动测量信号（6 项）](#pi-sec-4)
-  - **核心磨削与修整**：[修整主参数(DRESSER)（146 项）](#pi-sec-5) · [初始化参数(INI)（163 项）](#pi-sec-6) · [对刀(TOOL_SET)（70 项）](#pi-sec-7) · [滚轮参数(WHEEL)（20 项）](#pi-sec-8) · [磨削参数(GRIND)（10 项）](#pi-sec-9)
+  - **核心磨削与修整**：[修整主参数(DRESSER)（146 项）](#pi-sec-5) · [初始化参数(INI)（163 项）](#pi-sec-6) · [对刀(TOOL_SET)（71 项）](#pi-sec-7) · [滚轮参数(WHEEL)（20 项）](#pi-sec-8) · [磨削参数(GRIND)（10 项）](#pi-sec-9)
   - **工艺与 R 参数**：[工序基本参数（130 项）](#pi-sec-10) · [工艺表格参数（433 项）](#pi-sec-11) · [DIY参数（14 项）](#pi-sec-12) · [工件头数参数（8 项）](#pi-sec-13) · [当前磨削次数参数（10 项）](#pi-sec-14) · [修整进给量参数（29 项）](#pi-sec-15) · [修整速度参数（29 项）](#pi-sec-16) · [修整轮线速度参数（35 项）](#pi-sec-17) · [磨削修整次数参数（29 项）](#pi-sec-18) · [R参数使用情况（7 项）](#pi-sec-19) · [内螺纹反相孔倒角参数（28 项）](#pi-sec-20) · [内螺纹夹具自磨R参数版程序参数（22 项）](#pi-sec-21) · [蜗杆用R参数（23 项）](#pi-sec-22)
   - **齿形与寿命台账**：[通用齿形模型变量（78 项）](#pi-sec-23) · [SHAPE MODEL（136 项）](#pi-sec-24) · [RING GROOVE（31 项）](#pi-sec-25) · [SCREW TAP（19 项）](#pi-sec-26) · [SERVICE_LIFE（15 项）](#pi-sec-27) · [SERVICE_LIFE_TXT（7 项）](#pi-sec-28) · [DRESS_WHEEL_NUM（1 项）](#pi-sec-29) · [DRESS_WHEEL_DATE（1 项）](#pi-sec-30)
 - [3. `MGUD.DEF` 补充系统与备份变量表（22 项）](#mgud-extra-vars)
@@ -496,7 +496,7 @@
 
 <a id="pi-sec-7"></a>
 
-### 2.7 对刀(TOOL_SET)（70 项）
+### 2.7 对刀(TOOL_SET)（71 项）
 
 | NC 变量（0-based） | HMI 引用（1-based） | 变量含义 | 备注 |
 | :--- | :--- | :--- | :--- |
@@ -570,6 +570,7 @@
 | `TOOL_SET[67]` | `TOOL_SET[68]` | 变螺距工件：位置1位置2相对c旋转角度 | — |
 | `TOOL_SET[68]` | `TOOL_SET[69]` | 磨削中心：自动对刀标记 | — |
 | `TOOL_SET[69]` | `TOOL_SET[70]` | 自动对刀-旋转轴慢速测量速度 | — |
+| `TOOL_SET[70]` | `TOOL_SET[71]` | 自动对刀-外螺纹-测头对刀-弹出后碰到工件是否不回退直接旋转角度(0否1是) | — |
 
 <a id="pi-sec-8"></a>
 

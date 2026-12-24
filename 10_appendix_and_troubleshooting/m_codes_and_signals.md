@@ -126,7 +126,7 @@
 
 ## 3. PLC-NC 交换变量全量表（<code>&#36;A_DBB</code> ↔ `DB4900`，共 46 项）
 
-> **Sinumerik ONE 跨平台说明**：当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，生成器依据 `oneReplace.json` 自动将老式 <code>&#36;A_DBB[...]</code>、`aDbb[...]` 与 `DB2700` 信号替换为 ONE 平台的 <code>&#36;A_IN[...]</code>、`digitInpVal[...]` 与 `DB10.DBX107.0` / `DB10.DBX107.1`，全量映射对照表见 [10.5 条件编译与字符替换标记全表](replace_markers.md)。
+> **Sinumerik ONE 跨平台说明**：当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，现行 `oneReplace.json`（5 项）已取消常规 <code>&#36;A_DBB[...]</code> / `aDbb[...]` 到 <code>&#36;A_IN[...]</code> / `digitInpVal[...]` 的批量替换，主要将测头接口 `DB2700.DBX1.0` / `DB2700.DBX1.1` 替换为 `DB10.DBX107.0` / `DB10.DBX107.1`（并保留 <code>&#36;A_DBB[200]</code>、`aDbb[200]` 与 CF 卡模板占位项），全量映射对照表见 [10.5 条件编译与字符替换标记全表](replace_markers.md)。
 
 ### 3.1 常规机床互锁与状态交换信号（33 项）
 

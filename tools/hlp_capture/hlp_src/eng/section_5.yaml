@@ -42,7 +42,7 @@ blocks:
       h: 300
   - note: 'External thread machines detect the thread flanks of the workpiece with a proximity switch and/or a probe. Sequence:
 
-      **Proximity switch**: the C axis first turns to 0° and the switch extends; if it sits exactly on a thread crest, the C axis turns forward 5° at a time to leave the crest (at most 3 times; if it still cannot leave, the machine stops with "Probe back error,check needed"), then searches one flank turning forward and one turning backward (up to 300° each); the middle of the two flank angles is the groove centre
+      **Proximity switch**: the C axis first turns to 0° and the switch extends; if it sits exactly on a thread crest, by default the switch retracts, the C axis turns forward 20° and the switch extends again until it clears the crest (after **Extend, contact workpiece, rotate directly without retracting** is enabled in the machine configuration, it instead turns forward 10° at a time without retracting, at most 3 times; if it still cannot leave, the machine stops with "Probe back error,check needed"), then searches one flank turning forward and one turning backward (up to 300° each); the middle of the two flank angles is the groove centre
 
       **Probe**: with both switch and probe, the switch measures coarsely first, then the C axis turns from the switch result by the angle converted from Probe-Switch Dis. and the probe measures precisely; the probe result is used. With a probe only, measuring starts from the angle recorded at the last tool setting. After extending, the probe also searches both flanks forward and backward and takes the middle
 
@@ -170,7 +170,7 @@ blocks:
       h: 300
   - note: 'Sequence: Z to Meas Init Pos.Z, C to measuring Ang.C, switch extends; X to Meas Init Pos.X, Z to measuring position Z; X moves towards measure pos.X (the switch must now be inside a thread groove, without signal), then Z moves first left, then right (up to 2 pitches each) until it touches both flanks of the groove; the middle is the groove centre, from which the start angle is calculated
 
-      If the switch touches a crest while moving towards measure pos.X: by default it moves 1/4 pitch along Z to leave the crest and then searches the groove; after **Inner raceway measurement - retract before lateral move on contact** is enabled in the machine configuration, it instead returns to Meas Init Pos.X, shifts 1/8 pitch along Z and tries again, up to 5 times; if this still fails the machine stops with "测量失败, 请检查测量位置设置是否合适" (measurement failed, check the measuring position settings; this message is shown in Chinese)
+      If the switch touches a crest while moving towards measure pos.X: by default it moves 1/4 pitch along Z to leave the crest and then searches the groove; after **Inner raceway measurement - retract before lateral move on contact** is enabled in the machine configuration, it instead returns to Meas Init Pos.X, shifts 1/8 pitch along Z and tries again, up to 5 times; if this still fails the machine stops with "Measuring failed, check measuring position settings!"
 
       If no flank is found on both sides the alarm "Error in setting to measuring pisition!" appears (check measure pos.X)
 

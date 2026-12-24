@@ -1,6 +1,6 @@
 # 10.5 条件编译与字符替换标记全表
 
-本节对照 `Source_Library/ReplaceMarker.md`、`HorizonJuicerCreator/generatepro.cpp` 与 `oneReplace.json`，完整列出代码生成器执行的全部 **66 项条件编译标记（`;ifIs...`）**、**4 种源码书写语法**、**12 项文本占位/剥离规则** 以及 **47 项 Sinumerik ONE 跨平台替换映射**。
+本节对照 `Source_Library/ReplaceMarker.md`、`HorizonJuicerCreator/generatepro.cpp` 与 `oneReplace.json`，完整列出代码生成器执行的全部 **66 项条件编译标记（`;ifIs...`）**、**4 种源码书写语法**、**12 项文本占位/剥离规则** 以及 **5 项 Sinumerik ONE 跨平台替换映射**。
 
 ## 1. 替换标记编写规范（4 种语法形式）
 
@@ -140,56 +140,14 @@
 | `;...` 行末/单行注释 | 正则删除为 `;` | 当 `ifRemoveComments == 0` 时保留 `;*` 与 `;"`、删除普通注释 | `.com` / `.spf` / `.mpf` |
 | 文件名 `INFO_INIT.MPF` | 重命名主程序 | 重命名为 `<规范化 machineName>.MPF`（`×`/`*` → `x`、`/` → `_`） | `NC-Data/MPF/` |
 
-## 4. Sinumerik ONE 跨平台信号替换全表（`oneReplace.json`，共 47 项）
+## 4. Sinumerik ONE 跨平台信号替换全表（`oneReplace.json`，共 5 项）
 
-当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，系统自动遍历 `MPF`、`CMA`、`HMI/proj` 与 `System-CF-Card/user`，执行下列 47 项精准文本替换（`CF 卡序列号` 模板测试项已做脱敏处理）：
+当 `HorizonJuicerCreator` 选择 **数控系统 = `2 Sinumerik ONE`** 时，系统自动遍历 `MPF`、`CMA`、`HMI/proj` 与 `System-CF-Card/user`，执行下列 5 项精准文本替换（现行版本已取消 <code>&#36;A_DBB[0]</code>～<code>&#36;A_DBB[41]</code> 到 <code>&#36;A_IN[...]</code> 及 `aDbb[0]`～`aDbb[41]` 到 `digitInpVal[...]` 的批量替换，`CF 卡序列号` 模板测试项已做脱敏处理）：
 
 | 类别 | 原 828D / 840D sl 符号 | 替换为 Sinumerik ONE 符号 | 说明 |
 | :--- | :--- | :--- | :--- |
-| NC 快速交换位 | <code>&#36;A_DBB[0]</code> | <code>&#36;A_IN[12]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[1]</code> | <code>&#36;A_IN[13]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[2]</code> | <code>&#36;A_IN[14]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[3]</code> | <code>&#36;A_IN[16]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[4]</code> | <code>&#36;A_IN[17]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[5]</code> | <code>&#36;A_IN[9]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[6]</code> | <code>&#36;A_IN[18]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[7]</code> | <code>&#36;A_IN[19]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[8]</code> | <code>&#36;A_IN[20]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[9]</code> | <code>&#36;A_IN[21]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[10]</code> | <code>&#36;A_IN[22]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[12]</code> | <code>&#36;A_IN[30]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[13]</code> | <code>&#36;A_IN[31]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[14]</code> | <code>&#36;A_IN[25]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[16]</code> | <code>&#36;A_IN[32]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[17]</code> | <code>&#36;A_IN[8]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[20]</code> | <code>&#36;A_IN[23]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[21]</code> | <code>&#36;A_IN[24]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[24]</code> | <code>&#36;A_IN[26]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[25]</code> | <code>&#36;A_IN[29]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[40]</code> | <code>&#36;A_IN[6]</code> | 映射 ONE 高速输入通道 |
-| NC 快速交换位 | <code>&#36;A_DBB[41]</code> | <code>&#36;A_IN[7]</code> | 映射 ONE 高速输入通道 |
-| HMI XML / 状态变量 | `aDbb[0]` | `digitInpVal[12]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[1]` | `digitInpVal[13]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[2]` | `digitInpVal[14]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[3]` | `digitInpVal[16]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[4]` | `digitInpVal[17]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[5]` | `digitInpVal[9]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[6]` | `digitInpVal[18]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[7]` | `digitInpVal[19]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[8]` | `digitInpVal[20]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[9]` | `digitInpVal[21]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[10]` | `digitInpVal[22]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[12]` | `digitInpVal[30]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[13]` | `digitInpVal[31]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[14]` | `digitInpVal[25]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[16]` | `digitInpVal[32]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[17]` | `digitInpVal[8]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[20]` | `digitInpVal[23]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[21]` | `digitInpVal[24]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[24]` | `digitInpVal[26]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[25]` | `digitInpVal[29]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[40]` | `digitInpVal[6]` | 映射 `digitInpVal` 数组 |
-| HMI XML / 状态变量 | `aDbb[41]` | `digitInpVal[7]` | 映射 `digitInpVal` 数组 |
+| NC 快速交换位（保留占位项） | <code>&#36;A_DBB[200]</code> | <code>&#36;A_IN[200]</code> | 映射示例/保留占位项，常规 <code>&#36;A_DBB</code> 已不再替换 |
+| HMI XML / 状态变量（保留占位项） | `aDbb[200]` | `digitInpVal[200]` | 映射示例/保留占位项，常规 `aDbb` 已不再替换 |
 | CF 卡硬件序列号模板 | `<828D 测试 CF 卡序列号（已脱敏）>` | `<ONE 测试 CF 卡序列号（已脱敏）>` | 仅用于出厂模板匹配替换 |
 | 测头接口 PLC 地址 | `DB2700.DBX1.0` | `DB10.DBX107.0` | ONE 测头实时状态位 |
 | 测头接口 PLC 地址 | `DB2700.DBX1.1` | `DB10.DBX107.1` | ONE 测头实时状态位 |
