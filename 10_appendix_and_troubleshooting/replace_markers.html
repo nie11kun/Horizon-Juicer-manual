@@ -768,7 +768,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="105-条件编译与字符替换标记全表">10.5 条件编译与字符替换标记全表</h1>
-<p>本节对照 <code>Source_Library/ReplaceMarker.md</code>、<code>HorizonJuicerCreator/generatepro.cpp</code> 与 <code>oneReplace.json</code>，完整列出代码生成器执行的全部 <strong>66 项条件编译标记（<code>;ifIs...</code>）</strong>、<strong>4 种源码书写语法</strong>、<strong>12 项文本占位/剥离规则</strong> 以及 <strong>47 项 Sinumerik ONE 跨平台替换映射</strong>。</p>
+<p>本节对照 <code>Source_Library/ReplaceMarker.md</code>、<code>HorizonJuicerCreator/generatepro.cpp</code> 与 <code>oneReplace.json</code>，完整列出代码生成器执行的全部 <strong>66 项条件编译标记（<code>;ifIs...</code>）</strong>、<strong>4 种源码书写语法</strong>、<strong>12 项文本占位/剥离规则</strong> 以及 <strong>5 项 Sinumerik ONE 跨平台替换映射</strong>。</p>
 <h2 id="1-替换标记编写规范（4-种语法形式）">1. 替换标记编写规范（4 种语法形式）</h2>
 <p>当 <code>HorizonJuicerCreator</code> 判定某项特性 <strong>不适用</strong> 于当前配置时，会按正则匹配并把整行或整块替换为保留占位符（NC/HMI 文件替换为分号 <code>;</code>，在线帮助 HTML 替换为 <code>&lt;!--removed--&gt;</code>）：</p>
 <table>
@@ -1396,8 +1396,8 @@
 </tr>
 </tbody>
 </table>
-<h2 id="4-sinumerik-one-跨平台信号替换全表（onereplacejson，共-47-项）">4. Sinumerik ONE 跨平台信号替换全表（<code>oneReplace.json</code>，共 47 项）</h2>
-<p>当 <code>HorizonJuicerCreator</code> 选择 <strong>数控系统 = <code>2 Sinumerik ONE</code></strong> 时，系统自动遍历 <code>MPF</code>、<code>CMA</code>、<code>HMI/proj</code> 与 <code>System-CF-Card/user</code>，执行下列 47 项精准文本替换（<code>CF 卡序列号</code> 模板测试项已做脱敏处理）：</p>
+<h2 id="4-sinumerik-one-跨平台信号替换全表（onereplacejson，共-5-项）">4. Sinumerik ONE 跨平台信号替换全表（<code>oneReplace.json</code>，共 5 项）</h2>
+<p>当 <code>HorizonJuicerCreator</code> 选择 <strong>数控系统 = <code>2 Sinumerik ONE</code></strong> 时，系统自动遍历 <code>MPF</code>、<code>CMA</code>、<code>HMI/proj</code> 与 <code>System-CF-Card/user</code>，执行下列 5 项精准文本替换（现行版本已取消 <code>$A_DBB[0]</code>～<code>$A_DBB[41]</code> 到 <code>$A_IN[...]</code> 及 <code>aDbb[0]</code>～<code>aDbb[41]</code> 到 <code>digitInpVal[...]</code> 的批量替换，<code>CF 卡序列号</code> 模板测试项已做脱敏处理）：</p>
 <table>
 <thead>
 <tr>
@@ -1409,268 +1409,16 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[0]</code></td>
-<td style="text-align:left"><code>$A_IN[12]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
+<td style="text-align:left">NC 快速交换位（保留占位项）</td>
+<td style="text-align:left"><code>$A_DBB[200]</code></td>
+<td style="text-align:left"><code>$A_IN[200]</code></td>
+<td style="text-align:left">映射示例/保留占位项，常规 <code>$A_DBB</code> 已不再替换</td>
 </tr>
 <tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[1]</code></td>
-<td style="text-align:left"><code>$A_IN[13]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[2]</code></td>
-<td style="text-align:left"><code>$A_IN[14]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[3]</code></td>
-<td style="text-align:left"><code>$A_IN[16]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[4]</code></td>
-<td style="text-align:left"><code>$A_IN[17]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[5]</code></td>
-<td style="text-align:left"><code>$A_IN[9]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[6]</code></td>
-<td style="text-align:left"><code>$A_IN[18]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[7]</code></td>
-<td style="text-align:left"><code>$A_IN[19]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[8]</code></td>
-<td style="text-align:left"><code>$A_IN[20]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[9]</code></td>
-<td style="text-align:left"><code>$A_IN[21]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[10]</code></td>
-<td style="text-align:left"><code>$A_IN[22]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[12]</code></td>
-<td style="text-align:left"><code>$A_IN[30]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[13]</code></td>
-<td style="text-align:left"><code>$A_IN[31]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[14]</code></td>
-<td style="text-align:left"><code>$A_IN[25]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[16]</code></td>
-<td style="text-align:left"><code>$A_IN[32]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[17]</code></td>
-<td style="text-align:left"><code>$A_IN[8]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[20]</code></td>
-<td style="text-align:left"><code>$A_IN[23]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[21]</code></td>
-<td style="text-align:left"><code>$A_IN[24]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[24]</code></td>
-<td style="text-align:left"><code>$A_IN[26]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[25]</code></td>
-<td style="text-align:left"><code>$A_IN[29]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[40]</code></td>
-<td style="text-align:left"><code>$A_IN[6]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">NC 快速交换位</td>
-<td style="text-align:left"><code>$A_DBB[41]</code></td>
-<td style="text-align:left"><code>$A_IN[7]</code></td>
-<td style="text-align:left">映射 ONE 高速输入通道</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[0]</code></td>
-<td style="text-align:left"><code>digitInpVal[12]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[1]</code></td>
-<td style="text-align:left"><code>digitInpVal[13]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[2]</code></td>
-<td style="text-align:left"><code>digitInpVal[14]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[3]</code></td>
-<td style="text-align:left"><code>digitInpVal[16]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[4]</code></td>
-<td style="text-align:left"><code>digitInpVal[17]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[5]</code></td>
-<td style="text-align:left"><code>digitInpVal[9]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[6]</code></td>
-<td style="text-align:left"><code>digitInpVal[18]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[7]</code></td>
-<td style="text-align:left"><code>digitInpVal[19]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[8]</code></td>
-<td style="text-align:left"><code>digitInpVal[20]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[9]</code></td>
-<td style="text-align:left"><code>digitInpVal[21]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[10]</code></td>
-<td style="text-align:left"><code>digitInpVal[22]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[12]</code></td>
-<td style="text-align:left"><code>digitInpVal[30]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[13]</code></td>
-<td style="text-align:left"><code>digitInpVal[31]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[14]</code></td>
-<td style="text-align:left"><code>digitInpVal[25]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[16]</code></td>
-<td style="text-align:left"><code>digitInpVal[32]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[17]</code></td>
-<td style="text-align:left"><code>digitInpVal[8]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[20]</code></td>
-<td style="text-align:left"><code>digitInpVal[23]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[21]</code></td>
-<td style="text-align:left"><code>digitInpVal[24]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[24]</code></td>
-<td style="text-align:left"><code>digitInpVal[26]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[25]</code></td>
-<td style="text-align:left"><code>digitInpVal[29]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[40]</code></td>
-<td style="text-align:left"><code>digitInpVal[6]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
-</tr>
-<tr>
-<td style="text-align:left">HMI XML / 状态变量</td>
-<td style="text-align:left"><code>aDbb[41]</code></td>
-<td style="text-align:left"><code>digitInpVal[7]</code></td>
-<td style="text-align:left">映射 <code>digitInpVal</code> 数组</td>
+<td style="text-align:left">HMI XML / 状态变量（保留占位项）</td>
+<td style="text-align:left"><code>aDbb[200]</code></td>
+<td style="text-align:left"><code>digitInpVal[200]</code></td>
+<td style="text-align:left">映射示例/保留占位项，常规 <code>aDbb</code> 已不再替换</td>
 </tr>
 <tr>
 <td style="text-align:left">CF 卡硬件序列号模板</td>
@@ -1731,7 +1479,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"10.5 条件编译与字符替换标记全表","level":"5.1.5","depth":2,"previous":{"title":"10.4 全量全局变量与 R 参数索引表","level":"5.1.4","depth":2,"path":"10_appendix_and_troubleshooting/full_variable_index.md","ref":"10_appendix_and_troubleshooting/full_variable_index.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"10_appendix_and_troubleshooting/replace_markers.md","mtime":"2026-12-18T08:20:57.151Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-18T08:21:00.188Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"10.5 条件编译与字符替换标记全表","level":"5.1.5","depth":2,"previous":{"title":"10.4 全量全局变量与 R 参数索引表","level":"5.1.4","depth":2,"path":"10_appendix_and_troubleshooting/full_variable_index.md","ref":"10_appendix_and_troubleshooting/full_variable_index.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex","image-lightbox"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"image-lightbox":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":11,"fontFamily":"Microsoft YaHei","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":48,"left":48,"top":48,"bottom":48},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Horizon-Juicer & HorizonJuicerCreator 用户与工程指南","language":"zh-hans","gitbook":"*","description":"HorizonJuicerCreator 配置软件与 Horizon-Juicer 西门子数控磨削程序包完整用户手册"},"file":{"path":"10_appendix_and_troubleshooting/replace_markers.md","mtime":"2026-12-24T03:44:57.828Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-24T03:45:03.732Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
