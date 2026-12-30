@@ -93,7 +93,7 @@ def build_cover():
     draw.rounded_rectangle([(120, 1580), (1480, 1890)], radius=18, fill="#0f172a", outline="#1e3a8a", width=2)
     draw.text((165, 1625), "适用版本与部署平台", fill="#38bdf8", font=load_font(34, bold=True))
     specs = (
-        "• 配置工作台版本：HorizonJuicerCreator v3.29.0\n"
+        "• 配置工作台版本：HorizonJuicerCreator v3.30.0\n"
         "• 适配数控系统：SINUMERIK 828D (老版/新版) / 840D sl / SINUMERIK ONE\n"
         "• 仿真验证平台：SinuTrain for SINUMERIK Operate 4.8 SP4\n"
         "• 交付范围：配置生成指南 · 实机与 SinuTrain 部署 · HMI 画面与 NC 工艺全书"
@@ -150,7 +150,7 @@ def build_arch_diagram():
     f_h1 = load_font(30, bold=True)
     f_sub = load_font(18)
     draw.text((50, 28), "Horizon-Juicer 全流程工程架构：从源码库裁剪定制到实机 / SinuTrain 部署", fill="#0f172a", font=f_h1)
-    draw.text((50, 72), "Source_Library -> HorizonJuicerCreator (v3.29.0) -> NC-Data + System-CF-Card -> SINUMERIK / SinuTrain", fill="#64748b", font=f_sub)
+    draw.text((50, 72), "Source_Library -> HorizonJuicerCreator (v3.30.0) -> NC-Data + System-CF-Card -> SINUMERIK / SinuTrain", fill="#64748b", font=f_sub)
 
     draw_box(
         draw, 40, 140, 340, 320,

@@ -463,7 +463,7 @@ blocks:
 
         **Internal integration**: uses the built-in profiles (triangle, trapezoid, arc, etc.)
 
-        **external mode1**: calls an external profile program, left and right flanks dressed separately
+        **external mode1**: calls an external profile program; use [Profile Mode](#S3D33) to choose Single (left and right flanks dressed separately) or Multi (single call for multi-rib dressing)
 
         **external mode2**: calls an external profile program as a continuous path with tool radius compensation
 
@@ -478,6 +478,22 @@ blocks:
 
         '
       var: SHAPE_MODEL[1]、STRING_ADDON[1]、SHAPE_EXTERNAL
+    - id: S3D33
+      name: Profile Mode
+      range: Single / Multi
+      var: DRESSER[143]
+      ac: 4
+      imgs:
+      - src: dress_main_ext_shape_mode1.png
+        h: 300
+        cap: "With shape mode choice = external mode1, Profile Mode (Single / Multi) is shown on the bottom line"
+      text: 'Shown only when **shape mode choice** = **external mode1**
+
+        **Single**: applies right and left roller contact offsets separately to call the external profile program for each flank, then finishes the outer contour segments
+
+        **Multi**: applies the coordinate offset at the right-side roller contact position and calls the external profile program once for multi-rib dressing, without separate left/right flank calls or outer contour segments
+
+        '
     - id: S3D29
       name: Tooth height / Raise the Wheel
       range: 0~50

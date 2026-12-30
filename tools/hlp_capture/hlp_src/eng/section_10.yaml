@@ -118,11 +118,12 @@ blocks:
           - t: Multi-rib grinding finishes multiple starts per pass and triggers dressing counts by cycle
   - h3: External profile program dressing
     body:
-      - img: {src: dress_main_ext_shape.png, h: 300}
+      - img: {src: dress_main_ext_shape_mode1.png, h: 300, cap: "external mode1: Profile Mode (Single / Multi) on the bottom line"}
+      - img: {src: dress_main_ext_shape.png, h: 300, cap: "external mode2: Tooth height and Raise the Wheel on the bottom line"}
       - p: After enabling the external profile program in the machine configuration, [shape mode choice](section_3.html#S3D27) appears at bottom left of the dressing screen to call custom external profile subroutines
       - steps:
           - t: Set [ext program path / ext program dir / external shape name](section_3.html#S3D28); supports Internal SPF, Front USB, CF card, and Back USB (requires logical drive configured as //DEV_3)
-          - t: "**external mode1**: calls external profile subroutines separately for left and right flanks, then finishes the outer contour"
+          - t: "**external mode1**: choose **Single** (calls the external profile subroutine separately for right and left flanks, then finishes the outer contour) or **Multi** (sets the coordinate offset at the right-side contact position and calls the external profile subroutine once for multi-rib dressing, without separate outer contour segments) in [Profile Mode](section_3.html#S3D33)"
           - t: "**external mode2**: continuous path with cutter radius compensation; create the corresponding tool offset in advance, activate radius compensation inside the external path subroutine, and set [Tooth height / Raise the Wheel](section_3.html#S3D29) (verify the path in dry run first before actual dressing)"
   - h3: Worm profile dressing
     marks: [ifIsExternal, ifIsHasWorm]

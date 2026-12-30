@@ -52,10 +52,12 @@
 | **最大磨削直径** | `DRESSER[49]` | *内螺纹（`;ifIsInternal`）显示*：限制砂轮能顺利进入工件内孔的最大直径（**须设 `<= 新砂轮直径 - 0.2 mm`**）；加工前若当前直径大于此值则触发 **3 号报警** |
 | **修整角度（A 轴）** | `INI[153]` | 需配 `A` 轴并开启 `INI[154]=1` 后在左上角出现，范围 `-90° ~ 90°`（默认 `0°`）；当磨削大导程/大螺旋升角需要消除干涉修整时设入该角度 |
 | **磨削中补偿 / 累计** | `DRESSER[70]` / `DRESSER[71]` | 开启 `DRESSER[58]=1` 后显示在左上区（`-0.5 ~ 0.5 mm`），用于消除热膨胀造成的批产尺寸单向漂移：<br>• **叠加时机与正负号**：仅在 **磨削中自动修整** 时生效（单独修整键不补偿）；每精修一刀直接向 `PROCESS[13]` / `PROCESS[4]` **不带 `GRIND_DIR` 符号地直接相加 `+DRESSER[70]`**（故外螺纹与内螺纹 `-X` 进刀 `WORK[7]=0` 时 `+DRESSER[70]` 表示外退少磨，而内螺纹 `+X` 进刀 `WORK[7]=1` 时 `+DRESSER[70]` 表示多进刀深磨），累计值只读显示在 `DRESSER[71]`；<br>• **清零时机**：新砂轮修整时程序会先从磨削位置扣除 `DRESSER[71]` 再清零，首件手动对刀后亦会自动清零 |
-| **外部齿形扩展栏** | `DRESSER[139]` / `SHAPE_MODEL[0]` / `STRING_ADDON[0]` / `SHAPE_EXTERNAL` / `PROCESS[123]` / `PROCESS[124]` | 开启 `DRESSER[110]=1` 后显现：分别设置 **`外部程序选择`**（`0` 内部集成 / `1` 外部模式1 / `2` 外部模式2）、**`外部程序位置`**（`0` 内部SPF / `1` 后USB / `2` 前USB / `3` CF卡）、`外部程序目录`（`STRING_ADDON[0]`）、`外部程序名`、`齿高`（`PROCESS[123]`）与 **`抬刀`（`PROCESS[124]`，外部连续曲线轨迹抬刀高度 `0～50 mm`）**（详见 [7.3 节](shape_profiles.md)） |
+| **外部齿形扩展栏** | `DRESSER[139]` / `DRESSER[142]` / `SHAPE_MODEL[0]` / `STRING_ADDON[0]` / `SHAPE_EXTERNAL` / `PROCESS[123]` / `PROCESS[124]` | 开启 `DRESSER[110]=1` 后显现：分别设置 **`外部程序选择`**（`0` 内部集成 / `1` 外部模式1 / `2` 外部模式2）、**`外部程序位置`**（`0` 内部SPF / `1` 后USB / `2` 前USB / `3` CF卡）、`外部程序目录`（`STRING_ADDON[0]`）、`外部程序名`、**`齿型模式`**（NC：`DRESSER[142]` / HMI：`DRESSER[143]`：`0` 单线 / `1` 多线，仅在 `DRESSER[139]=1` 外部模式1 时显现，与模式2 的 `齿高`/`抬刀` 互斥）、`齿高`（`PROCESS[123]`）与 **`抬刀`（`PROCESS[124]`，外部连续曲线轨迹抬刀高度 `0～50 mm`）**（详见 [7.3 节](shape_profiles.md)） |
 | **蜗杆专用扩展栏** | `WORM_SHAPE` / `INI[18]` | 配置 `;ifIsHasWorm` 且 **蜗杆使能 `INI[86]=1`** 时显现：设置蜗杆廓形子程序名 `WORM_SHAPE` 与 `蜗杆齿高`（NC：`INI[18]` / HMI：`INI[19]`） |
 
 ![SinuTrain 修整参数隐藏扩展项实拍：A 轴修整角、磨削中补偿、成型砂轮与轮廓单独参数（Mask3）](../images/sinutrain/hmi_dress_hidden_params.png)
+
+![SinuTrain 外部齿形程序扩展栏界面实拍（Mask3，外部模式 1 多线修整）](../images/sinutrain/hmi_dress_external_mode1.png)
 
 ![SinuTrain 外部齿形程序扩展栏界面实拍（Mask3，连续轨迹曲线模式）](../images/sinutrain/hmi_dress_external_curve.png)
 

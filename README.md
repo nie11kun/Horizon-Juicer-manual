@@ -1,6 +1,6 @@
 # Horizon-Juicer 数控螺纹磨床系统与程序生成器完全指南
 
-欢迎使用 **Horizon-Juicer** 完整用户与调试手册。本手册整合了上游工程配置生成工具 **HorizonJuicerCreator（v3.29.0）** 与下游西门子 SINUMERIK 数控磨床标准工艺软件库 **Horizon-Juicer（Source_Library）** 的全部操作说明、参数定义、配置联动逻辑、仿真调试及故障排查方法。
+欢迎使用 **Horizon-Juicer** 完整用户与调试手册。本手册整合了上游工程配置生成工具 **HorizonJuicerCreator（v3.30.0）** 与下游西门子 SINUMERIK 数控磨床标准工艺软件库 **Horizon-Juicer（Source_Library）** 的全部操作说明、参数定义、配置联动逻辑、仿真调试及故障排查方法。
 
 ![Horizon-Juicer 系统生态全流程](images/arch_ecosystem_flow.png)
 
@@ -14,7 +14,7 @@
 
 ## 2. 支持的数控系统平台与软件版本
 
-- **配置生成软件**：`HorizonJuicerCreator.exe`（当前文档对应版本：`V3.29.0`），基于 Qt 桌面端开发，配置文件持久化于当前系统用户目录 `~/HorizonJuicerCreator.json`。
+- **配置生成软件**：`HorizonJuicerCreator.exe`（当前文档对应版本：`V3.30.0`），基于 Qt 桌面端开发，配置文件持久化于当前系统用户目录 `~/HorizonJuicerCreator.json`。
 - **支持的目标数控系统**：
   - **SINUMERIK 828D（老版）**：使用 `siemens` 系统层级目录与 `ico800` 图标集，兼容 SinuTrain `840D sl 4.8 SP4` 仿真预览。
   - **SINUMERIK 828D（新版）**：使用 `oem` 系统层级目录与 `ico1024`（`1024×768` / `1280×768`）高清界面图标集。

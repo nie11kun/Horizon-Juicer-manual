@@ -132,7 +132,7 @@
 | `machineIndex` | 替换字符串 | `machineIndex` 设备出厂编号 | `INFO_INIT.MPF`、`HMI/proj/*.com`（含 `a_setting.com` `INI[130]`） |
 | `customInfo` | 替换字符串 | `customInfo` 客户简称/项目代号 | `INFO_INIT.MPF` |
 | `debugDate` | 替换字符串 | 程序包生成的系统时间戳 | `INFO_INIT.MPF` |
-| `softwareVersion` | 替换字符串 | `HorizonJuicerCreator` 当前版本号（如 `V3.29.0`） | `INFO_INIT.MPF`、`hlp/**/index.html` |
+| `softwareVersion` | 替换字符串 | `HorizonJuicerCreator` 当前版本号（如 `V3.30.0`） | `INFO_INIT.MPF`、`hlp/**/index.html` |
 | `specificationInfo` | 替换字符串 | 配置规格编码数字串（由 `machineType`..`ifHasNoneTradeMark` 依次拼接） | `INFO_INIT.MPF` |
 | `passwordSource` | 替换字符串 | 6 位随机模板占位符（由 `a_setting.com` 动态口令机制接管） | `a_setting.com`（旧版占位兼容） |
 | `chs.png` | 替换为 `eng.png` | 当 `lng == 1` 多语言模式时自动替换图标文件名引用 | `HMI/proj/*.com`、`HMI/cfg/*.ini` |

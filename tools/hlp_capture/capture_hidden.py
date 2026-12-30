@@ -137,6 +137,10 @@ def g_int_min():
     S("dress_main_opts")
     preset("VS4")
     hmi.hs(3, 1800)
+    com_sel(170, 278, 1)             # 齿型调用选择 -> 外部模式1
+    com_sel(170, 358, 1)             # 齿型模式 -> 多线
+    hmi.click(75, 440, 300)          # move focus tooltip off dropdown value
+    S("dress_main_ext_shape_mode1")
     com_sel(170, 278, 2)             # 齿型调用选择 -> 外部模式2
     hmi.click(75, 440, 300)          # move focus tooltip off dropdown value
     S("dress_main_ext_shape")

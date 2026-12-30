@@ -2,8 +2,8 @@
 """
 从 Horizon-Juicer 与 HorizonJuicerCreator 源码直接生成第 10 章全量索引小节：
 - 10.2 m_codes_and_signals.md (M0~M99 全量 M 代码 + PLC-NC 46 项 + 快速 I/O 14 项)
-- 10.3 config_ui_variables.md (a_setting.com 93+1+9 项 + SUB(UP1..UP9) + Creator 31 项 JSON)
-- 10.4 full_variable_index.md (MGUD.DEF 60 项 + Parameter_Index.md 1,561 项 + 补充 22 项)
+- 10.3 config_ui_variables.md (a_setting.com 95+1+9 项 + SUB(UP1..UP9) + Creator 31 项 JSON)
+- 10.4 full_variable_index.md (MGUD.DEF 60 项 + Parameter_Index.md 动态解析 + 补充 22 项)
 - 10.5 replace_markers.md (66 项 ifIs 条件编译标记 + 占位/文本替换规则 + oneReplace.json 5 项)
 """
 
@@ -53,7 +53,7 @@ def sanitize_cell(text, is_var_context=False):
     # e.g. 前(0)/后(1) -> 0=前 / 1=后
     s = s.replace("前(0)/后(1)", "0=前 / 1=后")
     s = s.replace("(0:当前c起始角/1:0度对刀)", "（0=当前 C 起始角 / 1=0° 对刀）")
-    s = s.replace("(0.9-1.2)", "（标准 0.9 / 1.2 切换）")
+    s = s.replace("(0.9-1.2)", "（范围 0.9～1.2）")
     s = s.replace("(1-24)", "（范围 1～24）")
     s = s.replace("(0:G17-12几何轴/1:G18-13几何轴/2:G19-23几何轴)",
                   "（0=G17 1-2几何轴 / 1=G18 1-3几何轴 / 2=G19 2-3几何轴）")
@@ -494,7 +494,7 @@ def build_config_ui_variables():
 
     # Creator JSON mapping (all 31 keys from generatepro.cpp::getJsonValue + creatorwindow.ui)
     creator_rows = [
-        ("路径与版本", "软件版本号（内部写入）", "`version`", "如 `V3.29.0`；替换程序 `softwareVersion` 占位符"),
+        ("路径与版本", "软件版本号（内部写入）", "`version`", "如 `V3.30.0`；替换程序 `softwareVersion` 占位符"),
         ("路径与版本", "源仓库目录", "`programDir.sourceDir`", "指向 `Horizon-Juicer` 仓库根目录（需包含 `Source_Library`）"),
         ("路径与版本", "程序生成目录", "`programDir.destDir`", "输出根路径；最终生成 `<destDir>/<machineName>(#<machineIndex>-<customInfo>)`"),
         ("机床信息", "机床型号", "`machineName`", "自动转大写，`×`/`*` → `x`、`/` → `_`；重命名 `INFO_INIT.MPF` 并匹配专属欢迎图"),
@@ -707,10 +707,11 @@ def build_full_variable_index():
         toc_links.append(f"[{sec['title']}（{row_total} 项）](#{anchor})")
 
     pi_total_items = sum(rt for _, rt in sec_anchors)
+    pi_subheaders = sum(1 for sec in pi_sections for g in sec["groups"] if g["subtitle"] is not None)
     out = []
     out.append("# 10.4 全量全局变量与 R 参数索引表")
     out.append("")
-    out.append(f"本节汇集 `MGUD.DEF` 全部 60 条自定义全局变量声明、`Parameter_Index.md` 全部 30 个分类共 {pi_total_items:,} 条变量明细（对应 `Parameter_Index.md` 全部 1,561 个非空表格行中的 8 个子分组标题与 {pi_total_items:,} 个独立条目），以及 `Parameter_Index.md` 未展开的 22 项系统/备份统计变量。")
+    out.append(f"本节汇集 `MGUD.DEF` 全部 60 条自定义全局变量声明、`Parameter_Index.md` 全部 {len(pi_sections)} 个分类共 {pi_total_items:,} 条变量明细（对应 `Parameter_Index.md` 全部 {pi_total_items + pi_subheaders:,} 个非空表格行中的 {pi_subheaders} 个子分组标题与 {pi_total_items:,} 个独立条目），以及 `Parameter_Index.md` 未展开的 22 项系统/备份统计变量。")
     out.append("")
     out.append("> **0-based（NC）与 1-based（HMI ACX）下标偏移铁律**：<br>• `.SPF` / `.MPF` 子程序、`MGUD.DEF` 与 `Parameter_Index.md` 使用 **0-based** 下标（例如 `DRESSER[0]`、`INI[36]`）；<br>• EasyScreen `.com` 界面脚本（`/NC/_N_NC_GD2_ACX/...`）使用 **1-based** 下标（**HMI 下标 = NC 下标 + 1**，例如 `DRESSER[1]`、`INI[37]`）；<br>• `MGUD.DEF` 自定义变量名超过 60 个，激活前必须确保通用机床数据 **`MD18120 >= 70`**。若将早期 `TECHNOLOGY[420]` 控制器升级至 `TECHNOLOGY[500]` 新版 `MGUD.DEF`，激活前务必先备份原 GUD 数据，激活后执行 `VS3 重置数据` 并恢复业务参数。")
     out.append("")
@@ -950,7 +951,7 @@ def build_replace_markers():
         ("`machineIndex`", "替换字符串", "`machineIndex` 设备出厂编号", "`INFO_INIT.MPF`、`HMI/proj/*.com`（含 `a_setting.com` `INI[130]`）"),
         ("`customInfo`", "替换字符串", "`customInfo` 客户简称/项目代号", "`INFO_INIT.MPF`"),
         ("`debugDate`", "替换字符串", "程序包生成的系统时间戳", "`INFO_INIT.MPF`"),
-        ("`softwareVersion`", "替换字符串", "`HorizonJuicerCreator` 当前版本号（如 `V3.29.0`）", "`INFO_INIT.MPF`、`hlp/**/index.html`"),
+        ("`softwareVersion`", "替换字符串", "`HorizonJuicerCreator` 当前版本号（如 `V3.30.0`）", "`INFO_INIT.MPF`、`hlp/**/index.html`"),
         ("`specificationInfo`", "替换字符串", "配置规格编码数字串（由 `machineType`..`ifHasNoneTradeMark` 依次拼接）", "`INFO_INIT.MPF`"),
         ("`passwordSource`", "替换字符串", "6 位随机模板占位符（由 `a_setting.com` 动态口令机制接管）", "`a_setting.com`（旧版占位兼容）"),
         ("`chs.png`", "替换为 `eng.png`", "当 `lng == 1` 多语言模式时自动替换图标文件名引用", "`HMI/proj/*.com`、`HMI/cfg/*.ini`"),
